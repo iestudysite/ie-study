@@ -23,11 +23,24 @@ export interface Profile {
   full_name: string | null
   phone: string | null
   level_id: number | null
+  level_updated_at: string | null
   role: Role
   status: Status
   rep_level_id: number | null
   approved_at: string | null
   created_at: string
+}
+
+export const ROLE_LABELS: Record<Role, string> = { student: 'Student', rep: 'Level rep', admin: 'Admin', editor: 'Editor' }
+export const STATUS_LABELS: Record<Status, string> = { pending: 'Waiting', approved: 'Approved', rejected: 'Rejected', blocked: 'Blocked' }
+
+/** "2 h ago", "3 d ago" */
+export function ago(iso: string | null | undefined): string {
+  if (!iso) return ''
+  const s = (Date.now() - new Date(iso).getTime()) / 1000
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`
+  return `${Math.round(s / 86400)} d ago`
 }
 
 export interface Level {
@@ -36,7 +49,7 @@ export interface Level {
 }
 
 export const PROFILE_COLS =
-  'id, email, full_name, phone, level_id, role, status, rep_level_id, approved_at, created_at'
+  'id, email, full_name, phone, level_id, level_updated_at, role, status, rep_level_id, approved_at, created_at'
 
 /** Turn Supabase error text into something a student can act on. */
 export function friendlyError(message: string | undefined): string {

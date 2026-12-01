@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
-import { AuthOnly, RequireApproved } from './components/Guard'
+import { AuthOnly, RequireApproved, RequireRole } from './components/Guard'
+import Rep from './pages/Rep'
+import Admin from './pages/Admin'
 import SignIn from './pages/auth/SignIn'
 import SignUp from './pages/auth/SignUp'
 import Complete from './pages/auth/Complete'
@@ -40,6 +42,12 @@ export default function App() {
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
           <Route path="/c/:courseId/:lectureId" element={<LecturePage />} />
+          <Route element={<RequireRole roles={['rep']} />}>
+            <Route path="/rep" element={<Rep />} />
+          </Route>
+          <Route element={<RequireRole roles={['admin']} />}>
+            <Route path="/admin" element={<Admin />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
