@@ -1,0 +1,98 @@
+import { Link } from 'react-router-dom'
+import { courses, getCourse, splitShort } from '../content'
+import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
+import type { Course } from '../types'
+import { LogoIcon } from '../components/Icons'
+
+const TINTS = [
+  { tint: '#E6F4F3', ink: '#0B6E6E' },
+  { tint: '#EEF2FF', ink: '#4338CA' },
+  { tint: '#FFF7ED', ink: '#B45309' },
+  { tint: '#FDF2F8', ink: '#BE185D' },
+]
+
+export default function Home() {
+  const last = loadLast()
+  const lastCourse = last ? getCourse(last.course) : undefined
+  const lastLecture = lastCourse?.lectureData[last!.lecture]
+
+  return (
+    <main className="page">
+      <header className="brand">
+        <span className="brand-mark"><LogoIcon /></span>
+        <span className="brand-name">IE Study</span>
+      </header>
+
+      {lastCourse && lastLecture && (
+        <ContinueCard course={lastCourse} lectureId={lastLecture.id} />
+      )}
+
+      <OverallStats />
+
+      <h2 className="h2">My courses</h2>
+      <div className="stack">
+        {courses.map((c, i) => (
+          <CourseRow key={c.id} course={c} colors={TINTS[i % TINTS.length]} />
+        ))}
+        {courses.length === 0 && <p className="muted">No courses yet.</p>}
+      </div>
+    </main>
+  )
+}
+
+function ContinueCard({ course, lectureId }: { course: Course; lectureId: string }) {
+  const p = useProgress(course.id)
+  const lec = course.lectureData[lectureId]
+  const s = statsFor(lec.questions, p)
+  const { num, name } = splitShort(lec.short)
+  return (
+    <Link to={`/c/${course.id}/${lec.id}`} className="continue">
+      <span className="continue-label">CONTINUE</span>
+      <span className="continue-title">
+        {course.code} · {num ? `${num.replace('L', 'Lec ')} ` : ''}{name}
+      </span>
+      <span className="continue-bar">
+        <span className="bar dark"><span style={{ width: `${pct(s.answered, s.total)}%` }} /></span>
+        <span className="continue-count">{s.answered} / {s.total}</span>
+      </span>
+    </Link>
+  )
+}
+
+function OverallStats() {
+  useProgressVersion()
+  let answered = 0, checked = 0, correct = 0, wrong = 0
+  for (const c of courses) {
+    const s = statsFor(countedQuestions(c), getProgress(c.id))
+    answered += s.answered
+    checked += s.checked
+    correct += s.correct
+    wrong += s.wrong
+  }
+  return (
+    <div className="stats">
+      <div className="stat"><b>{answered}</b><span>answered</span></div>
+      <div className="stat"><b className="teal">{checked ? `${pct(correct, checked)}%` : '–'}</b><span>accuracy</span></div>
+      <div className="stat"><b className="amber">{wrong}</b><span>to review</span></div>
+    </div>
+  )
+}
+
+function CourseRow({ course, colors }: { course: Course; colors: { tint: string; ink: string } }) {
+  const p = useProgress(course.id)
+  const qs = countedQuestions(course)
+  const s = statsFor(qs, p)
+  const lectures = course.lectures.filter((l) => l.group !== 'extra').length
+  return (
+    <Link to={`/c/${course.id}`} className="card row-link">
+      <span className="course-badge" style={{ background: colors.tint, color: colors.ink }}>
+        {course.code.replace(/\s+/g, '')}
+      </span>
+      <span className="grow">
+        <span className="row-title">{course.title}</span>
+        <span className="row-meta">{lectures} lectures · {qs.length} questions</span>
+        <span className="bar"><span style={{ width: `${pct(s.answered, s.total)}%`, background: colors.ink }} /></span>
+      </span>
+    </Link>
+  )
+}
