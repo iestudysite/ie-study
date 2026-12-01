@@ -17,6 +17,7 @@ export default function SignUp() {
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [detail, setDetail] = useState('')
   const [left, setLeft] = useState(0)
 
   useEffect(() => {
@@ -43,6 +44,8 @@ export default function SignUp() {
       return
     }
     setSent(true)
+    setCode('')
+    setDetail('')
     setLeft(WAIT)
   }
 
@@ -51,10 +54,18 @@ export default function SignUp() {
     if (!supabase) return
     setBusy(true)
     setError('')
-    const { error } = await supabase.auth.verifyOtp({ email: clean, token: code.trim(), type: 'email' })
+    const token = code.replace(/\D/g, '')
+    // A brand-new account gets the "Confirm signup" email; an existing one gets "Magic Link".
+    // Supabase checks them as type "email" or "signup", so try both before saying the code is wrong.
+    let { error } = await supabase.auth.verifyOtp({ email: clean, token, type: 'email' })
+    if (error && !reset) {
+      const second = await supabase.auth.verifyOtp({ email: clean, token, type: 'signup' })
+      if (!second.error) error = null
+    }
     if (error) {
       setBusy(false)
       setError(friendlyError(error.message))
+      setDetail(error.message)
       return
     }
     await refresh()
@@ -91,7 +102,10 @@ export default function SignUp() {
         </form>
       ) : (
         <form className="card form" onSubmit={verify}>
-          <p className="small">Code sent to <b>{clean}</b>. Check your inbox and junk folder.</p>
+          <p className="small">
+            Code sent to <b>{clean}</b>. Check your inbox and junk folder. If you asked for more than one code,
+            use the one in the <b>newest</b> email.
+          </p>
           <label className="label" htmlFor="code">Code from your email</label>
           <input
             id="code"
@@ -106,6 +120,7 @@ export default function SignUp() {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
           />
           {error && <p className="form-error" role="alert">{error}</p>}
+          {detail && <p className="small muted">Details: {detail}</p>}
           <button className="btn btn-primary" disabled={busy || code.length < 6}>{busy ? 'Checking…' : 'Verify email'}</button>
           <span className="small muted center">
             Didn't get it?{' '}
