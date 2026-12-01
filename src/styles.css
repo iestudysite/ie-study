@@ -302,3 +302,4 @@ select.input { padding: 0 10px; }
 .chips.wrap { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
 .level-prompt { border-color: #fcd34d; background: #fffbeb; }
 .level-prompt .h2 { margin: 0; }
+.sync-offline { color: var(--amber); }

@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { PROFILE_COLS, supabase, type Profile } from './supabase'
+import { startSync, stopSync } from './sync'
 
 interface AuthState {
   /** false until the stored session (and profile) have been read */
@@ -67,10 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     if (!supabase) return
+    await stopSync() // saves unsaved answers first
     await supabase.auth.signOut()
     setSession(null)
     setProfile(null)
   }, [])
+
+  // progress sync runs only for approved accounts (the progress table policy requires it)
+  const syncId = profile?.status === 'approved' ? profile.id : null
+  useEffect(() => {
+    if (syncId) startSync(syncId)
+    else void stopSync()
+  }, [syncId])
 
   return (
     <Ctx.Provider value={{ ready, session, profile, incomplete: isIncomplete(profile), refresh, signOut }}>
