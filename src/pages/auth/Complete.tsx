@@ -15,14 +15,20 @@ export function cleanPhone(raw: string): string {
   return d.replace(/\D/g, '')
 }
 
-export function useLevels(): Level[] {
-  const [levels, setLevels] = useState<Level[]>([])
+export function useLevels(): Level[] & { error?: string } {
+  const [levels, setLevels] = useState<Level[] & { error?: string }>([])
   useEffect(() => {
     supabase
       ?.from('levels')
       .select('id, name')
       .order('id')
-      .then(({ data }) => setLevels((data as Level[] | null) ?? []))
+      .then(({ data, error }) => {
+        const list: Level[] & { error?: string } = [...((data as Level[] | null) ?? [])]
+        // shown on the form, so a missing table, grant or policy is visible instead of an empty list
+        if (error) list.error = error.message
+        else if (!list.length) list.error = 'No levels in the database yet (table public.levels is empty).'
+        setLevels(list)
+      })
   }, [])
   return levels
 }
@@ -109,6 +115,7 @@ export default function Complete() {
               <option value="" disabled>Choose…</option>
               {levels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
             </select>
+            {levels.error && <p className="form-error" role="alert">Could not load levels: {levels.error}</p>}
             <span className="small muted">Your request goes to the representative of this level.</span>
           </>
         )}

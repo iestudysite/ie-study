@@ -121,6 +121,12 @@ create policy "own progress" on public.progress for all to authenticated
   using (user_id = auth.uid() and public.my_status() = 'approved')
   with check (user_id = auth.uid() and public.my_status() = 'approved');
 
+-- table privileges (newer Supabase projects do not grant these automatically; RLS still decides rows)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.levels, public.settings to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.progress to authenticated;
+
 -- seed levels (edit as needed)
 insert into public.levels (id, name) values (5, 'Level 5'), (6, 'Level 6'), (7, 'Level 7');
 -- After your own first sign-up, make yourself admin in the SQL editor:
