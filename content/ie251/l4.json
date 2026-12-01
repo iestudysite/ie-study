@@ -1,0 +1,1490 @@
+{
+ "id": "l4",
+ "group": "m2",
+ "short": "Lec 4–5 · Mechanical",
+ "title": "Lectures 4–5: Mechanical Properties",
+ "subtitle": "Lectures 4 & 5: tensile, compression, stress–strain, flow curve, shear, bending, hardness, temperature, fatigue, creep, fracture",
+ "topics": [
+  "Creep",
+  "Fatigue",
+  "Fracture & transition temperature",
+  "Hardness tests",
+  "Effect of temperature & recrystallization",
+  "Shear & torsion",
+  "Bending test",
+  "Compression test",
+  "Strain hardening & flow curve",
+  "Toughness & material properties",
+  "Stress–strain curve & elasticity"
+ ],
+ "notes_ar_html": "\n<h3>إجابات فيها خلاف أو تحتاج انتباه</h3>\n<ol>\n<li><b>A42 و B22 (المعادن brittle في البرد):</b> حسب السلايد 39 والتصحيح: نعم. الأدق علمياً: المعادن الـ BCC (مثل carbon steel) تصير brittle، لكن الـ FCC (Al و Cu و austenitic stainless) تبقى ductile. في الاختبار جاوب حسب السلايد.</li>\n<li><b>A19 (زيادة الـ strength تزيد الـ toughness):</b> الدكتور صححها True. لكن لو الـ strength زادت والـ ductility نقصت، الـ toughness ممكن تقل (مثل الـ ceramics). لو فيه مجال تبرر، اذكر إن الـ toughness تجمع الاثنين.</li>\n<li><b>B7 (أيهم \"أكثر elastic\"):</b> التصحيح يعتبر الـ glass والـ steel أكثر elastic من الـ rubber، يعني \"elastic\" هنا بمعنى E أعلى، عكس المعنى اليومي.</li>\n<li><b>D5 (الـ flow curve مع 0.2% offset):</b> فيه طريقتين. طريقة الكتاب (ونفس حل D6) تستخدم الـ strain الكلي عند الـ yield (مع الـ offset) وتعطي n = 0.196. ورقة طالب أخذت الدرجة كاملة استخدمت الـ elastic strain بس (0.0026) وطلع n = 0.173 و K = 1371 MPa. الأفضل تسألون الدكتور.</li>\n<li><b>D7:</b> الحل المكتوب بالقلم في الملفات طلع n سالب (−0.47) وأخذ الدرجة. هذا غلط: الـ n ما يكون سالب. سبب الغلط أنه قسم على المساحة الأصلية وجمع الـ strain بدل ما يطرحه في الـ compression. الصحيح n ≈ 0.09 و K ≈ 934 MPa.</li>\n<li><b>D8:</b> الحل المكتوب بالقلم استخدم شرط غلط (dσ/dε = 0). شرط الـ maximum load هو dσ/dε = σ، ومنه ε = n = 1/6.</li>\n<li><b>D10:</b> غلط متكرر في الأوراق المصححة: حساب مساحة الـ punching بـ πr². الصحيح: المحيط × السُمك (π d t).</li>\n<li><b>B13 (ceramics):</b> السؤال من اختبار يجمع أكثر من محاضرة، وما لقيت تصحيحه. الإجابة Compressive لأن الـ ceramics قوية في الضغط وضعيفة في الشد.</li>\n</ol>\n<h3>أشياء مو موجودة في السلايدات بس جات في اختبارات</h3>\n<ul>\n<li>قانون الـ flexural strength (D11)، وشرط Considère (D8)، وقوة القص والتخريم F = USS × المساحة (D9 و D10).</li>\n<li>Recovery و Recrystallization و Grain growth و Residual stresses (C5 و C6): مذكورة في الـ Outline حق محاضرة 5 بس ما لها سلايد، وجات في اختبارات 2023. ذاكروها من الكتاب.</li>\n<li>تفاصيل الـ Work hardening (dislocations تتشابك وتنحبس عند الـ grain boundaries) أعمق من سلايدات Part 1.</li>\n</ul>\n<h3>ملاحظات عامة</h3><ul><li>سؤال جديد من آخر أوراق أرسلتها: <b>Creep at cryogenic temperatures</b> (False)، مضاف في الصح والخطأ وعليه علامة \"جديد\".</li></ul>\n<ul>\n<li><b>مصدر الإجابات:</b> Graded = من تصحيح الدكتور على ورقة طالب. Key = من نموذج إجابة مطبوع في الملف. Slides = ما فيه تصحيح، فجاوبت من السلايدات. كل المسائل أعدت حلها بنفسي.</li>\n<li>الأسئلة مجمّعة من حوالي 19 اختبار (من 1434 إلى 1448)، والمكرر منها محذوف.</li>\n<li>A10 (producibility) أصلها من محاضرة 1، بس جات في اختبار مع أسئلة محاضرة 4.</li>\n<li>استبعدت أسئلة الـ viscosity والـ viscoelastic والـ shape memory (اختبار 1435) لأنها مو في سلايدات المحاضرتين.</li>\n<li>الأسئلة اللي تكررت أكثر شي: Hooke's law region، الـ bending stresses، الـ true مقابل engineering في compression و shear، رسم منحنى stress–strain، ومسألة K و n.</li>\n</ul>\n<h3>أسئلة الفاينل</h3><ul><li>أضفت أسئلة الفاينل اللي تخص هذا التشابتر في آخر كل قسم وعليها علامة <b>Final</b>: fatigue تحت حمل ثابت، strain hardening في الحرارة العالية، نسبة الـ cold working (أقل من 0.3Tm)، الـ creep، ومسألة الضغط (compression) من الفاينل الجديد.</li><li>مسألة الكبس (press) ومسألة الـ tensile (50 mm, 98,000 N) جت في فاينل 2020 و 2021 وعليها علامة Final.</li></ul>",
+ "questions": [
+  {
+   "id": "l4-tf-1",
+   "type": "tf",
+   "question": "Hooke's law is applicable in both elastic and plastic region of the stress-strain curve.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Hooke's law (σ = Eε) holds in the elastic region only",
+   "explain_ar": "قانون هوك (σ = Eε) يطبق في المنطقة المرنة فقط.",
+   "sources": [
+    "2018-M1",
+    "Old-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-tf-2",
+   "type": "tf",
+   "question": "Yield strength is the maximum stress in the stress-strain curve.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "The maximum stress is the tensile strength (TS)",
+   "explain_ar": "أعلى إجهاد هو الـ TS، مو الـ yield.",
+   "sources": [
+    "2018-M1",
+    "Old-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-tf-3",
+   "type": "tf",
+   "question": "Strain hardening in metals occurs in the plastic region.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Strain hardening happens after yielding",
+   "explain_ar": "الـ strain hardening يصير بعد الـ yield في المنطقة اللدنة.",
+   "sources": [
+    "2018-M1",
+    "Old-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-tf-4",
+   "type": "tf",
+   "question": "All materials show strain-hardening behavior.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Brittle materials (ceramics) fracture before yielding",
+   "explain_ar": "المواد الهشة مثل السيراميك تنكسر قبل الـ yield، فما فيها strain hardening.",
+   "sources": [
+    "2023-S1",
+    "2023-S2",
+    "2023-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-tf-5",
+   "type": "tf",
+   "question": "After yielding, the metal becomes stronger as strain increases.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "That is strain hardening",
+   "explain_ar": "هذا تعريف الـ strain hardening.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-tf-6",
+   "type": "tf",
+   "question": "In a compression test, the engineering stress after yielding is higher than the true stress.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Area increases in compression, so F/A₀ > F/A",
+   "explain_ar": "في الضغط المساحة تكبر، فـ F/A₀ أكبر من F/A.",
+   "sources": [
+    "2018-M1",
+    "1436-M2",
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Compression test"
+  },
+  {
+   "id": "l4-tf-7",
+   "type": "tf",
+   "question": "Necking is a common defect in compression test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Area increases in compression; necking belongs to tension",
+   "explain_ar": "الـ necking يصير في الشد. في الضغط المساحة تكبر.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Compression test"
+  },
+  {
+   "id": "l4-tf-8",
+   "type": "tf",
+   "question": "If the stress-strain curve of an alloy is represented by σ = Kεⁿ and n = 0, this means that the alloy shows strain-hardening behavior.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "n = 0 means perfectly plastic",
+   "explain_ar": "n = 0 يعني perfectly plastic (خط أفقي).",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-tf-9",
+   "type": "tf",
+   "question": "If the stress-strain curve of an alloy is represented by σ = Kεⁿ and n > 0, this means that the alloy is perfectly plastic.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "n > 0 means strain hardening",
+   "explain_ar": "n > 0 يعني strain hardening.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-tf-10",
+   "type": "tf",
+   "question": "The higher the strength of a material, the higher will be its producibility.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Higher strength makes manufacturing harder",
+   "explain_ar": "كل ما زادت القوة صار التصنيع أصعب، فالـ producibility تقل.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Key",
+   "topic": "Toughness & material properties"
+  },
+  {
+   "id": "l4-tf-11",
+   "type": "tf",
+   "question": "Tensile strength of a material is usually higher than its shear strength.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "S ≈ 0.7 TS",
+   "explain_ar": "S ≈ 0.7 TS، فالـ tensile أعلى.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Key",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-12",
+   "type": "tf",
+   "question": "Shear strength of metals is higher than tensile strength.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "S ≈ 0.7 TS, so shear strength is lower",
+   "explain_ar": "العكس: الـ shear strength أقل (≈ 0.7 TS).",
+   "sources": [
+    "1436-M2",
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-13",
+   "type": "tf",
+   "question": "When a force is applied on a material, it remains in the elastic state as long as the dislocations are not moved.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Yield = dislocations start moving",
+   "explain_ar": "الـ yield يبدأ لما تتحرك الـ dislocations.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Key",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-tf-14",
+   "type": "tf",
+   "question": "Ductility of metals increases with temperature.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Higher temperature: strength down, ductility up",
+   "explain_ar": "الحرارة ⬆️ ← الـ ductility ⬆️ والـ strength ⬇️.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Key",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-tf-15",
+   "type": "tf",
+   "question": "Increasing the temperature normally reduces the strength of the materials.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Higher temperature lowers strength",
+   "explain_ar": "الحرارة ⬆️ ← الـ strength ⬇️.",
+   "sources": [
+    "1436-M1",
+    "1437-M1b"
+   ],
+   "basis": "Graded",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-tf-16",
+   "type": "tf",
+   "question": "Increasing temperature above room temperature to higher temperatures decreases ductility and increases tensile strength.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "It is the opposite: ductility up, strength down",
+   "explain_ar": "العكس: الـ ductility تزيد والـ strength تقل.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-tf-17",
+   "type": "tf",
+   "question": "Increasing temperature above room temperature to higher temperatures decreases hardness.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Hot hardness decreases with temperature",
+   "explain_ar": "الـ hardness تقل مع الحرارة (hot hardness).",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-tf-18",
+   "type": "tf",
+   "question": "Recrystallization temperature is the temperature at which new strain-free grains are formed in about one hour.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Textbook definition of recrystallization temperature",
+   "explain_ar": "تعريف الكتاب لدرجة الـ recrystallization.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-tf-19",
+   "type": "tf",
+   "question": "Increase in strength results in an increase in the toughness of the material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Toughness combines strength and ductility (see notes)",
+   "explain_ar": "الدكتور صححها True: الـ toughness تجمع القوة واللدونة (شوف الملاحظات).",
+   "sources": [
+    "2023-M1"
+   ],
+   "flag": true,
+   "basis": "Graded",
+   "topic": "Toughness & material properties"
+  },
+  {
+   "id": "l4-tf-20",
+   "type": "tf",
+   "question": "The true and engineering stress-strain curves are the same in case of torsion test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Cross-section hardly changes in torsion",
+   "explain_ar": "في الـ torsion المساحة تقريباً ما تتغير.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-21",
+   "type": "tf",
+   "question": "The true stress is equal to the engineering stress in a shear test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Cross-section hardly changes in shear",
+   "explain_ar": "نفس السبب: المساحة ثابتة.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-22",
+   "type": "tf",
+   "question": "There is a numerical difference between engineering and true stress-strain diagrams in shear test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Cross-section hardly changes in shear",
+   "explain_ar": "نفس السبب: ما فيه فرق رقمي.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-23",
+   "type": "tf",
+   "question": "For most materials, G ≅ 0.7E, where E = elastic modulus and G = shear modulus.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "G ≈ 0.4E (0.7 is for S and TS)",
+   "explain_ar": "G ≈ 0.4E. الرقم 0.7 للـ S و TS.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-24",
+   "type": "tf",
+   "question": "Modulus of elasticity equals modulus of rigidity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Modulus of rigidity = G ≈ 0.4E",
+   "explain_ar": "الـ modulus of rigidity هو G ≈ 0.4E.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-25",
+   "type": "tf",
+   "question": "One of the results of torsion test is shear modulus of elasticity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Elastic part of the torsion curve gives G (τ = Gγ)",
+   "explain_ar": "الجزء المرن من منحنى الـ torsion يعطي G (τ = Gγ).",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-26",
+   "type": "tf",
+   "question": "One of the results of impact test is modulus of rigidity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Impact test gives impact toughness",
+   "explain_ar": "الـ impact test يعطي الـ impact toughness، مو G.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-tf-27",
+   "type": "tf",
+   "question": "During the bending test of a brittle material, only compressive stresses are developed.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Top surface in compression, bottom in tension",
+   "explain_ar": "في الـ bending: فوق ضغط وتحت شد.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Bending test"
+  },
+  {
+   "id": "l4-tf-28",
+   "type": "tf",
+   "question": "During the bending test of a brittle material, only tensile stresses are developed.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Top surface in compression, bottom in tension",
+   "explain_ar": "نفس السبب: الاثنين موجودين.",
+   "sources": [
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Bending test"
+  },
+  {
+   "id": "l4-tf-29",
+   "type": "tf",
+   "question": "Hardness is the ability of material to absorb impact energy.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "That is toughness; hardness = resistance to indentation",
+   "explain_ar": "هذا تعريف الـ toughness. الـ hardness مقاومة الـ indentation.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-tf-30",
+   "type": "tf",
+   "question": "A cone-shaped indenter is used in the Brinell hardness test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Brinell uses a ball; Rockwell uses a cone",
+   "explain_ar": "الـ Brinell كرة، والمخروط للـ Rockwell.",
+   "sources": [
+    "2023-S1",
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-tf-31",
+   "type": "tf",
+   "question": "Brinell hardness test is commonly selected for testing very hard materials.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Brinell is for low-to-medium hardness",
+   "explain_ar": "الـ Brinell للمواد low–medium hardness.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-tf-32",
+   "type": "tf",
+   "question": "Brinell hardness test uses higher values of load as compared to the Rockwell hardness test.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Brinell 500–3000 kg vs Rockwell 10 + 150 kg",
+   "explain_ar": "Brinell من 500 لـ 3000 kg، و Rockwell 10 + 150 kg.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-tf-33",
+   "type": "tf",
+   "question": "Fatigue fracture in steel is an example of a ductile fracture.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Fatigue fracture occurs in a brittle manner",
+   "explain_ar": "كسر الـ fatigue شكله brittle.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-tf-34",
+   "type": "tf",
+   "question": "All polymers show high endurance limit.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Plastics have low fatigue strength (S–N curves)",
+   "explain_ar": "البوليمرات مقاومتها للـ fatigue منخفضة.",
+   "sources": [
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-tf-35",
+   "type": "tf",
+   "question": "Aluminum-2014 is a good choice of material if the fatigue life is the main focus.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Aluminum has no endurance limit",
+   "explain_ar": "الألمنيوم ما عنده endurance limit.",
+   "sources": [
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-tf-36",
+   "type": "tf",
+   "question": "Steel does not show high resistance to creep at temperatures above 350°C.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Creep is significant for steel at 350°C and above",
+   "explain_ar": "الـ steel يزحف (creep) فوق 350°C، فمقاومته ضعيفة.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-tf-37",
+   "type": "tf",
+   "question": "Steel has very high creep resistance at elevated temperatures, such as above 350°C.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Creep is significant for steel at 350°C and above",
+   "explain_ar": "نفس السبب: مقاومته ضعيفة فوق 350°C.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-tf-38",
+   "type": "tf",
+   "question": "In typical scenarios, materials show a high creep rate at the beginning of their useful life.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Primary creep starts fast, then slows down",
+   "explain_ar": "الـ primary creep يبدأ بمعدل عالي ثم يتباطأ.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-tf-39",
+   "type": "tf",
+   "question": "Creep becomes a serious issue at cryogenic temperatures (typically below −150°C).",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Creep is a problem at ELEVATED temperatures (e.g., steel above 350°C), not at cryogenic temperatures.",
+   "explain_ar": "الـ creep مشكلة الحرارة العالية، مو البرد.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-tf-40",
+   "type": "tf",
+   "question": "Ductile fracture starts from inside the material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Voids form at the center of the neck first",
+   "explain_ar": "الفراغات تبدأ في منتصف الـ neck.",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-41",
+   "type": "tf",
+   "question": "Brittle fracture starts from inside the material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Brittle cracks start at surface flaws; ductile fracture starts inside",
+   "explain_ar": "هذا وصف الـ ductile. الـ brittle يبدأ من عيوب السطح.",
+   "sources": [
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-42",
+   "type": "tf",
+   "question": "Metals can become brittle at cryogenic temperatures.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide 39: transition temperature (see notes)",
+   "explain_ar": "حسب السلايد 39 (الأدق: BCC بس، شوف الملاحظات).",
+   "sources": [
+    "2023-S1"
+   ],
+   "flag": true,
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-43",
+   "type": "tf",
+   "question": "Metals usually show high toughness above the transition temperature.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Above the transition temperature = ductile and tough",
+   "explain_ar": "فوق الـ transition temperature المادة ductile و tough.",
+   "sources": [
+    "2023-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-44",
+   "type": "tf",
+   "question": "Transition temperature is the temperature between brittle and ductile fracture.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide 39",
+   "explain_ar": "تعريف السلايد 39.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-45",
+   "type": "tf",
+   "question": "The following figure shows the transgranular fracture.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Whole grains visible = intergranular",
+   "explain_ar": "حبيبات كاملة ظاهرة = intergranular، مو transgranular.",
+   "figure_html": "<img class=\"qimg\" src=\"img/3200a86e61.jpg\">",
+   "sources": [
+    "2023-S1"
+   ],
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-tf-46",
+   "type": "tf",
+   "question": "High magnitudes of static load can result in a brittle fatigue failure.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Fatigue needs CYCLIC (repeated) loading, not a static load.",
+   "explain_ar": "الـ fatigue يحتاج حمل متكرر.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-tf-47",
+   "type": "tf",
+   "question": "At sufficiently high temperatures, metals do not show strain hardening.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Above the recrystallization temperature new grains form, so no strain hardening (n = 0) – hot working.",
+   "explain_ar": "فوق الـ recrystallization ما فيه strain hardening.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-mc-1",
+   "type": "mcq",
+   "question": "Hooke's Law is applicable in which region?",
+   "options": [
+    "Necking",
+    "Elastic",
+    "Plastic"
+   ],
+   "answer": 1,
+   "explain_en": "σ = Eε is linear",
+   "explain_ar": "σ = Eε خطية، فهوك في المنطقة المرنة.",
+   "sources": [
+    "1436-M1",
+    "1437-M1",
+    "1437-M1b",
+    "Old-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-2",
+   "type": "mcq",
+   "question": "In the stress-strain curve, the yield point occurs:",
+   "options": [
+    "Just before fracture point",
+    "After plastic region",
+    "Before elastic region",
+    "In between plastic and elastic regions"
+   ],
+   "answer": 3,
+   "explain_en": "Yield separates the two regions",
+   "explain_ar": "الـ yield بين المنطقة المرنة واللدنة.",
+   "sources": [
+    "1437-M1"
+   ],
+   "basis": "Key",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-3",
+   "type": "mcq",
+   "question": "If stress is measured during a tensile test, which of the following would have the larger value?",
+   "options": [
+    "Engineering stress",
+    "True stress"
+   ],
+   "answer": 1,
+   "explain_en": "Area decreases in tension",
+   "explain_ar": "في الشد المساحة تقل، فالـ true أكبر.",
+   "sources": [
+    "2024-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-4",
+   "type": "mcq",
+   "question": "Which one of the following types of stress-strain relationship best describes the behavior of brittle materials?",
+   "options": [
+    "Perfect plastic",
+    "Perfect elastic",
+    "Perfect elastic and plastic",
+    "None of the above"
+   ],
+   "answer": 1,
+   "explain_en": "Fractures with no plastic region",
+   "explain_ar": "المواد الهشة تنكسر بدون منطقة لدنة.",
+   "sources": [
+    "2024-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-5",
+   "type": "mcq",
+   "question": "Which one of the following types of stress-strain relationships best describes the behavior of most metals at room temperature?",
+   "options": [
+    "Elastic and perfectly plastic",
+    "Perfect elastic",
+    "Elastic and strain hardening",
+    "Perfect plastic"
+   ],
+   "answer": 2,
+   "explain_en": "Typical metal curve",
+   "explain_ar": "هذا منحنى أغلب المعادن في حرارة الغرفة.",
+   "sources": [
+    "2024-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-6",
+   "type": "mcq",
+   "question": "Which of the following is a measure of stiffness?",
+   "options": [
+    "Modulus of elasticity",
+    "Modulus of plasticity",
+    "Resilience",
+    "Toughness"
+   ],
+   "answer": 0,
+   "explain_en": "E measures stiffness",
+   "explain_ar": "الـ E يقيس الـ stiffness.",
+   "sources": [
+    "2024-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-7",
+   "type": "mcq",
+   "question": "For the following statements:<br><span class='stmts'>(1) Glass is more elastic than rubber<br>(2) Rubber is more elastic than glass<br>(3) Steel is more elastic than rubber<br>(4) Rubber is more elastic than steel</span>",
+   "options": [
+    "(1) and (2) are correct",
+    "(1) and (3) are correct",
+    "(2) and (3) are correct",
+    "(2) and (4) are correct"
+   ],
+   "answer": 1,
+   "explain_en": "\"Elastic\" here = higher E (see notes)",
+   "explain_ar": "\"elastic\" هنا بمعنى E أعلى، عكس المعنى اليومي (شوف الملاحظات).",
+   "sources": [
+    "2024-S2"
+   ],
+   "basis": "Graded",
+   "topic": "Stress–strain curve & elasticity"
+  },
+  {
+   "id": "l4-mc-8",
+   "type": "mcq",
+   "question": "Which of the following is true for metals at their recrystallization temperature?",
+   "options": [
+    "n > 0 and K > σ<sub>Y</sub>",
+    "n > 0 and K = σ<sub>Y</sub>",
+    "n = 1 and K = σ<sub>Y</sub>",
+    "n = 0 and K = σ<sub>Y</sub>"
+   ],
+   "answer": 3,
+   "explain_en": "Perfectly plastic: σ = Kε⁰ = K = Y",
+   "explain_ar": "perfectly plastic: σ = Kε⁰ = K = Y.",
+   "sources": [
+    "2023-S1",
+    "2023-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-mc-9",
+   "type": "mcq",
+   "question": "At recrystallization temperature the metals become:",
+   "options": [
+    "Perfectly elastic",
+    "Perfectly plastic",
+    "Perfectly elastic and plastic"
+   ],
+   "answer": 1,
+   "explain_en": "No strain hardening at that temperature",
+   "explain_ar": "عند الـ recrystallization ما فيه strain hardening.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Strain hardening & flow curve"
+  },
+  {
+   "id": "l4-mc-10",
+   "type": "mcq",
+   "question": "What is the relation between true stress and engineering stress under shear loading? <i>Justify your selection.</i>",
+   "options": [
+    "True stress > engineering stress",
+    "True stress < engineering stress",
+    "True stress = engineering stress",
+    "True stress ≥ engineering stress"
+   ],
+   "answer": 2,
+   "explain_en": "Area constant in torsion/shear",
+   "explain_ar": "في الـ shear المساحة ثابتة.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Shear & torsion"
+  },
+  {
+   "id": "l4-mc-11",
+   "type": "mcq",
+   "question": "During bending test, the following stresses are developed in the sample:",
+   "options": [
+    "Compressive",
+    "Tensile",
+    "Compressive and tensile",
+    "Shear"
+   ],
+   "answer": 2,
+   "explain_en": "Top compressed, bottom stretched",
+   "explain_ar": "فوق ضغط وتحت شد.",
+   "sources": [
+    "Old-M2",
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Bending test"
+  },
+  {
+   "id": "l4-mc-12",
+   "type": "mcq",
+   "question": "Brittle materials are more likely to fail due to:",
+   "options": [
+    "Shear loading",
+    "Compressive loading",
+    "Tensile loading"
+   ],
+   "answer": 2,
+   "explain_en": "Brittle materials are weak in tension",
+   "explain_ar": "المواد الهشة ضعيفة في الشد.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Bending test"
+  },
+  {
+   "id": "l4-mc-13",
+   "type": "mcq",
+   "question": "It is preferred to use ceramics in which of the loading conditions?",
+   "options": [
+    "Bending",
+    "Compressive",
+    "Shear",
+    "Tensile"
+   ],
+   "answer": 1,
+   "explain_en": "Ceramics are strong in compression",
+   "explain_ar": "السيراميك قوي في الضغط.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Slides",
+   "topic": "Bending test"
+  },
+  {
+   "id": "l4-mc-14",
+   "type": "mcq",
+   "question": "Brinell hardness test is used for testing:",
+   "options": [
+    "Metals",
+    "Ceramics",
+    "Composites",
+    "Metals and ceramics"
+   ],
+   "answer": 0,
+   "explain_en": "Ceramics are too hard for a ball indenter",
+   "explain_ar": "السيراميك أقسى من كرة الـ Brinell.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-mc-15",
+   "type": "mcq",
+   "question": "Which of the following tests is suitable for soft materials?",
+   "options": [
+    "Vickers",
+    "Rockwell",
+    "Brinell"
+   ],
+   "answer": 2,
+   "explain_en": "Low-to-medium hardness",
+   "explain_ar": "الـ Brinell للمواد اللينة.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Hardness tests"
+  },
+  {
+   "id": "l4-mc-16",
+   "type": "mcq",
+   "question": "Which of the following materials have the highest hot hardness? <i>Justify your selection.</i>",
+   "options": [
+    "Low carbon steel",
+    "High carbon steel",
+    "High alloy steel"
+   ],
+   "answer": 2,
+   "explain_en": "Slide 20 (hot hardness chart)",
+   "explain_ar": "عناصر السبك تكوّن carbides تتحمل الحرارة.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Effect of temperature & recrystallization"
+  },
+  {
+   "id": "l4-mc-17",
+   "type": "mcq",
+   "question": "Which of the following is <b>not</b> linked with physical properties?",
+   "options": [
+    "Thermal expansion",
+    "Dielectric strength",
+    "Impact toughness",
+    "Specific heat"
+   ],
+   "answer": 2,
+   "explain_en": "It is a mechanical property",
+   "explain_ar": "الـ impact toughness خاصية ميكانيكية.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Toughness & material properties"
+  },
+  {
+   "id": "l4-mc-18",
+   "type": "mcq",
+   "question": "Fatigue failure is a type of: <i>(justify your selection)</i>",
+   "options": [
+    "Ductile fracture",
+    "Brittle fracture"
+   ],
+   "answer": 1,
+   "explain_en": "Crack grows with little plastic deformation",
+   "explain_ar": "الشق ينمو مع كل دورة بدون تشوه لدن.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-mc-19",
+   "type": "mcq",
+   "question": "A 1045 steel component is subjected to a continuous, non-varying load. Is it important to consider the endurance limit in its design? <i>Justify your selection.</i>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": 1,
+   "explain_en": "Constant load = no cyclic loading = no fatigue",
+   "explain_ar": "الحمل ثابت، فما فيه fatigue.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Fatigue"
+  },
+  {
+   "id": "l4-mc-20",
+   "type": "mcq",
+   "question": "Creep is defined as:",
+   "options": [
+    "Elastic deformation under varying load",
+    "Elastic deformation under a long-lasting static load",
+    "Permanent plastic deformation under varying load",
+    "Permanent plastic deformation under static load"
+   ],
+   "answer": 3,
+   "explain_en": "Creep = slow permanent deformation",
+   "explain_ar": "الـ creep تشوه دائم تحت حمل ثابت.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-mc-21",
+   "type": "mcq",
+   "question": "Due to creep, steels could not be selected in applications where temperatures are:",
+   "options": [
+    "200°C or above",
+    "250°C or above",
+    "350°C or above",
+    "400°C or above"
+   ],
+   "answer": 2,
+   "explain_en": "Slide 23",
+   "explain_ar": "الـ steel يزحف فوق 350°C.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-mc-22",
+   "type": "mcq",
+   "question": "At cryogenic temperatures, metals usually show:",
+   "options": [
+    "Ductile fracture",
+    "Brittle fracture"
+   ],
+   "answer": 1,
+   "explain_en": "Slide 39 (see notes)",
+   "explain_ar": "حسب السلايد 39 (شوف الملاحظات).",
+   "sources": [
+    "2023-Q2"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-mc-23",
+   "type": "mcq",
+   "question": "Which of the following materials will <b>not</b> show ductile fracture at room temperature?",
+   "options": [
+    "Nickel",
+    "Aluminum oxide (Al₂O₃)",
+    "Titanium",
+    "Polyethylene"
+   ],
+   "answer": 1,
+   "explain_en": "Ceramic, brittle at room temperature",
+   "explain_ar": "الـ Al₂O₃ سيراميك هش.",
+   "sources": [
+    "2023-Q2"
+   ],
+   "basis": "Slides",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-mc-24",
+   "type": "mcq",
+   "question": "The figure below shows which type of fracture? <i>Justify your selection.</i>",
+   "options": [
+    "Ductile fracture",
+    "Brittle fracture"
+   ],
+   "answer": 0,
+   "explain_en": "Dimples = microvoid coalescence",
+   "explain_ar": "الـ dimples علامة الـ ductile.",
+   "figure_html": "<img class=\"qimg\" src=\"img/743bf6b5ec.jpg\">",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Fracture & transition temperature"
+  },
+  {
+   "id": "l4-mc-25",
+   "type": "mcq",
+   "question": "Which property describes a material's ability to absorb energy and plastically deform before fracturing?",
+   "options": [
+    "Strength",
+    "Toughness",
+    "Stiffness",
+    "Ductility"
+   ],
+   "answer": 1,
+   "explain_en": "Area under the whole curve",
+   "explain_ar": "الـ toughness = الطاقة تحت المنحنى كامل.",
+   "sources": [
+    "Mid1-1448"
+   ],
+   "basis": "Slides",
+   "topic": "Toughness & material properties"
+  },
+  {
+   "id": "l4-mc-27",
+   "type": "mcq",
+   "question": "Creep occurs in which of the following materials?",
+   "options": [
+    "Plain carbon steels",
+    "Titanium",
+    "Aluminum",
+    "All of these"
+   ],
+   "answer": 3,
+   "explain_en": "Any metal creeps under a constant load if the temperature is high enough (about > 0.5Tm).",
+   "explain_ar": "كل المعادن تزحف لو الحرارة عالية.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Creep"
+  },
+  {
+   "id": "l4-es-1",
+   "type": "essay",
+   "question": "Draw a typical engineering stress-strain curve for a tensile test. Indicate the important points and regions on the curve, and label the uniform elongation region.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"460\" height=\"250\" viewBox=\"0 0 460 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"50\" y1=\"220\" x2=\"440\" y2=\"220\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"220\" x2=\"50\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"245.0\" y=\"236\" text-anchor=\"middle\">Engineering strain, e</text><text x=\"36\" y=\"117.5\" text-anchor=\"middle\" transform=\"rotate(-90 36 117.5)\">Engineering stress, σ</text>\n<path d=\"M50 220 L90 90 Q120 70 180 55 Q250 42 290 45 Q350 55 395 110\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.4\"/>\n<line x1=\"60\" y1=\"220\" x2=\"100\" y2=\"90\" stroke=\"#888\" stroke-dasharray=\"4 3\"/>\n<text x=\"54\" y=\"234\" font-size=\"8.5\" fill=\"#555\">0.2%</text>\n<circle cx=\"93\" cy=\"85\" r=\"3.5\" fill=\"#c0392b\"/><text x=\"40\" y=\"80\" fill=\"#c0392b\" font-weight=\"bold\">Y (yield)</text>\n<circle cx=\"285\" cy=\"44\" r=\"3.5\" fill=\"#c0392b\"/><text x=\"262\" y=\"34\" fill=\"#c0392b\" font-weight=\"bold\">TS (max load)</text>\n<text x=\"400\" y=\"112\" fill=\"#c0392b\" font-weight=\"bold\">× Fracture</text>\n<line x1=\"285\" y1=\"44\" x2=\"285\" y2=\"220\" stroke=\"#aaa\" stroke-dasharray=\"3 3\"/>\n<line x1=\"93\" y1=\"85\" x2=\"93\" y2=\"220\" stroke=\"#aaa\" stroke-dasharray=\"3 3\"/>\n<text x=\"60\" y=\"160\" font-size=\"9\">Elastic</text><text x=\"60\" y=\"171\" font-size=\"9\">(Hooke)</text>\n<line x1=\"95\" y1=\"195\" x2=\"283\" y2=\"195\" stroke=\"#2e8b57\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<text x=\"189\" y=\"190\" fill=\"#2e8b57\" text-anchor=\"middle\" font-weight=\"bold\">Uniform elongation</text>\n<text x=\"189\" y=\"207\" fill=\"#2e8b57\" text-anchor=\"middle\" font-size=\"8.5\">(strain hardening, area reduces uniformly)</text>\n<line x1=\"287\" y1=\"160\" x2=\"395\" y2=\"160\" stroke=\"#d4880f\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<text x=\"340\" y=\"153\" fill=\"#d4880f\" text-anchor=\"middle\" font-weight=\"bold\">Necking</text>\n<text x=\"160\" y=\"100\" font-size=\"9\" fill=\"#444\">Plastic region</text></svg></div><ul>\n<li><b>Elastic region:</b> straight line from the origin; Hooke's law applies (σ = Ee); slope = E.</li>\n<li><b>Yield point (Y):</b> end of the elastic region; found by the <b>0.2% offset</b> line drawn parallel to the elastic line.</li>\n<li><b>Plastic region:</b> after Y; the material strain hardens, so stress keeps rising.</li>\n<li><b>Tensile strength (TS):</b> the maximum point of the curve (maximum load), TS = F<sub>max</sub>/A₀.</li>\n<li><b>Uniform elongation:</b> from Y to TS; the specimen stretches and its area reduces <b>uniformly</b> along the gage length.</li>\n<li><b>Necking:</b> after TS; deformation localizes in one spot, the load drops, then <b>fracture</b>.</li>\n</ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-2",
+   "type": "essay",
+   "question": "Draw the stress-strain curve for the following types of materials: (1) Perfectly elastic (2) Elastic and perfectly plastic (3) Elastic and strain hardening.",
+   "answer_html": "<div class=\"qfig\"><div class=\"row\"><svg width=\"170\" height=\"160\" viewBox=\"0 0 170 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"25\" y1=\"115\" x2=\"150\" y2=\"115\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"25\" y1=\"115\" x2=\"25\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"87.5\" y=\"131\" text-anchor=\"middle\">Strain</text><text x=\"11\" y=\"65.0\" text-anchor=\"middle\" transform=\"rotate(-90 11 65.0)\">Stress</text><path d=\"M25 115 L95 30\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.4\"/><text x=\"98\" y=\"30\" fill=\"#c0392b\">×</text><text x=\"85\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"9.5\">(1) Perfectly elastic</text></svg><svg width=\"170\" height=\"160\" viewBox=\"0 0 170 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"25\" y1=\"115\" x2=\"150\" y2=\"115\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"25\" y1=\"115\" x2=\"25\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"87.5\" y=\"131\" text-anchor=\"middle\">Strain</text><text x=\"11\" y=\"65.0\" text-anchor=\"middle\" transform=\"rotate(-90 11 65.0)\">Stress</text><path d=\"M25 115 L55 50 L140 50\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.4\"/><text x=\"58\" y=\"44\" fill=\"#c0392b\" font-size=\"9\">Y</text><text x=\"85\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"9.5\">(2) Elastic–perfectly plastic</text></svg><svg width=\"170\" height=\"160\" viewBox=\"0 0 170 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"25\" y1=\"115\" x2=\"150\" y2=\"115\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"25\" y1=\"115\" x2=\"25\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"87.5\" y=\"131\" text-anchor=\"middle\">Strain</text><text x=\"11\" y=\"65.0\" text-anchor=\"middle\" transform=\"rotate(-90 11 65.0)\">Stress</text><path d=\"M25 115 L50 60 Q90 35 140 25\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.4\"/><text x=\"52\" y=\"56\" fill=\"#c0392b\" font-size=\"9\">Y</text><text x=\"85\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"9.5\">(3) Elastic + strain hardening</text></svg></div></div><ul>\n<li><b>(1) Perfectly elastic:</b> straight line up to fracture, no yielding. Example: brittle materials such as ceramics and glass.</li>\n<li><b>(2) Elastic and perfectly plastic:</b> straight line up to Y, then a horizontal line (stress stays constant; n = 0). Example: metals above their recrystallization temperature.</li>\n<li><b>(3) Elastic and strain hardening:</b> straight line up to Y, then a rising curve (σ = Kεⁿ, n > 0). Example: most metals at room temperature.</li>\n</ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-3",
+   "type": "essay",
+   "question": "Based on the diagram below, connect each curve number with only the ONE best sentence that describes it.<div class='fig'><svg width=\"330\" height=\"150\" viewBox=\"0 0 330 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\">\n<line x1=\"30\" y1=\"130\" x2=\"320\" y2=\"130\" stroke=\"#222\"/><line x1=\"30\" y1=\"130\" x2=\"30\" y2=\"8\" stroke=\"#222\"/>\n<text x=\"175\" y=\"146\" text-anchor=\"middle\">Strain</text><text x=\"12\" y=\"70\" transform=\"rotate(-90 12 70)\" text-anchor=\"middle\">Stress</text>\n<path d=\"M30 130 L58 20 Q62 12 68 16\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2\"/><text x=\"72\" y=\"19\">1</text>\n<path d=\"M30 130 L52 58 Q80 42 120 44 Q150 48 175 88\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2\"/><text x=\"179\" y=\"94\">2</text>\n<path d=\"M30 130 L40 100 Q50 95 70 98 L290 122\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2\"/><text x=\"294\" y=\"125\">3</text>\n</svg></div><div class='combos'><div>Low strength, low ductility, low toughness<br>High strength, low ductility, low toughness<br>Low strength, low ductility, high toughness<br>Low strength, high ductility, low toughness</div><div>Low strength, high ductility, high toughness<br>High strength, low ductility, high toughness<br>High strength, high ductility, low toughness<br>High strength, high ductility, high toughness</div></div>",
+   "answer_html": "<table class=\"m\"><tr><th>Curve</th><th>Answer</th><th>Why</th></tr>\n<tr><td>1</td><td><b>High strength, low ductility, low toughness</b></td><td>Highest peak, breaks at very small strain → small area under the curve</td></tr>\n<tr><td>2</td><td><b>High strength, high ductility, high toughness</b></td><td>High peak and large strain → largest area under the curve</td></tr>\n<tr><td>3</td><td><b>Low strength, high ductility, low toughness</b></td><td>Low peak, long strain, but the area is still small</td></tr></table>\n<p class=\"tip\">Toughness = area under the whole curve. It needs both height (strength) and width (ductility).</p>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-4",
+   "type": "essay",
+   "question": "(i) What do you understand by work hardening in metals? (ii) Discuss in detail how the work hardening is caused in the metals. (iii) Identify one advantage and one disadvantage of a work-hardened metal.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"440\" height=\"120\" viewBox=\"0 0 440 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs>\n<rect x=\"10\" y=\"10\" width=\"190\" height=\"95\" fill=\"#f4f7fb\" stroke=\"#333\"/>\n<text x=\"105\" y=\"118\" text-anchor=\"middle\" font-size=\"9\">Before: few dislocations, move easily</text>\n<g stroke=\"#1f4e8c\" stroke-width=\"2\"><path d=\"M40 40 l0 14 M33 54 l14 0\"/><path d=\"M110 70 l0 14 M103 84 l14 0\"/><path d=\"M160 35 l0 14 M153 49 l14 0\"/></g>\n<line x1=\"210\" y1=\"57\" x2=\"235\" y2=\"57\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"222\" y=\"50\" text-anchor=\"middle\" font-size=\"8.5\">deform</text>\n<rect x=\"240\" y=\"10\" width=\"190\" height=\"95\" fill=\"#f4f7fb\" stroke=\"#333\"/>\n<path d=\"M330 10 L310 60 L340 105\" fill=\"none\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n<text x=\"345\" y=\"25\" font-size=\"8\" fill=\"#777\">grain boundary</text>\n<g stroke=\"#c0392b\" stroke-width=\"2\"><path d=\"M255 25 l0 12 M249 37 l12 0\"/><path d=\"M270 40 l0 12 M264 52 l12 0\"/><path d=\"M262 60 l0 12 M256 72 l12 0\"/><path d=\"M285 30 l0 12 M279 42 l12 0\"/><path d=\"M290 70 l0 12 M284 82 l12 0\"/><path d=\"M300 50 l0 12 M294 62 l12 0\"/><path d=\"M275 82 l0 12 M269 94 l12 0\"/><path d=\"M298 88 l0 12 M292 100 l12 0\"/><path d=\"M358 40 l0 12 M352 52 l12 0\"/><path d=\"M372 65 l0 12 M366 77 l12 0\"/><path d=\"M390 30 l0 12 M384 42 l12 0\"/><path d=\"M405 75 l0 12 M399 87 l12 0\"/><path d=\"M380 88 l0 12 M374 100 l12 0\"/><path d=\"M320 45 l0 12 M314 57 l12 0\"/></g>\n<text x=\"335\" y=\"118\" text-anchor=\"middle\" font-size=\"8.5\">After: tangled, blocked at grain boundaries</text></svg></div><p><b>(i) Definition:</b> Work (strain) hardening is the increase in strength and hardness of a metal as it is plastically deformed. It happens in the plastic region, after yielding.</p>\n<p><b>(ii) Cause:</b></p><ul>\n<li>Plastic deformation happens by the movement of <b>dislocations</b>.</li>\n<li>As deformation continues, new dislocations are created, so the <b>dislocation density increases</b>.</li>\n<li>The dislocations <b>interact and tangle</b> with each other, and they are <b>blocked (piled up) at grain boundaries</b>, which act as barriers.</li>\n<li>Moving them further needs a <b>higher shear stress</b>, so the metal becomes stronger and harder. This is why true stress keeps rising in the plastic region (σ = Kεⁿ, n > 0).</li></ul>\n<p><b>(iii)</b> <b>Advantage:</b> higher strength and hardness without heat treatment (e.g., cold-rolled sheet). <b>Disadvantage:</b> lower ductility; the metal becomes harder to form further and may crack (needs annealing).</p>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-5",
+   "type": "essay",
+   "question": "Draw a figure and discuss in detail the effect of increasing the temperature on the strength and ductility, grain size, and residual stresses.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"470\" height=\"270\" viewBox=\"0 0 470 270\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs>\n<line x1=\"50\" y1=\"200\" x2=\"450\" y2=\"200\" stroke=\"#222\" marker-end=\"url(#ar)\"/>\n<line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/>\n<text x=\"455\" y=\"204\" font-size=\"9\">T</text>\n<line x1=\"170\" y1=\"15\" x2=\"170\" y2=\"245\" stroke=\"#aaa\" stroke-dasharray=\"4 3\"/>\n<line x1=\"300\" y1=\"15\" x2=\"300\" y2=\"245\" stroke=\"#aaa\" stroke-dasharray=\"4 3\"/>\n<text x=\"110\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Recovery</text>\n<text x=\"235\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Recrystallization</text>\n<text x=\"375\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Grain growth</text>\n<path d=\"M55 40 Q120 45 165 120 L175 175 Q200 190 440 192\" fill=\"none\" stroke=\"#d4880f\" stroke-width=\"2\"/><text x=\"60\" y=\"34\" fill=\"#d4880f\" font-size=\"9\">Residual stress</text>\n<path d=\"M55 60 L160 70 Q210 140 300 150 L440 160\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.2\"/><text x=\"350\" y=\"153\" fill=\"#c0392b\" font-size=\"9\">Strength</text>\n<path d=\"M55 180 L160 172 Q210 100 300 90 L440 80\" fill=\"none\" stroke=\"#2e8b57\" stroke-width=\"2.2\"/><text x=\"355\" y=\"75\" fill=\"#2e8b57\" font-size=\"9\">Ductility</text>\n<path d=\"M300 182 Q370 176 440 130\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/><text x=\"400\" y=\"122\" fill=\"#1f4e8c\" font-size=\"9\">Grain size</text>\n<g fill=\"none\" stroke=\"#555\">\n<path d=\"M58 210 l20 5 l5 15 l-18 8 l-10 -12 z M80 212 l25 8 l-5 18 l-17 -3 M108 210 l20 12 l-10 15 M130 212 l22 4 l4 18 l-20 4\"/>\n<rect x=\"180\" y=\"208\" width=\"18\" height=\"16\"/><rect x=\"200\" y=\"210\" width=\"16\" height=\"15\"/><rect x=\"220\" y=\"208\" width=\"18\" height=\"17\"/><rect x=\"242\" y=\"210\" width=\"16\" height=\"15\"/><rect x=\"262\" y=\"208\" width=\"18\" height=\"17\"/>\n<rect x=\"310\" y=\"206\" width=\"45\" height=\"30\"/><rect x=\"360\" y=\"206\" width=\"40\" height=\"30\"/><rect x=\"405\" y=\"206\" width=\"35\" height=\"30\"/>\n</g>\n<text x=\"110\" y=\"250\" text-anchor=\"middle\" font-size=\"8.5\">elongated cold-worked grains</text>\n<text x=\"235\" y=\"250\" text-anchor=\"middle\" font-size=\"8.5\">new small strain-free grains</text>\n<text x=\"375\" y=\"250\" text-anchor=\"middle\" font-size=\"8.5\">grains grow larger</text></svg></div><p>When a cold-worked metal is heated, it passes through three stages:</p><ul>\n<li><b>Recovery (low temperature):</b> atoms gain energy and dislocations rearrange. <b>Residual stresses are relieved</b>. Strength, ductility and grain size change very little.</li>\n<li><b>Recrystallization (≈ 0.5 T<sub>m</sub>):</b> <b>new, small, strain-free grains</b> form and replace the deformed grains. <b>Strength drops sharply</b> and <b>ductility rises sharply</b>. Residual stresses are removed.</li>\n<li><b>Grain growth (higher temperature):</b> the new grains <b>grow larger</b>. Strength decreases a little more, ductility increases a little more.</li></ul>\n<p class=\"tip\">Summary: temperature ↑ → strength ↓, ductility ↑, residual stress ↓ (gone after recrystallization), grain size: small new grains, then larger.</p>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-6",
+   "type": "essay",
+   "question": "What is recrystallization in metals and what is its significance (benefit) in manufacturing processes?",
+   "answer_html": "<p><b>Recrystallization</b> is the formation of <b>new strain-free grains</b> in a cold-worked metal when it is heated to about <b>0.5 T<sub>m</sub></b> (absolute temperature). The recrystallization temperature is defined as the temperature at which this happens in about <b>one hour</b>.</p>\n<p><b>Significance in manufacturing:</b></p><ul>\n<li><b>Hot working</b> (forging, rolling, extrusion) is done above the recrystallization temperature: the metal does not strain harden (perfectly plastic, n = 0), so <b>large deformation is possible with lower forces</b> and less power.</li>\n<li>No cracking, because ductility stays high.</li>\n<li>In <b>annealing</b>, it restores ductility to a cold-worked part so it can be formed again.</li></ul>\n<p class=\"tip\">Example: iron, T<sub>m</sub> = 1538°C = 1811 K → 0.5 × 1811 = 905 K ≈ 632°C.</p>",
+   "sources": [
+    "Final 2020 Q1(vi)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l4-es-7",
+   "type": "essay",
+   "question": "Deduce the Brinell hardness number for an extremely hard material.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"300\" height=\"120\" viewBox=\"0 0 300 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs>\n<rect x=\"20\" y=\"70\" width=\"260\" height=\"40\" fill=\"#e9eef5\" stroke=\"#333\"/>\n<circle cx=\"150\" cy=\"45\" r=\"35\" fill=\"#cfd6e1\" stroke=\"#333\"/>\n<line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"8\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"158\" y=\"10\">F</text>\n<line x1=\"115\" y1=\"45\" x2=\"185\" y2=\"45\" stroke=\"#1f4e8c\" stroke-dasharray=\"3 2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\">D_b</text>\n<line x1=\"126\" y1=\"72\" x2=\"174\" y2=\"72\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"150\" y=\"88\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\">D_i</text></svg></div><p>Brinell hardness number:</p>\n<p class=\"eq\">HB = 2F / [ π D<sub>b</sub> ( D<sub>b</sub> − √(D<sub>b</sub>² − D<sub>i</sub>²) ) ]</p>\n<p>For an <b>extremely hard</b> material, the ball barely makes an indentation, so <b>D<sub>i</sub> → 0</b>:</p>\n<p class=\"eq\">√(D<sub>b</sub>² − 0) = D<sub>b</sub> &nbsp;→&nbsp; denominator = πD<sub>b</sub>(D<sub>b</sub> − D<sub>b</sub>) = 0</p>\n<p class=\"eq\">HB = 2F / 0 → <b>∞</b></p>\n<p>So the Brinell number becomes extremely large (approaches infinity): the smaller the indentation, the harder the material. This is why Brinell is not suitable for very hard materials.</p>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-8",
+   "type": "essay",
+   "question": "Discuss in detail how fatigue failure happens in engineering materials. Also, explain how fatigue failure can be avoided in engineering materials.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"360\" height=\"180\" viewBox=\"0 0 360 180\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"45\" y1=\"150\" x2=\"340\" y2=\"150\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"150\" x2=\"45\" y2=\"12\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"192.5\" y=\"166\" text-anchor=\"middle\">Number of cycles, N (log)</text><text x=\"31\" y=\"81.0\" text-anchor=\"middle\" transform=\"rotate(-90 31 81.0)\">Stress amplitude, S</text>\n<path d=\"M50 25 Q120 40 170 100 L330 100\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.2\"/><text x=\"250\" y=\"94\" fill=\"#1f4e8c\" font-size=\"9\">Steel</text>\n<path d=\"M50 45 Q110 65 150 110 Q240 135 330 142\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.2\"/><text x=\"260\" y=\"128\" fill=\"#c0392b\" font-size=\"9\">Aluminum</text>\n<line x1=\"45\" y1=\"100\" x2=\"170\" y2=\"100\" stroke=\"#999\" stroke-dasharray=\"4 3\"/>\n<text x=\"52\" y=\"96\" font-size=\"8.5\">Endurance limit</text></svg></div><p><b>How fatigue happens:</b></p><ul>\n<li>Components under <b>repeated (cyclic) loading</b> (gears, shafts, cams, dies) fail at a stress <b>below</b> the static failure stress, often below the yield strength.</li>\n<li><b>Crack initiation:</b> a small crack starts at a stress concentration (surface scratch, notch, sharp corner, inclusion).</li>\n<li><b>Crack propagation:</b> the crack grows a little with <b>every cycle</b>.</li>\n<li><b>Final fracture:</b> when the crack reaches the <b>critical length</b>, the remaining section breaks suddenly. The fracture looks <b>brittle</b> (little plastic deformation, no necking).</li></ul>\n<p><b>How to avoid it:</b></p><ul>\n<li>Keep the working stress <b>below the endurance limit</b> (from the S–N curve).</li>\n<li>Choose a material that has an endurance limit (e.g., <b>steel</b>; aluminum has none).</li>\n<li>Avoid stress concentrations: no sharp corners or notches (use fillets), and a <b>smooth surface finish</b>.</li>\n<li>Remove inclusions and surface defects; surface treatments that add compressive surface stress (e.g., shot peening).</li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-9",
+   "type": "essay",
+   "question": "Draw a figure and then discuss the effect of the hard inclusion on the fracture of materials.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"470\" height=\"140\" viewBox=\"0 0 470 140\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs>\n<rect x=\"10\" y=\"20\" width=\"120\" height=\"80\" fill=\"#f4f7fb\" stroke=\"#333\"/><circle cx=\"70\" cy=\"60\" r=\"14\" fill=\"#9aa7bb\" stroke=\"#333\"/>\n<text x=\"70\" y=\"118\" text-anchor=\"middle\" font-size=\"9\">(a) Before deformation</text>\n<line x1=\"135\" y1=\"60\" x2=\"160\" y2=\"60\" stroke=\"#222\" marker-end=\"url(#ar)\"/>\n<rect x=\"165\" y=\"35\" width=\"140\" height=\"50\" fill=\"#f4f7fb\" stroke=\"#333\"/><ellipse cx=\"235\" cy=\"60\" rx=\"40\" ry=\"8\" fill=\"#9aa7bb\" stroke=\"#333\"/>\n<text x=\"235\" y=\"103\" text-anchor=\"middle\" font-size=\"9\">Soft inclusion: deforms</text><text x=\"235\" y=\"115\" text-anchor=\"middle\" font-size=\"9\">with matrix → no void</text>\n<rect x=\"320\" y=\"35\" width=\"140\" height=\"50\" fill=\"#f4f7fb\" stroke=\"#333\"/>\n<path d=\"M360 60 Q375 52 390 60 Q375 68 360 60\" fill=\"#fff\" stroke=\"#c0392b\"/><path d=\"M400 60 Q415 52 430 60 Q415 68 400 60\" fill=\"#fff\" stroke=\"#c0392b\"/>\n<circle cx=\"395\" cy=\"60\" r=\"10\" fill=\"#4b5668\" stroke=\"#333\"/>\n<text x=\"374\" y=\"47\" fill=\"#c0392b\" font-size=\"8.5\">void</text><text x=\"412\" y=\"47\" fill=\"#c0392b\" font-size=\"8.5\">void</text>\n<text x=\"390\" y=\"103\" text-anchor=\"middle\" font-size=\"9\">Hard inclusion: does not</text><text x=\"390\" y=\"115\" text-anchor=\"middle\" font-size=\"9\">deform → voids form</text></svg></div><ul>\n<li>Inclusions are small foreign particles (impurities) inside the metal.</li>\n<li>A <b>soft inclusion</b> deforms together with the ductile matrix, so it stretches and <b>no void forms</b>.</li>\n<li>A <b>hard inclusion</b> does <b>not conform</b> to the deformation of the ductile matrix. The matrix separates from it (or the inclusion cracks), creating <b>internal voids</b> around it.</li>\n<li>With more deformation, the voids <b>grow and join (coalesce)</b> into an internal crack, which leads to <b>ductile fracture</b> (cup-and-cone).</li>\n<li>So hard inclusions <b>reduce ductility</b> and make fracture happen earlier.</li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-es-10",
+   "type": "essay",
+   "question": "Sketch the relationship between temperature and strength for Polymer, Aluminum and Ceramic on the same figure.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"360\" height=\"190\" viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"45\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"160\" x2=\"45\" y2=\"12\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"192.5\" y=\"176\" text-anchor=\"middle\">Temperature</text><text x=\"31\" y=\"86.0\" text-anchor=\"middle\" transform=\"rotate(-90 31 86.0)\">Strength</text>\n<path d=\"M50 30 L180 32 Q250 40 300 120 L315 158\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.2\"/><text x=\"190\" y=\"26\" fill=\"#1f4e8c\" font-weight=\"bold\">Ceramic</text>\n<path d=\"M50 80 Q100 82 140 120 L160 158\" fill=\"none\" stroke=\"#2e8b57\" stroke-width=\"2.2\"/><text x=\"100\" y=\"76\" fill=\"#2e8b57\" font-weight=\"bold\">Aluminum</text>\n<path d=\"M50 125 Q70 128 85 158\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.2\"/><text x=\"55\" y=\"118\" fill=\"#c0392b\" font-weight=\"bold\">Polymer</text></svg></div><ul>\n<li>All three lose strength as the temperature increases.</li>\n<li><b>Polymer:</b> lowest strength; loses it at low temperatures (a few hundred °C at most).</li>\n<li><b>Aluminum:</b> medium strength; drops at moderate temperatures (low melting point, ≈ 660°C).</li>\n<li><b>Ceramic:</b> keeps its strength up to very high temperatures (best hot strength and hot hardness).</li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-1",
+   "type": "problem",
+   "question": "A specimen of a tensile test has a length of 80 mm and it has an area of 200 mm². During the test the specimen yields under a load of 98,000 N and the specimen extended to 80.6 mm. During the test the maximum load reached was 180,500 N and at this point the specimen was 89.3 mm long. Determine: (i) yield strength, (ii) engineering strain at yield point, (iii) modulus of elasticity, (iv) tensile strength, (v) if fracture occurs at a gage length of 92.6 mm, determine the ductility.",
+   "answer_html": "<ul><li>Y = 98,000 / 200 = <b>490 MPa</b></li><li>e at yield = (80.6 − 80) / 80 = <b>0.0075</b></li><li>E = 490 / 0.0075 = <b>65,333 MPa ≈ 65.3 GPa</b></li><li>TS = 180,500 / 200 = <b>902.5 MPa</b></li><li>EL = (92.6 − 80) / 80 = <b>15.75%</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-2",
+   "type": "problem",
+   "question": "A tensile test uses a test specimen that has a gage length of 60 mm and an area = 300 mm². During the test the specimen yields under a load of 98,000 N and the corresponding gage length = 60.4 mm. The maximum load of 168,000 N is reached at a gage length = 64.2 mm. Determine: (a) yield strength, (b) modulus of elasticity, (c) tensile strength, (d) if fracture occurs at a gage length of 68.1 mm, determine the percent elongation, (e) if the specimen necked to an area = 95 mm², determine the percent reduction in area.",
+   "answer_html": "<ul><li>Y = 98,000 / 300 = <b>326.7 MPa</b>; e = 0.4 / 60 = 0.00667</li><li>E = 326.7 / 0.00667 = <b>49,000 MPa = 49 GPa</b></li><li>TS = 168,000 / 300 = <b>560 MPa</b></li><li>EL = (68.1 − 60) / 60 = <b>13.5%</b>; RA = (300 − 95) / 300 = <b>68.3%</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-3",
+   "type": "problem",
+   "question": "A round section of wrought iron of a diameter of 12.5 mm and a gauge length of 100 mm was tested in tension up to fracture and the following observations were made: yield load 29.6 kN when gauge length was 101.2 mm; maximum load 44.8 kN when gauge length became 116.3 mm; load at fracture 37 kN; diameter at fractured neck 9.1 mm; total extension in sample 27.6 mm. Determine: (i) the yield strength, (ii) the ultimate tensile strength, (iii) the actual breaking strength, (iv) the percentage elongation.",
+   "answer_html": "<ul><li>A₀ = π(12.5)²/4 = 122.7 mm²</li><li>(i) Y = 29,600 / 122.7 = <b>241.2 MPa</b>; (ii) UTS = 44,800 / 122.7 = <b>365.1 MPa</b></li><li>(iii) A<sub>f</sub> = π(9.1)²/4 = 65.04 mm² → breaking strength = 37,000 / 65.04 = <b>568.9 MPa</b></li><li>(iv) EL = 27.6 / 100 = <b>27.6%</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-4",
+   "type": "problem",
+   "question": "A metal is deformed in a tension test into its plastic region. The starting cylindrical specimen had a gage length = 50 mm and diameter of 10 mm. At one point in the tensile test, the gage length = 53 mm, and the corresponding engineering stress = 200 MPa was observed. Then a maximum load of 23,550 N was observed at the gauge length = 62 mm. Determine the engineering and true tensile strength of the tested material. Also, determine the strength coefficient and the strain-hardening exponent for this material.",
+   "answer_html": "<ul><li>A₀ = π(10)²/4 = 78.54 mm²; engineering TS = 23,550 / 78.54 = <b>299.8 ≈ 300 MPa</b></li><li>True TS = 300 × (62/50) = <b>371.8 MPa</b></li><li>Point 1: σ = 200 × 1.06 = 212 MPa, ε = ln(53/50) = 0.0583. Point 2: σ = 371.8 MPa, ε = ln(62/50) = 0.2151</li><li>n = ln(371.8/212) / ln(0.2151/0.0583) = <b>0.43</b>; K = 371.8 / 0.2151<sup>0.43</sup> = <b>≈ 720 MPa</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-5",
+   "type": "problem",
+   "question": "A tensile test uses a test specimen with a gauge length of 50 mm and an area = 200 mm². During the test, the specimen yields under a load of 98,000 N. The corresponding gauge length = 50.23 mm. This is the 0.2% yield point. The maximum load of 168,000 N is reached at a gauge length = 64.2 mm. Determine (a) yield strength, (b) modulus of elasticity, and (c) flow curve parameters.",
+   "answer_html": "<ul><li>Y = 98,000 / 200 = <b>490 MPa</b></li><li>Total strain = 0.23/50 = 0.0046; elastic = 0.0046 − 0.002 = 0.0026 → E = 490 / 0.0026 = <b>188,462 MPa ≈ 188.5 GPa</b></li><li>Yield: σ = 490 × 1.0046 = 492.3 MPa, ε = ln(1.0046) = 0.00459</li><li>Max load: A = 200 × 50/64.2 = 155.8 mm², σ = 1078.6 MPa, ε = ln(64.2/50) = 0.2500</li><li>n = ln(1078.6/492.3) / ln(0.25/0.00459) = <b>0.196</b>; K = 1078.6 / 0.25<sup>0.196</sup> = <b>≈ 1416 MPa</b> (see notes)</li></ul><p class=\"tip\"><b>Final 2021 version</b> (radius 7.98 mm → A = 200 mm², no 0.2% offset given) also asked: UTS = 168,000/200 = <b>840 MPa</b>; true yield = 490 × 1.0046 = <b>492.3 MPa</b>; true tensile strength = <b>1078.6 MPa</b>. Without the offset, E = 490/(0.23/50) = <b>106,522 MPa</b>.</p>",
+   "sources": [
+    "Final 2021 Q3"
+   ],
+   "final": true
+  },
+  {
+   "id": "l4-pr-6",
+   "type": "problem",
+   "question": "A steel test specimen (modulus of elasticity = 30×10⁶ lb/in²) in a compression test has a starting height = 2.0 in and diameter = 1.5 in. The metal yields (0.2% offset) at a load = 140,000 lb. At a load of 260,000 lb, the height has been reduced to 1.6 in. Determine (a) yield strength and (b) flow curve parameters.",
+   "answer_html": "<ul><li>A₀ = π(1.5)²/4 = 1.767 in²; Y = 140,000 / 1.767 = <b>79,224 lb/in²</b></li><li>Elastic strain = 79,224 / 30×10⁶ = 0.00264; + 0.002 offset = 0.00464 → h = 2(1 − 0.00464) = 1.9907 in</li><li>Yield: A = 1.775 in², σ = 78,856 lb/in², |ε| = ln(2/1.9907) = 0.00465</li><li>Second point: A = 1.767 × 2/1.6 = 2.209 in², σ = 117,704 lb/in², |ε| = ln(2/1.6) = 0.2231</li><li>n = ln(117,704/78,856) / ln(0.2231/0.00465) = <b>0.1035</b>; K = <b>≈ 137,470 lb/in²</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-7",
+   "type": "problem",
+   "question": "A steel test specimen having modulus of elasticity = 206 GPa in a compression test has a starting height = 50 mm and diameter = 38 mm. The metal yields at a load = 623 kN. At a load of 1157 kN, the height is reduced to 40 mm. Determine (a) yield strength of the specimen, (b) strength coefficient and strain hardening exponent.",
+   "answer_html": "<ul><li>A₀ = π(38)²/4 = 1134.1 mm²; Y = 623,000 / 1134.1 = <b>549.3 MPa</b></li><li>Elastic strain at yield = 549.3 / 206,000 = 0.00267 → h = 50(1 − 0.00267) = 49.87 mm</li><li>Yield: A = 1134.1 × 50/49.87 = 1137.1 mm², σ = 547.9 MPa, |ε| = 0.00267</li><li>Second point: A = 1134.1 × 50/40 = 1417.6 mm², σ = 1,157,000 / 1417.6 = 816.1 MPa, |ε| = ln(50/40) = 0.2231</li><li>n = ln(816.1/547.9) / ln(0.2231/0.00267) = <b>0.090</b>; K = 816.1 / 0.2231<sup>0.090</sup> = <b>≈ 934 MPa</b> (see notes)</li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-8",
+   "type": "problem",
+   "question": "A uniaxial tension test produces a curve of true stress against logarithmic strain that is fitted by σ = 2×10⁵ ε in the elastic range and σ = 635 ε<sup>1/6</sup> in the plastic range, with stresses in MPa. Determine: (a) the elastic-limit stress, (b) the logarithmic and conventional strains at maximum load, (c) the true and conventional stresses at maximum load.",
+   "answer_html": "<ul><li>(a) Elastic limit: 2×10⁵ ε = 635 ε<sup>1/6</sup> → ε = 0.0010 → <b>σ ≈ 201 MPa</b></li><li>(b) Maximum load when dσ/dε = σ (Considère) → for σ = Kεⁿ this gives ε = n → <b>ε = 1/6 = 0.167</b>; conventional e = e<sup>0.167</sup> − 1 = <b>0.181</b></li><li>(c) True stress = 635 × 0.167<sup>1/6</sup> = <b>471 MPa</b>; conventional stress = 471 / 1.181 = <b>399 MPa</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-9",
+   "type": "problem",
+   "question": "For designing a press, calculate the forces for the following cases: (i) to cut the sheet of width 1.5 m and thickness 10 mm, (ii) to punch a hole of 15 mm diameter and thickness 10 mm. The ultimate tensile strength and the ultimate shear strength of the sheet metal material are 200 MPa and 150 MPa respectively.",
+   "answer_html": "<ul><li>Shear force F = USS × sheared area (use the shear strength, not TS)</li><li>(i) A = 1500 × 10 = 15,000 mm² → F = 150 × 15,000 = <b>2.25 MN</b></li><li>(ii) A = π × 15 × 10 = 471.2 mm² → F = 150 × 471.2 = <b>70.7 kN</b></li></ul>",
+   "sources": [
+    "Final 2020 Q4(a)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l4-pr-10",
+   "type": "problem",
+   "question": "Two strips of metals are pinned together as shown in the figure below. Find the force required to punch the hole in strip A so that the pin of 10 mm can be inserted between two plates. Also find how much force the pin can withstand before breaking under the forces shown in the figure. Ultimate shear stress of pin material = 50 MPa; ultimate shear stress of strip material = 60 MPa.<div class='fig'><svg width=\"380\" height=\"125\" viewBox=\"0 0 380 125\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\">\n<polygon points=\"60,40 230,40 260,20 90,20\" fill=\"#e8eef6\" stroke=\"#333\"/><rect x=\"60\" y=\"40\" width=\"170\" height=\"10\" fill=\"#d3deec\" stroke=\"#333\"/>\n<text x=\"120\" y=\"15\">Strip A</text>\n<polygon points=\"150,52 330,52 360,32 180,32\" fill=\"#eef2f7\" stroke=\"#333\"/><rect x=\"150\" y=\"52\" width=\"180\" height=\"10\" fill=\"#dde5ef\" stroke=\"#333\"/>\n<rect x=\"183\" y=\"18\" width=\"18\" height=\"78\" rx=\"3\" fill=\"#c2c8d4\" stroke=\"#333\"/>\n<line x1=\"60\" y1=\"45\" x2=\"25\" y2=\"45\" stroke=\"#222\" marker-end=\"url(#a)\"/><text x=\"18\" y=\"40\">F</text>\n<line x1=\"330\" y1=\"57\" x2=\"368\" y2=\"57\" stroke=\"#222\" marker-end=\"url(#a)\"/><text x=\"364\" y=\"72\">F</text>\n<text x=\"20\" y=\"66\">t = 5 mm</text><text x=\"207\" y=\"110\">Pin (d = 10 mm)</text>\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs>\n</svg></div>",
+   "answer_html": "<ul><li>(a) Punching shears the perimeter: A = π × 10 × 5 = 157.1 mm² → F = 60 × 157.1 = <b>9.42 kN</b></li><li>(b) Pin in single shear: A = π(10)²/4 = 78.54 mm² → F = 50 × 78.54 = <b>3.93 kN</b></li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-11",
+   "type": "problem",
+   "question": "A rectangular specimen is subjected to a three-point bending test. The specimen is 10 centimeters long, 10 millimeters wide and 10 millimeters height. The specimen is placed on two supports that are 5 cm apart, and the actuator is applying a force in the exact middle of the two supports. Immediately before failure, the testing machine records a force of 50 N and a deformation of 2 mm. Determine the maximum flexural strength.",
+   "answer_html": "<ul><li>Three-point bending: σ = 3FL / (2bh²), L = span = 50 mm</li><li>σ = 3 × 50 × 50 / (2 × 10 × 10²) = <b>3.75 MPa</b> (the 2 mm deflection and 10 cm length are not needed)</li></ul>",
+   "sources": []
+  },
+  {
+   "id": "l4-pr-12",
+   "type": "problem",
+   "question": "A metal alloy has been tested in a tensile test with the flow curve parameters: strength coefficient K = 620.5 MPa and strain-hardening exponent n = 0.26. The same metal is now tested in a compression test where the starting height of the specimen = 62.5 mm and its diameter = 25 mm. Assuming that the cross section increases uniformly, determine the load required to compress the specimen to a height of 50 mm. Use at least five decimal places for strains, areas and heights.",
+   "answer_html": "<ul><li>True strain: ε = ln(h₀/h) = ln(62.5/50) = <b>0.22314</b></li><li>Flow stress: σ = Kε<sup>n</sup> = 620.5 × 0.22314<sup>0.26</sup> = <b>420.12 MPa</b></li><li>A₀ = π(25)²/4 = 490.87385 mm²</li><li>Volume constant: A = A₀h₀/h = 490.87385 × 62.5/50 = <b>613.59232 mm²</b></li><li>F = σA = 420.12 × 613.59232 = <b>257,783 N ≈ 257.8 kN</b></li></ul>",
+   "sources": [
+    "New Final Q4"
+   ],
+   "final": true
+  }
+ ]
+}

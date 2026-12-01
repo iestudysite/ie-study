@@ -1,0 +1,510 @@
+{
+ "id": "l3",
+ "group": "m1",
+ "short": "Lec 3 · Nature of Materials 2",
+ "title": "Lecture 3: Nature of Materials (2)",
+ "subtitle": "Point, line and surface defects, dislocations, grains, crystalline vs non-crystalline",
+ "topics": [
+  "Point defects",
+  "Dislocations & deformation",
+  "Grains & surface defects",
+  "Crystalline vs non-crystalline"
+ ],
+ "notes_ar_html": "<h3>Lecture 3 – ملاحظات</h3><ul>\n<li>سؤالين من فاينل 2020 هنا (عليهم علامة Final): orientation داخل الحبيبة، والـ edge dislocation.</li>\n<li>سؤال الـ vacancies (Cu at 1000°C) من Callister ومو في السلايدات، جا في اختبار 1434 بس.</li>\n<li>أسئلة 1434 للـ T/F عليها مفتاح الدكتور (Key).</li></ul>",
+ "questions": [
+  {
+   "id": "l3-tf-1",
+   "type": "tf",
+   "question": "Dislocations reduce the strength of the material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Dislocations let the metal deform at stresses much lower than the theoretical strength.",
+   "explain_ar": "الـ dislocations تخلي المعدن أضعف.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Key",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-tf-2",
+   "type": "tf",
+   "question": "Screw dislocation represents a line defect.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Edge and screw dislocations are line (1-D) defects.",
+   "explain_ar": "خطي (line defect).",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-tf-3",
+   "type": "tf",
+   "question": "Imperfections arise due to the inability of solidifying material to continue replication of the unit cell.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide definition of imperfections (e.g. grain boundaries).",
+   "explain_ar": "تعريف السلايد حرفياً.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-4",
+   "type": "tf",
+   "question": "Imperfections in crystals are always considered a disadvantage.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Slide: imperfections can be good, e.g. alloying atoms added on purpose to increase strength.",
+   "explain_ar": "مو دايماً سيئة: السبائك عيوب مقصودة تزيد القوة.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-5",
+   "type": "tf",
+   "question": "Grain boundaries are external surface defects.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Grain boundaries are INTERNAL surface defects. The external one is the outer surface.",
+   "explain_ar": "الـ grain boundary داخلية.",
+   "sources": [
+    "1436-M1b",
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-6",
+   "type": "tf",
+   "question": "Grain boundaries are not crystalline defects.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "They ARE defects: surface (2-D) defects.",
+   "explain_ar": "هي عيوب سطحية.",
+   "sources": [
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-7",
+   "type": "tf",
+   "question": "Dislocations help explain why the actual strength of metals is much lower than that predicted theoretically.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Dislocation motion lets slip happen at low stress.",
+   "explain_ar": "صح.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Key",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-tf-8",
+   "type": "tf",
+   "question": "Each grain in a polycrystalline block of metal differs from the others in that each grain has its own unique lattice orientation.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: atoms in different grains are not aligned.",
+   "explain_ar": "كل حبيبة لها اتجاه خاص.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Key",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-9",
+   "type": "tf",
+   "question": "When atoms on one side of a plane are shifted to form a mirror image of the other side, this results in plastic deformation.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "This is twinning, a mechanism of plastic deformation.",
+   "explain_ar": "هذا twinning = تشوه لدن.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Key",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-tf-10",
+   "type": "tf",
+   "question": "When atoms in the lattice are forced to move to new homes, this results in elastic deformation.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Atoms moving to NEW positions (slip) = PLASTIC deformation. Elastic = atoms return.",
+   "explain_ar": "انتقال لأماكن جديدة = plastic.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Key",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-tf-11",
+   "type": "tf",
+   "question": "In polycrystalline materials, within each grain the unit cells have different orientations.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Inside ONE grain all unit cells have the SAME orientation. The orientation changes from grain to grain.",
+   "explain_ar": "داخل الحبيبة نفس الاتجاه، الاختلاف بين الحبيبات.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Grains & surface defects"
+  },
+  {
+   "id": "l3-tf-12",
+   "type": "tf",
+   "question": "Under stresses, a lattice structure with an edge dislocation deforms much more readily than a perfect structure.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide sentence (movement of an edge dislocation).",
+   "explain_ar": "جملة السلايد حرفياً.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-mc-1",
+   "type": "mcq",
+   "question": "Screw dislocation is a:",
+   "options": [
+    "Point defect",
+    "Line defect",
+    "Surface defect"
+   ],
+   "answer": 1,
+   "explain_en": "Dislocations are line defects.",
+   "explain_ar": "line defect.",
+   "sources": [
+    "Mid1 (recent)",
+    "1436-M1b"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-2",
+   "type": "mcq",
+   "question": "Interstitialcy is a:",
+   "options": [
+    "Point defect",
+    "Line defect",
+    "Surface defect"
+   ],
+   "answer": 0,
+   "explain_en": "Interstitialcy (self-interstitial) is a point defect.",
+   "explain_ar": "point defect.",
+   "sources": [
+    "1437-M1",
+    "1436-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-3",
+   "type": "mcq",
+   "question": "Dislocations make a metal:",
+   "options": [
+    "Weaker",
+    "Stronger",
+    "No effect on strength",
+    "Lighter"
+   ],
+   "answer": 0,
+   "explain_en": "Dislocations reduce the stress needed for plastic deformation.",
+   "explain_ar": "أضعف.",
+   "sources": [
+    "1437-M1",
+    "1436-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Dislocations & deformation"
+  },
+  {
+   "id": "l3-mc-4",
+   "type": "mcq",
+   "question": "Which material has an exact melting point?",
+   "options": [
+    "Crystalline",
+    "Amorphous",
+    "Super-cooled liquid"
+   ],
+   "answer": 0,
+   "explain_en": "Crystalline: sudden volume change at Tm. Amorphous: gradual, with Tg only.",
+   "explain_ar": "الـ crystalline لها Tm محددة.",
+   "sources": [
+    "1437-M1",
+    "1436-M1",
+    "1436-M1b"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l3-mc-5",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 1?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 2,
+   "explain_en": "An extra atom of the SAME kind squeezed between lattice sites.",
+   "explain_ar": "ذرة زيادة من نفس النوع.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/8a9502501f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-6",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 2?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 0,
+   "explain_en": "A missing atom.",
+   "explain_ar": "ذرة ناقصة.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/8a9502501f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-7",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 3?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 5,
+   "explain_en": "A small FOREIGN atom (green) between the lattice atoms.",
+   "explain_ar": "ذرة غريبة صغيرة بين الذرات.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/8a9502501f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-8",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 4?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 3,
+   "explain_en": "A FOREIGN atom (red) taking the place of a lattice atom.",
+   "explain_ar": "ذرة غريبة مكان ذرة أصلية.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/8a9502501f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-9",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 5?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 1,
+   "explain_en": "An extra half-plane of atoms ends inside the crystal.",
+   "explain_ar": "نص مستوى زيادة = edge.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:150px\" src=\"img/0060e18554.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-10",
+   "type": "mcq",
+   "question": "In the figure, which defect is number 6?",
+   "options": [
+    "Vacancy",
+    "Edge dislocation",
+    "Self-interstitial atom",
+    "Substitutional impurity atom",
+    "Screw dislocation",
+    "Interstitial impurity atom"
+   ],
+   "answer": 4,
+   "explain_en": "The planes spiral around the dislocation line (step on the surface).",
+   "explain_ar": "سلم حلزوني = screw.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:150px\" src=\"img/729284a63d.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Point defects"
+  },
+  {
+   "id": "l3-mc-11",
+   "type": "mcq",
+   "question": "The figures show temperature–volume diagrams for two materials. Which one is CRYSTALLINE?",
+   "options": [
+    "(a)",
+    "(b)"
+   ],
+   "answer": 1,
+   "explain_en": "(b) has a sudden drop in volume at Tm. (a) changes slope at Tg (amorphous).",
+   "explain_ar": "(b) فيه نزول مفاجئ عند Tm.",
+   "figure_html": "<div class=\"row\"><img class=\"qimg\" style=\"max-height:130px\" src=\"img/04c0b7abc4.jpg\"><img class=\"qimg\" style=\"max-height:130px\" src=\"img/d4fd76e219.jpg\"></div>",
+   "sources": [
+    "1434-M1 Q5",
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l3-es-1",
+   "type": "essay",
+   "question": "Discuss and draw 'Interstitialcy', 'Displaced ion' and 'Ion-pair vacancy' point defects.",
+   "answer_html": "<ul><li><b>Interstitialcy (self-interstitial):</b> an extra atom sits in an interstitial position where there is usually no atom → lattice distortion; density increases.</li><li><b>Displaced ion (Frenkel defect):</b> an ion leaves its regular position and goes into an interstitial position; no change in density.</li><li><b>Ion-pair vacancy (Schottky defect):</b> a missing pair of ions of opposite charge, so the charge stays balanced; density decreases.</li></ul><p class=\"tip\">Draw a small grid of circles for each: an extra circle between rows, a circle moved to between rows leaving a hole, and two holes next to each other.</p>",
+   "sources": [
+    "Mid1 (recent) Q7",
+    "1436-M1b Q5"
+   ]
+  },
+  {
+   "id": "l3-es-2",
+   "type": "essay",
+   "question": "Explain with suitable diagrams the different types of point defects.",
+   "answer_html": "<ul><li><b>Vacancy:</b> missing atom (simplest defect).</li><li><b>Ion-pair vacancy (Schottky):</b> missing pair of opposite ions.</li><li><b>Interstitialcy (self-interstitial):</b> extra atom in an interstitial site.</li><li><b>Displaced ion (Frenkel):</b> ion moved from its site to an interstitial site.</li><li><b>Substitutional impurity:</b> foreign atom replaces a lattice atom (smaller or larger).</li><li><b>Interstitial impurity:</b> small foreign atom between lattice atoms.</li></ul>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:150px\" src=\"img/8a9502501f.jpg\">",
+   "sources": [
+    "2018-M1 Q1(b)",
+    "1437-M1 Q2(a)",
+    "1436-M1 Q2(a)"
+   ]
+  },
+  {
+   "id": "l3-es-3",
+   "type": "essay",
+   "question": "What is an edge dislocation?",
+   "answer_html": "<p>A <b>line defect</b>: the edge of an <b>extra half-plane of atoms</b> inside the lattice. Its Burgers vector is <b>perpendicular</b> to the dislocation line. Under shear stress it moves, so the material deforms much more easily than a perfect crystal.</p><p class=\"tip\">The graded paper only wrote \"line defect … inability to continue replication\" and got 0.5/2.</p>",
+   "sources": [
+    "2018-M1 Q1(b)"
+   ]
+  },
+  {
+   "id": "l3-es-4",
+   "type": "essay",
+   "question": "Briefly describe the two types of surface defects in crystalline materials.",
+   "answer_html": "<ul><li><b>External:</b> the outer surface of the crystal is an interruption in the lattice; surface atoms have fewer bonds.</li><li><b>Internal:</b> grain boundaries – internal surface interruptions between grains of different orientations.</li></ul>",
+   "sources": [
+    "2018-M1 Q1(b)"
+   ]
+  },
+  {
+   "id": "l3-es-5",
+   "type": "essay",
+   "question": "What is the key difference between crystalline and non-crystalline materials?",
+   "answer_html": "<p>Crystalline materials have <b>long-range order</b> of atoms; non-crystalline do not. Also, crystalline materials have a <b>sharp melting point</b>; non-crystalline materials do not (they have a glass-transition temperature Tg).</p>",
+   "sources": [
+    "2018-M1"
+   ]
+  },
+  {
+   "id": "l3-es-6",
+   "type": "essay",
+   "question": "Explain how grain boundaries affect the properties of metals.",
+   "answer_html": "<ul><li>Smaller grains → more grain boundaries → they block dislocations → <b>higher strength, lower ductility</b>.</li><li>Higher temperature → grain growth → bigger grains.</li><li>Grain boundaries are more reactive (atoms disordered) → rougher surface after etching.</li></ul>",
+   "sources": [
+    "Slides (Influence of grain boundaries)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "l10",
+ "group": "fin",
+ "short": "Lec 10 · Ceramics",
+ "title": "Lecture 10: Ceramics",
+ "subtitle": "Types and products, properties, glass and glass-ceramics, powder processing, sintering, impregnation, infiltration",
+ "topics": [
+  "Glass & glass-ceramics",
+  "Processing: sintering, impregnation, infiltration",
+  "Types & products",
+  "Properties of ceramics"
+ ],
+ "notes_ar_html": "<h3>Lecture 10 – ملاحظات</h3><ul><li>Infiltration = <b>molten metal</b>، Impregnation = <b>oil / polymer</b>. جت الاثنين في الفاينلات.</li><li>سؤال الـ HIP مو في السلايدات. الإجابة True من الكتاب: الضغط يخلي التلبيد يصير بحرارة أقل.</li></ul>",
+ "questions": [
+  {
+   "id": "l10-tf-1",
+   "type": "tf",
+   "question": "The effect of thermal expansion is more damaging in ceramics as compared to metals.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: thermal expansion of ceramics is somewhat less than metals, but its effects are more damaging because of brittleness.",
+   "explain_ar": "التمدد أقل بس ضرره أكبر لأنها هشة.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Properties of ceramics"
+  },
+  {
+   "id": "l10-mc-1",
+   "type": "mcq",
+   "question": "During the infiltration process, the pores in ceramic parts are filled by:",
+   "options": [
+    "Liquid polymers",
+    "Molten metal"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: infiltration – pores filled with a molten metal (capillary action).",
+   "explain_ar": "الـ infiltration = معدن منصهر.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Processing: sintering, impregnation, infiltration"
+  },
+  {
+   "id": "l10-mc-2",
+   "type": "mcq",
+   "question": "During the impregnation process, the pores in ceramic parts are filled by:",
+   "options": [
+    "Liquid polymers",
+    "Molten metal"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: impregnation – oil or polymer resin in liquid form enters the pores.",
+   "explain_ar": "الـ impregnation = زيت أو بوليمر سائل.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Processing: sintering, impregnation, infiltration"
+  },
+  {
+   "id": "l10-mc-3",
+   "type": "mcq",
+   "question": "Which of the following materials will show brittle fracture at room temperature?",
+   "options": [
+    "Nickel",
+    "Aluminum oxide (Al₂O₃)",
+    "1020 steel",
+    "Polyethylene"
+   ],
+   "answer": 1,
+   "explain_en": "Al₂O₃ is a ceramic: it fractures before any plastic deformation.",
+   "explain_ar": "الألومينا سيراميك هش.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Properties of ceramics"
+  },
+  {
+   "id": "l10-mc-4",
+   "type": "mcq",
+   "question": "Which of the following materials will NOT show ductile fracture at room temperature?",
+   "options": [
+    "Nickel",
+    "Aluminum oxide (Al₂O₃)",
+    "Titanium",
+    "Polyethylene"
+   ],
+   "answer": 1,
+   "explain_en": "Ceramics are brittle (perfectly elastic up to fracture).",
+   "explain_ar": "السيراميك ما يعطي ductile fracture.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Properties of ceramics"
+  },
+  {
+   "id": "l10-es-1",
+   "type": "essay",
+   "question": "List any five physical and/or mechanical properties of ceramic materials. Give examples of two ceramic materials.",
+   "answer_html": "<ul><li>High hardness</li><li>Brittle, virtually no ductility</li><li>Much stronger in compression than in tension</li><li>High melting temperature (some decompose)</li><li>Electrical and thermal insulators (low conductivity)</li><li>Chemical stability</li><li>Lighter than metals, heavier than polymers</li><li>Low thermal expansion but damaging (thermal shock)</li></ul><p>Examples: <b>alumina (Al₂O₃)</b>, <b>silica (SiO₂)</b>, silicon carbide, tungsten carbide, zirconia.</p>",
+   "sources": [
+    "Final 2020 Q1(v)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l10-es-2",
+   "type": "essay",
+   "question": "Briefly explain the infiltration and impregnation finishing processes and their benefits for ceramics.",
+   "answer_html": "<table class=\"m\"><tr><th></th><th>Impregnation</th><th>Infiltration</th></tr><tr><td>Fills pores with</td><td>Oil, or polymer resin (liquid)</td><td>Molten metal (capillary action)</td></tr><tr><td>Benefits</td><td>Self-lubricating bearings and gears; pressure-tight parts (resin)</td><td>Non-porous part, more uniform density, better toughness and strength</td></tr></table>",
+   "sources": [
+    "Final 2021 Q1(c)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l10-es-3",
+   "type": "essay",
+   "question": "(a) Why is glass considered a ceramic material? (b) List four properties of glass-ceramics. (c) Draw figure(s) and then explain the changes that happen in the material during the sintering process.",
+   "answer_html": "<p><b>(a)</b> Glass is an <b>inorganic, non-metallic compound</b> (mainly SiO₂ with oxides) that cools to a rigid solid without crystallizing.</p><p><b>(b)</b> High strength (stronger than glass), low thermal expansion, high thermal-shock resistance, no porosity, opaque, close dimensional control.</p><p><b>(c)</b> Parts are heated to ~70–90% of Tm:</p><ul><li>Particle bonding starts at contact points.</li><li>Contact points grow into <b>necks</b>.</li><li>Pores get smaller (shrinkage, densification).</li><li>Grain boundaries replace the necks.</li></ul><p class=\"tip\">Drawing: three circles touching at points → circles joined by necks with pores between → grains with boundaries and small pores.</p>",
+   "sources": [
+    "New Final Q1(iii)"
+   ],
+   "final": true
+  }
+ ]
+}

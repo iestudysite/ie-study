@@ -1,0 +1,38 @@
+# IE Study – project guide for Claude Code
+
+A study platform for Industrial Engineering students: past exam questions with answers and
+explanations (English + Arabic), organised by course → exam (Mid 1 / Mid 2 / Final) → lecture.
+Access is limited to approved IE students.
+
+Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for build order.
+
+## Stack
+- Frontend: Vite + React + TypeScript, plain CSS (no UI framework). Mobile-first.
+- Hosting: Cloudflare Pages (static build, `npm run build` → `dist/`).
+- Auth + database: Supabase (Postgres, Row Level Security). Client uses only the **anon** key.
+- Content: JSON files in `content/<course>/` (bundled at build time). Not in the database.
+
+## Folders
+- `content/<course>/course.json` – course, exam groups, lecture list.
+- `content/<course>/<lecture>.json` – lecture questions. Format: `content/FORMAT.md`.
+- `content/<course>/img/` – figures referenced from question HTML as `img/<file>`.
+- `supabase/schema.sql` – tables, RLS policies, triggers. Apply in Supabase SQL editor.
+- `src/` – app code (create in session 1).
+
+## Rules
+- Never commit secrets. `.env.local` holds `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+  and is git-ignored. The `service_role` key and DB password are never used in this repo.
+- Every table has RLS enabled. Security lives in policies, not in the UI.
+- Students may not change their own `role`, `status` or approval fields (enforced by trigger).
+- Question HTML in content files is trusted (written by editors), but anything typed by users
+  is rendered as text, never as HTML.
+- Keep progress compact: one row per (user, course) with a JSON object, not one row per answer.
+- UI language English; Arabic explanations shown with a toggle (`dir="rtl"` on Arabic blocks).
+- Questions in the `extra` group ("Not in the slides") are excluded from exam mode, the final
+  list, repeated list and stats.
+- Small, focused changes. Run `npm run build` before committing.
+
+## Design
+Layout reference (7 phone screens): https://claude.ai/artifact/EdmxwWVwV7fNvtd27vyURE
+Colours: ground #F5F6F8, ink #0F172A, accent teal #0B6E6E, amber #B45309 for warnings,
+purple #6B21A8 tag for Final questions. Font Inter; Arabic IBM Plex Sans Arabic.

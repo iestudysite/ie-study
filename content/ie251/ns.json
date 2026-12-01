@@ -1,0 +1,225 @@
+{
+ "id": "ns",
+ "group": "extra",
+ "short": "Not in the slides",
+ "title": "Questions not in your slides",
+ "subtitle": "Came in old exams but not in the slides you have (Miller indices, vacancies, textbook-only facts)",
+ "topics": [],
+ "notes_ar_html": "<h3>خانة الأسئلة اللي مو في السلايدات</h3><ul><li>هذي أسئلة جت في اختبارات سابقة بس موضوعها مو موجود في السلايدات اللي أرسلتها: Miller indices، الـ vacancies، والـ spheroidite، والـ HIP، والـ stress whitening، ونسبة الـ cold working، وسؤالين عامة من Lec 1.</li><li>شلتها من التشابترات ومن قائمة أسئلة الفاينل والأسئلة المتكررة ووضع الاختبار، عشان ما تأثر على مذاكرتك.</li><li>كل سؤال مكتوب عليه من أي ليكتشر كان.</li></ul>",
+ "questions": [
+  {
+   "id": "ch3-tf-14",
+   "type": "tf",
+   "question": "Spheroidite steel has less ductility than pearlite steel.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Spheroidite (round cementite particles) is the softest, most ductile and toughest steel structure; pearlite is harder.",
+   "explain_ar": "الـ spheroidite ألين وألدن.",
+   "sources": [
+    "Lec 7 · New Final"
+   ],
+   "final": true,
+   "basis": "Textbook"
+  },
+  {
+   "id": "l10-tf-2",
+   "type": "tf",
+   "question": "In hot isostatic pressing (HIP), a lower sintering temperature is required than in the normal sintering process.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Pressure helps the particles bond and close the pores, so densification happens at a lower temperature (textbook; HIP is not on the slides).",
+   "explain_ar": "الضغط يساعد، فالحرارة المطلوبة أقل.",
+   "sources": [
+    "Lec 10 · New Final"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Textbook"
+  },
+  {
+   "id": "ch1-mc-26",
+   "type": "mcq",
+   "question": "For cold working, the ratio of the working temperature (T) and the melting temperature (Tm) is:",
+   "options": [
+    "< 0.5",
+    "< 0.6",
+    "< 0.3",
+    "None of the above"
+   ],
+   "answer": 2,
+   "explain_en": "Cold working is below ~0.3Tm; warm working 0.3–0.5Tm; hot working above recrystallization (~0.5Tm). Use absolute temperatures.",
+   "explain_ar": "الـ cold working أقل من 0.3Tm.",
+   "sources": [
+    "Lec 4–5 · Final 2020"
+   ],
+   "final": true,
+   "basis": "Textbook"
+  },
+  {
+   "id": "ch3-mc-38",
+   "type": "mcq",
+   "question": "Which of the following microstructures has higher toughness?",
+   "options": [
+    "Pearlite",
+    "Martensite",
+    "Spheroidite",
+    "Cementite"
+   ],
+   "answer": 2,
+   "explain_en": "Spheroidite is the most ductile/toughest; martensite and cementite are hard and brittle.",
+   "explain_ar": "الـ spheroidite أعلى toughness.",
+   "sources": [
+    "Lec 7 · Final 2020"
+   ],
+   "final": true,
+   "basis": "Textbook"
+  },
+  {
+   "id": "l11-mc-2",
+   "type": "mcq",
+   "question": "Stress whitening occurs in which of the following materials?",
+   "options": [
+    "Composites",
+    "Ceramics",
+    "Metals",
+    "Polymers"
+   ],
+   "answer": 3,
+   "explain_en": "Stress whitening: a polymer turns white where it is bent or stretched (micro-voids). Textbook, not on the slides.",
+   "explain_ar": "يصير في البوليمرات لما تنثني.",
+   "sources": [
+    "Lec 11 · Final 2020"
+   ],
+   "final": true,
+   "basis": "Textbook"
+  },
+  {
+   "id": "l1-es-6",
+   "type": "essay",
+   "question": "Write down the advantages and disadvantages of 'Substitution' and 'Recycling' in manufacturing of products.",
+   "answer_html": "<table class=\"m\"><tr><th></th><th>Advantages</th><th>Disadvantages</th></tr><tr><td><b>Substitution</b> (replacing a material by another, e.g. steel → Al or plastic)</td><td>Lower cost or weight, better properties, avoids scarce materials</td><td>Redesign, new tooling and testing are needed; risk of new failures</td></tr><tr><td><b>Recycling</b></td><td>Saves raw materials and energy, less waste and pollution, lower material cost</td><td>Collecting and sorting cost; recycled material can have lower quality; some materials are hard or unsafe to recycle</td></tr></table><p class=\"tip\">Not on the slides as a list (general answer). The graded paper got 2/4.</p>",
+   "sources": [
+    "Lec 1 · 1436-M1b Q4"
+   ]
+  },
+  {
+   "id": "l1-es-7",
+   "type": "essay",
+   "question": "Materials consumption is drastically increasing every year. Suggest solutions to overcome this challenge.",
+   "answer_html": "<ul><li>Recycle and reuse materials.</li><li>Substitute scarce materials with abundant or renewable ones.</li><li>Design lighter products (less material).</li><li>Develop new and advanced materials (composites, biodegradable plastics).</li><li>Reduce waste in manufacturing processes.</li></ul>",
+   "sources": [
+    "Lec 1 · 1435-M1"
+   ]
+  },
+  {
+   "id": "l2-es-1",
+   "type": "essay",
+   "question": "Determine the indices for directions A and B shown in the cubic unit cell. Show all the steps.",
+   "answer_html": "<p><b>A:</b></p><table class=\"m\"><tr><th></th><th>x</th><th>y</th><th>z</th></tr><tr><td>Head</td><td>1</td><td>1</td><td>1/3</td></tr><tr><td>Tail</td><td>0</td><td>0</td><td>2/3</td></tr><tr><td>Head − Tail</td><td>1</td><td>1</td><td>−1/3</td></tr><tr><td>× 3</td><td>3</td><td>3</td><td>−1</td></tr></table><p>A = <b>[3 3 <span style=\"text-decoration:overline\">1</span>]</b></p><p><b>B:</b></p><table class=\"m\"><tr><th></th><th>x</th><th>y</th><th>z</th></tr><tr><td>Head</td><td>0</td><td>1</td><td>1/2</td></tr><tr><td>Tail</td><td>2/3</td><td>1</td><td>1</td></tr><tr><td>Head − Tail</td><td>−2/3</td><td>0</td><td>−1/2</td></tr><tr><td>× 6</td><td>−4</td><td>0</td><td>−3</td></tr></table><p>B = <b>[<span style=\"text-decoration:overline\">4</span> 0 <span style=\"text-decoration:overline\">3</span>]</b></p>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:230px\" src=\"img/e3124eaebe.jpg\">",
+   "sources": [
+    "Lec 2 · Mid1 (recent) Q3",
+    "2018-M1 Q2(b)",
+    "Final 2020 Q3(b)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l2-es-2",
+   "type": "essay",
+   "question": "Determine the Miller indices for planes A and B shown in the cubic unit cell.",
+   "answer_html": "<p>Both planes pass through the origin, so move the origin to <b>(0, 1, 0)</b> first.</p><p><b>Plane A</b> goes through (0,0,0), (½,0,1) and (0,1,1). New origin (0,1,0): intercepts x = −½, y = −1, z = 1 → reciprocals −2, −1, 1 → <b>(<span style=\"text-decoration:overline\">2</span> <span style=\"text-decoration:overline\">1</span> 1)</b></p><p><b>Plane B</b> goes through (0,0,0), (1,0,0) and (0,½,1): parallel to x. New origin (0,1,0): intercepts x = ∞, y = −1, z = 2 → reciprocals 0, −1, ½ → ×2 → <b>(0 <span style=\"text-decoration:overline\">2</span> 1)</b></p><p class=\"tip\">Choosing another origin gives the same planes with all signs flipped: (2 1 <span style=\"text-decoration:overline\">1</span>) and (0 2 <span style=\"text-decoration:overline\">1</span>). Both are accepted if the steps are clear.</p>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:230px\" src=\"img/15440e7522.jpg\">",
+   "sources": [
+    "Lec 2 · Final 2020 Q3(a)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l2-es-3",
+   "type": "essay",
+   "question": "Draw the planes for the following indices: A. (3 <span style=\"text-decoration:overline\">1</span> 2) &nbsp; B. (1 0 <span style=\"text-decoration:overline\">1</span>)",
+   "answer_html": "<p><b>A (3 <span style=\"text-decoration:overline\">1</span> 2):</b> negative y → origin at (0,1,0). Intercepts = 1/h: x = ⅓, y = −1, z = ½.</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><polygon points=\"181.2,173.3 197.0,107.5 92.0,160.0\" fill=\"#2f6fb0\" fill-opacity=\"0.35\" stroke=\"#2f6fb0\" stroke-width=\"1.6\"/><circle cx=\"181.2\" cy=\"173.3\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"186.2\" y=\"169.3\" font-size=\"10.5\" fill=\"#c0392b\">x=⅓</text><circle cx=\"197.0\" cy=\"107.5\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"202.0\" y=\"103.5\" font-size=\"10.5\" fill=\"#c0392b\">z=½</text><circle cx=\"197.0\" cy=\"160.0\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"202.0\" y=\"156.0\" font-size=\"10.5\" fill=\"#c0392b\">O'</text><text x=\"10\" y=\"16\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">(3 1̅ 2)</text></svg></div><p><b>B (1 0 <span style=\"text-decoration:overline\">1</span>):</b> negative z → origin at (0,0,1). Intercepts: x = 1, y = ∞ (parallel to y), z = −1.</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><polygon points=\"197.0,160.0 149.8,94.9 44.8,94.9 92.0,160.0\" fill=\"#2f6fb0\" fill-opacity=\"0.35\" stroke=\"#2f6fb0\" stroke-width=\"1.6\"/><circle cx=\"92.0\" cy=\"55.0\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"97.0\" y=\"51.0\" font-size=\"10.5\" fill=\"#c0392b\">O'</text><text x=\"10\" y=\"16\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">(1 0 1̅)</text></svg></div>",
+   "sources": [
+    "Lec 2 · 2018-M1 Q2(a)",
+    "Final 2021 Q2(a) (1 0 <span style=\"text-decoration:overline\">1</span>)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l2-es-4",
+   "type": "essay",
+   "question": "Find the Miller indices for the planes shown.",
+   "answer_html": "<p><b>Plane 1</b> passes through (0,0,1), (1,0,0) and (1,1,1). Origin at (1,0,1): intercepts −1, 1, −1 → <b>(<span style=\"text-decoration:overline\">1</span> 1 <span style=\"text-decoration:overline\">1</span>)</b></p><p><b>Plane 2</b> is parallel to y: intercepts x = ½, y = ∞, z = 1 → reciprocals 2, 0, 1 → <b>(2 0 1)</b></p>",
+   "figure_html": "<div class=\"row\"><img class=\"qimg\" style=\"max-height:150px\" src=\"img/eed915c3c7.jpg\"><img class=\"qimg\" style=\"max-height:140px\" src=\"img/6bb1e124da.jpg\"></div>",
+   "sources": [
+    "Lec 2 · 1437-M1 Q2(b)",
+    "1436-M1 Q2(b)"
+   ]
+  },
+  {
+   "id": "l2-es-5",
+   "type": "essay",
+   "question": "For the following planes A and B in a cubic unit cell, find the Miller indices.",
+   "answer_html": "<p><b>A:</b> passes through (⅓,0,1), (0,½,1) and (0,0,½). Origin at (0,0,1): intercepts x = ⅓, y = ½, z = −½ → reciprocals 3, 2, −2 → <b>(3 2 <span style=\"text-decoration:overline\">2</span>)</b></p><p><b>B:</b> parallel to y; passes through (1,0,½) and (½,0,0). The plane is x − z = ½, so the origin (0,0,0) is not on it and can stay. Intercepts: x = ½, y = ∞, z = −½ → <b>(2 0 <span style=\"text-decoration:overline\">2</span>)</b> (some keys reduce it to (1 0 <span style=\"text-decoration:overline\">1</span>))</p><p class=\"tip\">The graded paper wrote B = (<span style=\"text-decoration:overline\">1</span> 0 1) and lost marks.</p>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:230px\" src=\"img/d6eef91051.jpg\">",
+   "sources": [
+    "Lec 2 · 1436-M1b Q3(b)",
+    "1436-M1c Q2(b)"
+   ]
+  },
+  {
+   "id": "l2-es-6",
+   "type": "essay",
+   "question": "Within a cubic unit cell, sketch the directions: (a) [1 <span style=\"text-decoration:overline\">2</span> 1] (b) [<span style=\"text-decoration:overline\">2</span> 1 0]",
+   "answer_html": "<p>(a) Divide by 2: (½, −1, ½). Negative y → tail at (0,1,0), head at (½, 0, ½).</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><line x1=\"197.0\" y1=\"160.0\" x2=\"68.4\" y2=\"127.5\" stroke=\"#c0392b\" stroke-width=\"2.4\" marker-end=\"url(#ard)\"/><text x=\"137.7\" y=\"138.7\" font-size=\"12\" fill=\"#c0392b\" font-weight=\"bold\">a</text></svg></div><p>(b) Divide by 2: (−1, ½, 0). Negative x → tail at (1,0,0), head at (0, ½, 0).</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><line x1=\"44.8\" y1=\"199.9\" x2=\"144.5\" y2=\"160.0\" stroke=\"#c0392b\" stroke-width=\"2.4\" marker-end=\"url(#ard)\"/><text x=\"99.6\" y=\"174.9\" font-size=\"12\" fill=\"#c0392b\" font-weight=\"bold\">b</text></svg></div>",
+   "sources": [
+    "Lec 2 · 1436-M1b Q3(a)"
+   ]
+  },
+  {
+   "id": "l2-es-7",
+   "type": "essay",
+   "question": "Within a cubic unit cell, sketch the directions: (a) [1 <span style=\"text-decoration:overline\">3</span> 3] (b) [1 1 0]",
+   "answer_html": "<p>(a) Divide by 3: (⅓, −1, 1). Tail at (0,1,0), head at (⅓, 0, 1).</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><line x1=\"197.0\" y1=\"160.0\" x2=\"76.2\" y2=\"68.3\" stroke=\"#c0392b\" stroke-width=\"2.4\" marker-end=\"url(#ard)\"/><text x=\"141.6\" y=\"109.2\" font-size=\"12\" fill=\"#c0392b\" font-weight=\"bold\">a</text></svg></div><p>(b) From (0,0,0) to (1,1,0): face diagonal of the bottom face.</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><line x1=\"92.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"#c0392b\" stroke-width=\"2.4\" marker-end=\"url(#ard)\"/><text x=\"125.9\" y=\"174.9\" font-size=\"12\" fill=\"#c0392b\" font-weight=\"bold\">b</text></svg></div>",
+   "sources": [
+    "Lec 2 · 1436-M1c Q2(a)"
+   ]
+  },
+  {
+   "id": "l2-es-8",
+   "type": "essay",
+   "question": "Sketch the following direction within a cubic unit cell: [<span style=\"text-decoration:overline\">1</span> 1 <span style=\"text-decoration:overline\">1</span>]",
+   "answer_html": "<p>Negative x and z → tail at (1, 0, 1), head = tail + (−1, 1, −1) = (0, 1, 0). It is a body diagonal.</p><div class=\"qfig\"><svg viewBox=\"0 0 250 230\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\"><defs><marker id=\"ard\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#c0392b\"/></marker><marker id=\"axc\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#888\"/></marker></defs><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"197.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"44.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"55.0\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"197.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"160.0\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"197.0\" y1=\"55.0\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"44.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"199.9\" x2=\"149.8\" y2=\"199.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"44.8\" y1=\"94.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"149.8\" y1=\"199.9\" x2=\"149.8\" y2=\"94.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"92.0\" y1=\"160.0\" x2=\"23.5\" y2=\"217.9\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"13.5\" y=\"227.9\" font-size=\"12\" fill=\"#888\">x</text><line x1=\"92.0\" y1=\"160.0\" x2=\"233.8\" y2=\"160.0\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"237.8\" y=\"160.0\" font-size=\"12\" fill=\"#888\">y</text><line x1=\"92.0\" y1=\"160.0\" x2=\"92.0\" y2=\"23.5\" stroke=\"#888\" stroke-width=\"1\" marker-end=\"url(#axc)\"/><text x=\"96.0\" y=\"23.5\" font-size=\"12\" fill=\"#888\">z</text><line x1=\"44.8\" y1=\"94.9\" x2=\"197.0\" y2=\"160.0\" stroke=\"#c0392b\" stroke-width=\"2.4\" marker-end=\"url(#ard)\"/></svg></div>",
+   "sources": [
+    "Lec 2 · Final 2021 Q2(b)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l2-es-9",
+   "type": "essay",
+   "question": "A) Write the Miller indices of the shown direction (O to P) and its family. B) Write the Miller indices of the shown plane and its family.",
+   "answer_html": "<p><b>A:</b> P is at (a, −a, 0): direction <b>[1 <span style=\"text-decoration:overline\">1</span> 0]</b>, family <b>⟨110⟩</b>.</p><p><b>B:</b> origin moved to the back corner (0,1,0): intercepts x = ∞, y = −1, z = ½ → <b>(0 <span style=\"text-decoration:overline\">1</span> 2)</b>, family <b>{012}</b>.</p><p class=\"tip\">The key on the paper prints (012) {012}; the bar over the 1 is lost in the print (this is Callister Example 3.10: (0 <span style=\"text-decoration:overline\">1</span> 2)).</p>",
+   "figure_html": "<div class=\"row\"><img class=\"qimg\" style=\"max-height:160px\" src=\"img/0be34e63d5.jpg\"><img class=\"qimg\" style=\"max-height:170px\" src=\"img/b31bb9337d.jpg\"></div>",
+   "sources": [
+    "Lec 2 · 1435-M2 Q1"
+   ]
+  },
+  {
+   "id": "l3-pr-1",
+   "type": "problem",
+   "question": "Calculate the equilibrium number of vacancies per cubic metre for copper at 1000°C. The energy for vacancy formation is 0.9 eV/atom; the atomic weight and density (at 1000°C) for copper are 63.5 g/mol and 8.40 g/cm³ (k = 8.62 × 10⁻⁵ eV/atom·K).",
+   "answer_html": "<ul><li>Number of atoms: N = N<sub>A</sub>ρ/A = 6.022 × 10²³ × 8.40 / 63.5 = 7.97 × 10²² atoms/cm³ = <b>7.97 × 10²⁸ atoms/m³</b></li><li>T = 1000 + 273 = 1273 K → Q<sub>v</sub>/kT = 0.9 / (8.62 × 10⁻⁵ × 1273) = 8.20</li><li>N<sub>v</sub> = N·exp(−Q<sub>v</sub>/kT) = 7.97 × 10²⁸ × e<sup>−8.20</sup> = <b>2.2 × 10²⁵ vacancies/m³</b></li></ul><p class=\"tip\">Not on the Lec 3 slides (Callister Example 4.1), but it came in 1434.</p>",
+   "sources": [
+    "Lec 3 · 1434-M1 Q1(a)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "l9",
+ "group": "fin",
+ "short": "Lec 9 · Heat Treatment",
+ "title": "Lecture 9: Heat Treatment",
+ "subtitle": "Heating, soaking, cooling; hardening, tempering, annealing, normalizing, stress relieving, case hardening",
+ "topics": [
+  "Case hardening",
+  "Annealing, normalizing & stress relieving",
+  "Hardening, quenching & tempering"
+ ],
+ "notes_ar_html": "<h3>Lecture 9 – ملاحظات</h3><ul><li>سؤال \"softer and ductile\" فيه خيارين Annealing و Full annealing. اخترت <b>Annealing</b> لأنه الاسم العام اللي السلايد يقول عنه يزيد اللدونة ويقلل الصلادة، والـ full annealing نوع منه. لو الدكتور يبي الأنعم شي ممكن يقصد full annealing.</li><li>تبريد الـ stress relieving = Air، والـ full annealing = Sand packing / furnace.</li><li>سؤال الـ anisotropy من الفاينل الجديد يجمع Lec 3 و Lec 9.</li></ul>",
+ "questions": [
+  {
+   "id": "l9-tf-1",
+   "type": "tf",
+   "question": "In the tempering heat treatment process the material is heated below the critical temperature.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: tempering heating is less than the critical temperature (at least 100°C lower), usually 250–650°C.",
+   "explain_ar": "التمبرنق تحت الحرارة الحرجة.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Hardening, quenching & tempering"
+  },
+  {
+   "id": "l9-tf-2",
+   "type": "tf",
+   "question": "In the stress-relieving heat treatment process, the material is heated below the recrystallization temperature.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: stress relieving = heating below the recrystallization temperature, holding, then uniform cooling in still air.",
+   "explain_ar": "تحت الـ recrystallization.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Annealing, normalizing & stress relieving"
+  },
+  {
+   "id": "l9-tf-3",
+   "type": "tf",
+   "question": "Among case hardening processes, laser hardening is more precise and accurate than flame hardening.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Laser hardening heats only a very small, controlled area (slides: laser hardening reading link), so it is more precise than a flame.",
+   "explain_ar": "الليزر دقيق أكثر من اللهب.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides link",
+   "topic": "Case hardening"
+  },
+  {
+   "id": "l9-mc-1",
+   "type": "mcq",
+   "question": "Which of the following heat treatments should be used to make the material softer and more ductile than its default state?",
+   "options": [
+    "Annealing",
+    "Full annealing",
+    "Tempering",
+    "Normalizing"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: annealing increases ductility and reduces hardness and strength (the opposite of hardening). Full annealing is one type of annealing.",
+   "explain_ar": "الـ annealing يزيد اللدونة ويقلل الصلادة.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Annealing, normalizing & stress relieving"
+  },
+  {
+   "id": "l9-mc-2",
+   "type": "mcq",
+   "question": "Which of the following cooling methods is used during the stress-relieving process?",
+   "options": [
+    "Furnace cooling",
+    "Oil cooling",
+    "Brine cooling",
+    "Air cooling"
+   ],
+   "answer": 3,
+   "explain_en": "Slides: stress relieving – cooling in still air.",
+   "explain_ar": "التبريد بالهواء الساكن.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Annealing, normalizing & stress relieving"
+  },
+  {
+   "id": "l9-mc-3",
+   "type": "mcq",
+   "question": "Which of the following cooling methods is used during the full annealing process?",
+   "options": [
+    "Sand packing",
+    "Oil cooling",
+    "Brine cooling",
+    "Air cooling"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: full annealing cools extremely slowly – furnace cooling or packing the part in dry sand. Air cooling = normalizing.",
+   "explain_ar": "الـ full annealing: فرن أو رمل.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Annealing, normalizing & stress relieving"
+  },
+  {
+   "id": "l9-es-1",
+   "type": "essay",
+   "question": "What is case hardening heat treatment? Briefly discuss the following processes: carburizing and nitriding.",
+   "answer_html": "<p><b>Case hardening</b> hardens only the <b>surface</b> while the inside stays soft (tough). It improves resistance to indentation, fatigue and wear (gears, cams, shafts, bearings).</p><table class=\"m\"><tr><th></th><th>Carburizing</th><th>Nitriding</th></tr><tr><td>What diffuses in</td><td>Carbon (charcoal or CO)</td><td>Nitrogen (ammonia gas)</td></tr><tr><td>Temperature</td><td>High: 870–950°C</td><td>Low: 500–600°C</td></tr><tr><td>Time</td><td>Short: 1–3 h</td><td>Long: ~30 h</td></tr><tr><td>Case depth</td><td>Deep: 0.5–1.5 mm</td><td>Thin: 0.02–0.075 mm (harder surface)</td></tr><tr><td>Advantage</td><td>Deep hardness, good anti-corrosion</td><td>Close tolerances (no re-machining): crankshafts, cylinders</td></tr><tr><td>Disadvantage</td><td>Thermal distortion → re-machining</td><td>Prone to corrosion, ammonia is flammable</td></tr></table>",
+   "sources": [
+    "Final 2020 Q1(iii)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l9-es-2",
+   "type": "essay",
+   "question": "Explain the heat treatment process that should be selected to make the material more ductile than its default state.",
+   "answer_html": "<p><b>Annealing</b> (e.g. full annealing):</p><ul><li><b>Heat</b> the part in a furnace to a specific temperature (full annealing: above the recrystallization temperature).</li><li><b>Soak</b> (hold) for a long time.</li><li><b>Cool very slowly</b>: in the furnace or packed in dry sand.</li></ul><p>Result: internal stresses are relieved, hardness and strength go down, <b>ductility goes up</b>, and the grain structure is refined.</p>",
+   "sources": [
+    "Final 2021 Q1(b)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l9-es-3",
+   "type": "essay",
+   "question": "(a) Briefly explain what anisotropy is and how it can be caused in the material. (b) Which heat treatment can be selected to remove the anisotropy? (c) Mention two effects of grain boundaries on the material properties.",
+   "answer_html": "<ul><li><b>(a) Anisotropy:</b> properties are different in different directions. It is caused by <b>cold working</b> (rolling, drawing) that elongates the grains in one direction, or by orientation of long molecules/fibres (polymers, composites).</li><li><b>(b)</b> <b>Annealing</b> (heating above the recrystallization temperature) forms new equiaxed, strain-free grains and removes the directional properties.</li><li><b>(c)</b> Smaller grains → more grain boundaries → <b>higher strength</b> but <b>lower ductility</b>; grain boundaries are more <b>reactive</b> (rougher after etching).</li></ul><p class=\"tip\">This question mixes Lec 3 (grain boundaries) and Lec 9 (annealing).</p>",
+   "sources": [
+    "New Final Q1(v)"
+   ],
+   "final": true
+  }
+ ]
+}

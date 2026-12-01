@@ -1,0 +1,570 @@
+{
+ "id": "l2",
+ "group": "m1",
+ "short": "Lec 2 · Nature of Materials 1",
+ "title": "Lecture 2: Nature of Materials (1)",
+ "subtitle": "Bonding, crystal structures (BCC, FCC, HCP), APF, density",
+ "topics": [
+  "Bonding",
+  "Unit cells: BCC, FCC, HCP"
+ ],
+ "notes_ar_html": "<h3>Lecture 2 – ملاحظات</h3><ul>\n<li><b>Miller indices</b> مو في سلايداتكم، نقلتها لخانة <b>Not in the slides</b>.</li>\n<li>أقوى رابطة: مفتاح الاختبار <b>Covalent</b>. السلايد كاتب للـ covalent \"low melting point\"، وهذا غلط عام (الألماس و SiC درجة انصهارهم عالية).</li>\n<li>حساب الكثافة: انتبه لتحويل nm إلى cm (1 nm = 10⁻⁷ cm).</li>\n<li>FCC metals are generally ductile = <b>True</b>. الورقة المصححة انخصم فيها الطالب لأنه حط False.</li></ul>",
+ "questions": [
+  {
+   "id": "l2-tf-1",
+   "type": "tf",
+   "question": "The attraction between molecules develops primary bonds.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Attraction between MOLECULES = secondary bonds. Primary bonds are atom-to-atom.",
+   "explain_ar": "بين الجزيئات = secondary.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-tf-2",
+   "type": "tf",
+   "question": "Materials formed by covalent bond show low electrical conductivity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: covalent bonding → high hardness, low electrical conductivity.",
+   "explain_ar": "الـ covalent موصليته الكهربائية قليلة.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-tf-3",
+   "type": "tf",
+   "question": "Materials with metallic bonding show good electrical conductivity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: metallic bonding → good conductor of heat and electricity (sea of electrons).",
+   "explain_ar": "الـ metallic موصل ممتاز.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-tf-4",
+   "type": "tf",
+   "question": "There are 3 atoms by weight in a BCC unit cell.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "BCC: 1 centre + 8 corners × 1/8 = 2 atoms.",
+   "explain_ar": "الـ BCC فيه ذرتين.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-tf-5",
+   "type": "tf",
+   "question": "Metals are crystalline structures in the solid state, almost without exception.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: crystalline structure is characteristic of virtually all metals.",
+   "explain_ar": "صح.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-tf-6",
+   "type": "tf",
+   "question": "Plastics possess BCC, FCC, or HCP unit cells.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "BCC/FCC/HCP are crystal structures of METALS. Plastics are mostly amorphous long-chain molecules.",
+   "explain_ar": "هذي هياكل المعادن، مو البلاستك.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-tf-7",
+   "type": "tf",
+   "question": "Molecules are held together by metallic bonding.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Molecules are held together by SECONDARY bonds. Metallic bonding is between metal atoms.",
+   "explain_ar": "الجزيئات تمسكها secondary bonds.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-tf-8",
+   "type": "tf",
+   "question": "FCC metals are generally ductile.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "FCC (Al, Cu, Au, Ni) is the most ductile structure (more slip systems). The graded paper marked 'False' and lost the mark.",
+   "explain_ar": "الـ FCC أكثر لدونة. الطالب حط False وانخصم.",
+   "sources": [
+    "1436-M1c"
+   ],
+   "basis": "Graded",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-1",
+   "type": "mcq",
+   "question": "Which material has a regular and recurring pattern of atoms?",
+   "options": [
+    "Crystalline",
+    "Amorphous",
+    "Super-cooled liquid"
+   ],
+   "answer": 0,
+   "explain_en": "Crystalline = atoms at regular, recurring positions in 3D.",
+   "explain_ar": "الـ crystalline ترتيبها منتظم ومتكرر.",
+   "sources": [
+    "Mid1 (recent)"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-2",
+   "type": "mcq",
+   "question": "Crystalline structures are the ones in which atoms occur at:",
+   "options": [
+    "Regular position order",
+    "Recurring positions in 3D",
+    "Recurring positions in 2D",
+    "Irregular positions in 3D"
+   ],
+   "answer": 1,
+   "explain_en": "Slide: atoms located at regular and recurring positions in THREE dimensions.",
+   "explain_ar": "متكرر في 3 أبعاد.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-3",
+   "type": "mcq",
+   "question": "What is the number of atoms in an HCP unit cell?",
+   "options": [
+    "4",
+    "8",
+    "6"
+   ],
+   "answer": 2,
+   "explain_en": "HCP: 12 corners × 1/6 + 2 faces × 1/2 + 3 inside = 6.",
+   "explain_ar": "12×1/6 + 2×1/2 + 3 = 6.",
+   "sources": [
+    "Mid1 (recent)"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-4",
+   "type": "mcq",
+   "question": "How many atoms (by weight) belong to a unit cell of BCC?",
+   "options": [
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explain_en": "1 centre + 8 × 1/8 = 2.",
+   "explain_ar": "2 ذرة.",
+   "sources": [
+    "1437-M1",
+    "1436-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-5",
+   "type": "mcq",
+   "question": "What is the coordination number in the FCC lattice structure?",
+   "options": [
+    "10",
+    "14",
+    "12",
+    "8"
+   ],
+   "answer": 2,
+   "explain_en": "FCC and HCP: CN = 12. BCC: CN = 8.",
+   "explain_ar": "FCC = 12، BCC = 8.",
+   "sources": [
+    "1436-M1b",
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-6",
+   "type": "mcq",
+   "question": "Which is the strongest bonding between atoms?",
+   "options": [
+    "Ionic",
+    "Metallic",
+    "Covalent"
+   ],
+   "answer": 2,
+   "explain_en": "Exam key: covalent (sharing electrons). Note: the slide also lists 'low melting point' for covalent, which is not true for diamond or SiC.",
+   "explain_ar": "مفتاح الاختبار: Covalent.",
+   "sources": [
+    "Mid1 (recent)",
+    "1436-M1b"
+   ],
+   "flag": true,
+   "basis": "Graded",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-mc-7",
+   "type": "mcq",
+   "question": "Primary bonds are:",
+   "options": [
+    "Dipoles",
+    "Ionic, covalent and metallic",
+    "Van der Waals forces",
+    "Hydrogen bonds"
+   ],
+   "answer": 1,
+   "explain_en": "Slide: primary bonds = ionic, covalent, metallic. Dipoles = secondary.",
+   "explain_ar": "الأولية: أيوني، تساهمي، فلزي.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-mc-8",
+   "type": "mcq",
+   "question": "Secondary bonds are:",
+   "options": [
+    "Stronger than primary bonds and act between atoms",
+    "Weaker than primary bonds and act between molecules",
+    "Weaker than primary bonds and act between atoms",
+    "Stronger than primary bonds and act between molecules"
+   ],
+   "answer": 1,
+   "explain_en": "Slide: secondary bonds are attraction forces between molecules (dipoles) and are weaker than primary bonds.",
+   "explain_ar": "أضعف وبين الجزيئات.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-mc-9",
+   "type": "mcq",
+   "question": "Identify the unit cell shown:",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 2,
+   "explain_en": "Hexagonal prism: 12 corners, 2 face centres, 3 atoms in the middle plane.",
+   "explain_ar": "شكل سداسي = HCP.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/a02a7d3e06.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-10",
+   "type": "mcq",
+   "question": "Identify the unit cell shown:",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 1,
+   "explain_en": "Atoms at the 8 corners and at the centre of each of the 6 faces.",
+   "explain_ar": "ذرات في وسط الأوجه = FCC.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:160px\" src=\"img/3820e0864f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-11",
+   "type": "mcq",
+   "question": "Identify the unit cell shown:",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 0,
+   "explain_en": "Atoms at the 8 corners and ONE atom at the body centre.",
+   "explain_ar": "ذرة في وسط المكعب = BCC.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:160px\" src=\"img/1543631d0f.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-12",
+   "type": "mcq",
+   "question": "Which crystal structure is generally the MOST ductile?",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 1,
+   "explain_en": "FCC (Al, Cu, Au) has the most slip systems → most ductile.",
+   "explain_ar": "FCC الأكثر لدونة.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-13",
+   "type": "mcq",
+   "question": "Which crystal structure is generally BRITTLE?",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 2,
+   "explain_en": "HCP (Mg, Zn, Ti) has few slip systems → less ductile/brittle.",
+   "explain_ar": "HCP هش.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-14",
+   "type": "mcq",
+   "question": "Which crystal structure is generally of LOWER ductility but HIGHER strength?",
+   "options": [
+    "BCC",
+    "FCC",
+    "HCP"
+   ],
+   "answer": 0,
+   "explain_en": "BCC (Fe, Cr, W): stronger, less ductile than FCC.",
+   "explain_ar": "BCC أقوى وأقل لدونة.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Unit cells: BCC, FCC, HCP"
+  },
+  {
+   "id": "l2-mc-15",
+   "type": "mcq",
+   "question": "Identify the bond shown:",
+   "options": [
+    "Ionic bond",
+    "Covalent bond",
+    "Metallic bond"
+   ],
+   "answer": 1,
+   "explain_en": "Outer electrons are SHARED between two atoms.",
+   "explain_ar": "مشاركة إلكترونات = covalent.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:110px\" src=\"img/11fdc55fdf.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-mc-16",
+   "type": "mcq",
+   "question": "Identify the bond shown:",
+   "options": [
+    "Ionic bond",
+    "Covalent bond",
+    "Metallic bond"
+   ],
+   "answer": 0,
+   "explain_en": "An electron is TRANSFERRED from the metal ion (+) to the non-metal ion (−).",
+   "explain_ar": "انتقال إلكترون = ionic.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:110px\" src=\"img/ce72aac510.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-mc-17",
+   "type": "mcq",
+   "question": "Identify the bond shown:",
+   "options": [
+    "Ionic bond",
+    "Covalent bond",
+    "Metallic bond"
+   ],
+   "answer": 2,
+   "explain_en": "Positive ions in a 'sea' (cloud) of free electrons.",
+   "explain_ar": "سحابة إلكترونات = metallic.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:150px\" src=\"img/4924f48848.jpg\">",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Bonding"
+  },
+  {
+   "id": "l2-es-10",
+   "type": "essay",
+   "question": "Select an image in which all directions show the close-packed direction. Assume that the unit cell is FCC.",
+   "answer_html": "<p>In FCC the atoms touch along the <b>face diagonals</b> (4R = √2a), so the close-packed directions are ⟨110⟩ = face diagonals.</p><p>Pick the cube whose arrows all lie <b>on the faces</b> (diagonals of the faces) = <b>(a)</b>. Body diagonals (through the centre) are close-packed in BCC, not FCC.</p><p class=\"tip\">The photo is blurry: check that the cube you choose has only face diagonals.</p>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:160px\" src=\"img/563852b8f5.jpg\">",
+   "sources": [
+    "New Final Q2"
+   ],
+   "final": true
+  },
+  {
+   "id": "l2-pr-1",
+   "type": "problem",
+   "question": "Calculate the atomic packing factor (APF) for the body-centred cubic (BCC) lattice structure. Show all the necessary steps.",
+   "answer_html": "<ul><li>Atoms per cell: n = 1 centre + 8 × 1/8 = <b>2</b></li><li>Atoms touch along the body diagonal: 4R = √3 a → a = 4R/√3</li><li>APF = n·(4/3)πR³ / a³ = 2·(4/3)πR³ / (4R/√3)³ = (8/3)πR³ / (64R³/3√3)</li><li>APF = √3 π / 8 = <b>0.68</b></li></ul>",
+   "sources": [
+    "Mid1 (recent) Q2",
+    "2018-M1",
+    "1437-M1",
+    "1436-M1",
+    "1436-M1b Q6(a)"
+   ]
+  },
+  {
+   "id": "l2-pr-2",
+   "type": "problem",
+   "question": "Calculate the atomic packing factor (APF) for the face-centred cubic (FCC) lattice structure. Show all steps and figures.",
+   "answer_html": "<ul><li>Atoms per cell: n = 6 × 1/2 + 8 × 1/8 = <b>4</b></li><li>Atoms touch along the face diagonal: 4R = √2 a → a = 2√2 R</li><li>APF = 4·(4/3)πR³ / (2√2R)³ = (16/3)πR³ / (16√2 R³)</li><li>APF = π / (3√2) = <b>0.74</b></li></ul>",
+   "sources": [
+    "2018-M1 Q1(c)"
+   ]
+  },
+  {
+   "id": "l2-pr-3",
+   "type": "problem",
+   "question": "Prove that the atomic packing factor of HCP unit cells = 74%.",
+   "answer_html": "<ul><li>Atoms per cell: n = 12 × 1/6 + 2 × 1/2 + 3 = <b>6</b>, and a = 2R</li><li>Base = 6 equilateral triangles: area = 6 × (√3/4)a² = 6√3 R²</li><li>Ideal c = 1.633a = 3.266R → V = 6√3R² × 3.266R = 33.94R³</li><li>APF = 6 × (4/3)πR³ / 33.94R³ = 25.13/33.94 = <b>0.74</b></li></ul>",
+   "sources": [
+    "1434-M1 Q2(a)"
+   ]
+  },
+  {
+   "id": "l2-pr-4",
+   "type": "problem",
+   "question": "Chromium has an atomic radius of 0.130 nm, a BCC crystal structure, and an atomic weight of 51.99 g/mol. Compute the theoretical density of chromium. [N<sub>A</sub> = 6.023 × 10²³ atoms/mol]",
+   "answer_html": "<ul><li>BCC: n = 2, a = 4R/√3 = 4(0.130 × 10⁻⁷ cm)/√3 = 3.002 × 10⁻⁸ cm</li><li>V<sub>C</sub> = a³ = 2.706 × 10⁻²³ cm³</li><li>ρ = nA / (V<sub>C</sub>N<sub>A</sub>) = (2 × 51.99) / (2.706 × 10⁻²³ × 6.023 × 10²³) = <b>6.38 g/cm³</b></li></ul><p class=\"tip\">Change nm to cm: 1 nm = 10⁻⁷ cm. (Real Cr is 7.19 g/cm³ because its real radius is 0.125 nm.)</p>",
+   "sources": [
+    "Mid1 (recent) Q4",
+    "1436-M1b Q6(b)"
+   ]
+  },
+  {
+   "id": "l2-pr-5",
+   "type": "problem",
+   "question": "Calculate the radius of a metal atom (in nm) whose crystal structure is FCC. The density is 18.1 g/cm³ and the atomic weight is 165.8 g/mol.",
+   "answer_html": "<ul><li>a³ = nA/(ρN<sub>A</sub>) = 4 × 165.8 / (18.1 × 6.023 × 10²³) = 6.083 × 10⁻²³ cm³</li><li>a = 3.933 × 10⁻⁸ cm</li><li>FCC: R = a/(2√2) = 1.391 × 10⁻⁸ cm = <b>0.139 nm</b></li></ul><p class=\"tip\">The graded paper wrote 13.9 nm (wrong unit change).</p>",
+   "sources": [
+    "1437-M1 Q2(d)"
+   ]
+  },
+  {
+   "id": "l2-pr-6",
+   "type": "problem",
+   "question": "Calculate the radius of a metal atom whose crystal structure is BCC. The density is 18.1 g/cm³ and the atomic weight is 165.8 g/mol.",
+   "answer_html": "<ul><li>a³ = 2 × 165.8 / (18.1 × 6.023 × 10²³) = 3.042 × 10⁻²³ cm³ → a = 3.122 × 10⁻⁸ cm</li><li>BCC: R = √3 a / 4 = <b>1.352 × 10⁻⁸ cm = 0.135 nm</b></li></ul>",
+   "sources": [
+    "1436-M1 Q2(d)"
+   ]
+  },
+  {
+   "id": "l2-pr-7",
+   "type": "problem",
+   "question": "Calculate the radius of an iridium atom, given that Ir has an FCC crystal structure, a density of 22.4 g/cm³ and an atomic weight of 192.2 g/mol. Calculate the APF for the unit cell.",
+   "answer_html": "<ul><li>V<sub>C</sub> = 4 × 192.2 / (22.4 × 6.022 × 10²³) = 5.699 × 10⁻²³ cm³ → a = 3.848 × 10⁻⁸ cm</li><li>R = a/(2√2) = <b>1.36 × 10⁻⁸ cm = 0.136 nm</b></li><li>APF = 4 × (4/3)π(1.36 × 10⁻⁸)³ / 5.699 × 10⁻²³ = <b>0.74</b> (always 0.74 for FCC)</li></ul><p class=\"tip\">The graded paper got 3.99 × 10¹⁵ for APF (cubed R wrong): APF can never be more than 1.</p>",
+   "sources": [
+    "1436-M1c Q3"
+   ]
+  },
+  {
+   "id": "l2-pr-8",
+   "type": "problem",
+   "question": "Niobium (Nb) has an atomic radius of 0.1430 nm, an atomic weight of 92.91 g/mol and a density of 8.57 g/cm³. Determine whether it has an FCC or a BCC crystal structure.",
+   "answer_html": "<ul><li>Try BCC: a = 4R/√3 = 3.302 × 10⁻⁸ cm → ρ = 2 × 92.91/(a³N<sub>A</sub>) = <b>8.57 g/cm³</b> ✓</li><li>Try FCC: a = 2√2R = 4.045 × 10⁻⁸ cm → ρ = 4 × 92.91/(a³N<sub>A</sub>) = 9.33 g/cm³ ✗</li><li>So Nb is <b>BCC</b>.</li></ul>",
+   "sources": [
+    "Slide problem"
+   ]
+  },
+  {
+   "id": "l2-pr-9",
+   "type": "problem",
+   "question": "Calculate the radius of a tantalum atom, given that Ta has a BCC crystal structure, a density of 16.6 g/cm³ and an atomic weight of 180.9 g/mol.",
+   "answer_html": "<ul><li>a³ = 2 × 180.9 / (16.6 × 6.023 × 10²³) = 3.619 × 10⁻²³ cm³ → a = 3.307 × 10⁻⁸ cm</li><li>R = √3 a / 4 = <b>0.143 nm</b></li></ul>",
+   "sources": [
+    "Slide problem"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "id": "l12",
+ "group": "fin",
+ "short": "Lec 12 · Composites",
+ "title": "Lecture 12: Composites",
+ "subtitle": "Matrix and reinforcement, PMC/MMC/CMC, particle, fibre and structural (laminar, sandwich) composites",
+ "topics": [
+  "Matrix types (PMC, MMC, CMC)",
+  "Particle vs fibre reinforcement",
+  "Structural: laminar & sandwich",
+  "Basics, pros & cons"
+ ],
+ "notes_ar_html": "<h3>Lecture 12 – ملاحظات</h3><ul><li><b>Whisker fibers → isotropic</b>: حطيتها False لأن الألياف تعطي خواص اتجاهية، والـ isotropic للـ particle-reinforced حسب السلايد. السؤال مو مشروح بالسلايد.</li><li><b>Laminar: each layer is fiber-reinforced</b>: حطيتها False لأن السلايد يقول الطبقة ممكن تكون خشب (plywood). ممكن الدكتور يعتبرها True.</li><li>سؤال الشكل (a)/(b) في الفاينل الجديد: نص الشكل (a) مغطى في الصورة. فهمته ألياف طويلة عمودية، و(b) ألياف قصيرة عشوائية.</li><li>جدول الألياف في السلايد (Glass, Carbon, Kevlar): الوزن مكتوب Low, High, In-between، وهذا غريب (الزجاج أثقل). احفظه مثل السلايد.</li></ul>",
+ "questions": [
+  {
+   "id": "l12-tf-1",
+   "type": "tf",
+   "question": "In particle-reinforced composites, the component materials are completely soluble in each other.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: constituents of a composite are INSOLUBLE in each other.",
+   "explain_ar": "المكونات ما تذوب في بعض.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-tf-2",
+   "type": "tf",
+   "question": "In composites, the matrix material is usually lower in strength than the filler material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: matrix strength is usually 1/10 (or less) of the fibre.",
+   "explain_ar": "الماتريكس أضعف (1/10).",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Basics, pros & cons"
+  },
+  {
+   "id": "l12-tf-3",
+   "type": "tf",
+   "question": "Whisker fibers induce isotropic properties in the composite.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Fibres (including whiskers) give directional, anisotropic properties. Isotropic properties are typical of particle-reinforced composites.",
+   "explain_ar": "الألياف تعطي anisotropic. الـ isotropic للجزيئات.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-tf-4",
+   "type": "tf",
+   "question": "In laminar composites, each layer is composed of a fiber-reinforced composite.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: a layer can be any 2-D sheet with a preferred high-strength direction, e.g. wood (plywood), not only fibre-reinforced plastic.",
+   "explain_ar": "الطبقة ممكن تكون خشب (plywood).",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-tf-5",
+   "type": "tf",
+   "question": "In composites, the reinforcement material is usually lower in strength than the matrix material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "The opposite: the reinforcement is the strong part.",
+   "explain_ar": "العكس.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Basics, pros & cons"
+  },
+  {
+   "id": "l12-tf-6",
+   "type": "tf",
+   "question": "The composite in Figure (b) (randomly oriented short fibres) has more strength along the horizontal direction than the composite in Figure (a) (continuous fibres aligned vertically).",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Aligned fibres are strong only along the fibres (vertical) and weak across them (horizontal). Random short fibres give similar strength in all directions, so (b) is stronger horizontally.",
+   "explain_ar": "(a) قوي بالطول بس. (b) نفس القوة كل الاتجاهات.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:150px\" src=\"img/8d8926e6c6.jpg\">",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-mc-1",
+   "type": "mcq",
+   "question": "Which of the following bonding exists in a composite between the matrix and filler?",
+   "options": [
+    "Chemical",
+    "Covalent",
+    "Mechanical lock",
+    "Ionic"
+   ],
+   "answer": 2,
+   "explain_en": "Slides: matrix and reinforcement are bonded (adhesive) or mechanically locked, NOT chemically reacted.",
+   "explain_ar": "مقفلة ميكانيكياً، مو كيميائياً.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Basics, pros & cons"
+  },
+  {
+   "id": "l12-mc-2",
+   "type": "mcq",
+   "question": "Which of the composites are generally more expensive?",
+   "options": [
+    "Fiber-reinforced composites",
+    "Particle-reinforced composites"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: fibres are difficult to process → fibre-reinforced composites are relatively expensive.",
+   "explain_ar": "الألياف صعبة التصنيع فأغلى.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-mc-3",
+   "type": "mcq",
+   "question": "Which of the composites are generally easier to produce?",
+   "options": [
+    "Continuous fiber-reinforced composites",
+    "Particle-reinforced composites"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: particles are used to produce inexpensive composites; fibres are hard to process.",
+   "explain_ar": "الجزيئات أسهل وأرخص.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Particle vs fibre reinforcement"
+  },
+  {
+   "id": "l12-es-1",
+   "type": "essay",
+   "question": "How are composites classified based on the matrix material? Give one example of each type.",
+   "answer_html": "<table class=\"m\"><tr><th>Type</th><th>Description</th><th>Example</th></tr><tr><td>Polymer matrix (PMC/FRP)</td><td>Thermoset or thermoplastic + fibres; light, high strength- and stiffness-to-weight</td><td>GFRP (fiberglass), CFRP</td></tr><tr><td>Metal matrix (MMC)</td><td>Metal + strong fibres/particles; high strength, stiffness, temperature, wear resistance</td><td>Al–SiC, Al–Al₂O₃</td></tr><tr><td>Ceramic matrix (CMC)</td><td>Ceramic + ceramic fibres/whiskers; high temperature, fracture toughness</td><td>SiC–SiC (turbine blades)</td></tr></table>",
+   "sources": [
+    "Final 2020 Q1(i)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l12-es-2",
+   "type": "essay",
+   "question": "Observe the figure: what will be the difference in the strength properties of composite A and composite B? Composites A and B represent which type of composites?",
+   "answer_html": "<ul><li><b>Composite A:</b> the layers have fibres in <b>different directions</b> (X and Y) → good strength in <b>both</b> X and Y (more uniform in the plane).</li><li><b>Composite B:</b> all fibres are in the <b>same direction</b> (Y) → very strong along Y but <b>weak along X</b> (anisotropic).</li><li>Both are <b>laminar (structural) composites</b> made of fibre-reinforced layers.</li></ul><p class=\"tip\">Slides: manufacturers rotate the layers to avoid directional variation.</p>",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/c707519e51.jpg\">",
+   "sources": [
+    "Final 2020 Q1(ii)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l12-es-3",
+   "type": "essay",
+   "question": "(a) What types of composites are there based on the reinforcement material? Describe each type briefly and give one example of each. (b) Briefly describe what you understand by sandwich panel composites.",
+   "answer_html": "<ul><li><b>Particle-reinforced:</b> particles (ceramic, metal, carbon black) in a matrix; usually isotropic, inexpensive. Example: tyre (carbon black in rubber), concrete.</li><li><b>Fiber-reinforced:</b> fibres (glass, carbon, Kevlar) give high modulus along the fibres; expensive. Example: CFRP race-car body, airplane wings.</li><li><b>Structural:</b> homogeneous + composite materials; properties also depend on geometry. Examples: laminar (plywood, skis), sandwich panels.</li></ul><p><b>(b) Sandwich panel:</b> two strong thin <b>face sheets</b> (Al, FRP, Ti) carry most of the load, bonded to a light <b>core</b> (e.g. honeycomb) that resists perpendicular stresses and gives shear rigidity. Used in aircraft wings, floors, roofs.</p>",
+   "sources": [
+    "New Final Q1(i)"
+   ],
+   "final": true
+  }
+ ]
+}

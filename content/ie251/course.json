@@ -1,0 +1,110 @@
+{
+ "id": "ie251",
+ "code": "IE 251",
+ "title": "Manufacturing Materials",
+ "groups": [
+  {
+   "id": "m1",
+   "name": "Mid 1"
+  },
+  {
+   "id": "m2",
+   "name": "Mid 2"
+  },
+  {
+   "id": "fin",
+   "name": "Final"
+  },
+  {
+   "id": "extra",
+   "name": "Not in the slides",
+   "note": "Old exam questions on topics the current slides do not cover. Excluded from exam mode, final list and stats."
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "group": "m1",
+   "short": "Lec 1 · Introduction",
+   "title": "Lecture 1: Introduction to Materials",
+   "count": 24
+  },
+  {
+   "id": "l2",
+   "group": "m1",
+   "short": "Lec 2 · Nature of Materials 1",
+   "title": "Lecture 2: Nature of Materials (1)",
+   "count": 35
+  },
+  {
+   "id": "l3",
+   "group": "m1",
+   "short": "Lec 3 · Nature of Materials 2",
+   "title": "Lecture 3: Nature of Materials (2)",
+   "count": 29
+  },
+  {
+   "id": "l4",
+   "group": "m2",
+   "short": "Lec 4–5 · Mechanical",
+   "title": "Lectures 4–5: Mechanical Properties",
+   "count": 95
+  },
+  {
+   "id": "l6",
+   "group": "m2",
+   "short": "Lec 6 · Physical",
+   "title": "Lecture 6: Physical Properties",
+   "count": 24
+  },
+  {
+   "id": "l7",
+   "group": "m2",
+   "short": "Lec 7 · Metals 1",
+   "title": "Lecture 7: Metals (Part 1)",
+   "count": 65
+  },
+  {
+   "id": "l8",
+   "group": "fin",
+   "short": "Lec 8 · Metals 2",
+   "title": "Lecture 8: Metals (Part 2) – Nonferrous",
+   "count": 7
+  },
+  {
+   "id": "l9",
+   "group": "fin",
+   "short": "Lec 9 · Heat Treatment",
+   "title": "Lecture 9: Heat Treatment",
+   "count": 9
+  },
+  {
+   "id": "l10",
+   "group": "fin",
+   "short": "Lec 10 · Ceramics",
+   "title": "Lecture 10: Ceramics",
+   "count": 8
+  },
+  {
+   "id": "l11",
+   "group": "fin",
+   "short": "Lec 11 · Polymers",
+   "title": "Lecture 11: Polymers",
+   "count": 11
+  },
+  {
+   "id": "l12",
+   "group": "fin",
+   "short": "Lec 12 · Composites",
+   "title": "Lecture 12: Composites",
+   "count": 12
+  },
+  {
+   "id": "ns",
+   "group": "extra",
+   "short": "Not in the slides",
+   "title": "Questions not in your slides",
+   "count": 17
+  }
+ ]
+}
