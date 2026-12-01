@@ -7,7 +7,8 @@ create type public.account_status as enum ('pending', 'approved', 'rejected', 'b
 -- single-row settings
 create table public.settings (
   id boolean primary key default true check (id),
-  allowed_email_domain text not null default 'student.ksu.edu.sa'
+  allowed_email_domain text not null default 'student.ksu.edu.sa',
+  term_started_at date               -- students whose level is older than this are asked to update it
 );
 insert into public.settings default values;
 
@@ -22,6 +23,7 @@ create table public.profiles (
   full_name text,
   phone text,
   level_id int references public.levels(id),
+  level_updated_at timestamptz,                         -- last time the student set or confirmed their level
   role public.user_role not null default 'student',
   status public.account_status not null default 'pending',
   rep_level_id int references public.levels(id),      -- set for reps: the level they approve
@@ -106,6 +108,7 @@ alter table public.progress enable row level security;
 
 create policy "levels readable by signed-in users" on public.levels for select to authenticated using (true);
 create policy "levels admin" on public.levels for all to authenticated using (public.my_role() = 'admin') with check (public.my_role() = 'admin');
+create policy "settings readable by signed-in users" on public.settings for select to authenticated using (true);
 create policy "settings admin" on public.settings for all to authenticated using (public.my_role() = 'admin') with check (public.my_role() = 'admin');
 
 create policy "own profile read" on public.profiles for select to authenticated using (id = auth.uid());

@@ -68,7 +68,7 @@ export default function Complete() {
     if (!passwordOnly) {
       const { error: pErr } = await supabase
         .from('profiles')
-        .update({ full_name: name.trim(), phone: ph, level_id: Number(level) })
+        .update({ full_name: name.trim(), phone: ph, level_id: Number(level), level_updated_at: new Date().toISOString() })
         .eq('id', session.user.id)
       if (pErr) {
         setBusy(false)

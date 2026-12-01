@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
-import { supabase } from '../supabase'
+import { supabase, type Role } from '../supabase'
 
 export function Loading() {
   return (
@@ -53,5 +53,13 @@ export function AuthOnly() {
   // ?reset=1 (forgot password) keeps an approved user here until a new password is set
   const resetting = new URLSearchParams(loc.search).get('reset') === '1'
   if (!resetting && a.session && !a.incomplete && a.profile?.status === 'approved') return <Navigate to="/" replace />
+  return <Outlet />
+}
+
+/** Rep / admin pages (inside RequireApproved). The database policies are the real check. */
+export function RequireRole({ roles }: { roles: Role[] }) {
+  const { profile } = useAuth()
+  if (!supabase) return <NotConfigured />
+  if (!profile || !roles.includes(profile.role)) return <Navigate to="/" replace />
   return <Outlet />
 }

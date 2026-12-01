@@ -3,6 +3,7 @@ import { courses, getCourse, splitShort } from '../content'
 import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
 import type { Course } from '../types'
 import AccountMenu from '../components/AccountMenu'
+import LevelPrompt from '../components/LevelPrompt'
 import { LogoIcon, SearchIcon } from '../components/Icons'
 
 const TINTS = [
@@ -24,6 +25,8 @@ export default function Home() {
         <span className="brand-name grow">IE Study</span>
         <AccountMenu />
       </header>
+
+      <LevelPrompt />
 
       <Link to="/search" className="search-link">
         <SearchIcon />
