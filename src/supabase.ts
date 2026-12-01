@@ -57,8 +57,8 @@ export function friendlyError(message: string | undefined): string {
   if (m.includes('database error saving new user') || m.includes('only') && m.includes('emails can register'))
     return `Only @${ALLOWED_DOMAIN} emails can register.`
   if (m.includes('invalid login credentials')) return 'Wrong email or password.'
-  if (m.includes('token has expired') || m.includes('otp') && m.includes('invalid'))
-    return 'The code is wrong or has expired. Send a new code.'
+  if (m.includes('expired') || m.includes('invalid') && (m.includes('otp') || m.includes('token')))
+    return 'The code is wrong or has expired. Use the newest email, or send a new code.'
   if (m.includes('rate limit') || m.includes('security purposes'))
     return 'Too many tries. Wait a minute and try again.'
   if (m.includes('signups not allowed') || m.includes('user not found'))

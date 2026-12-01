@@ -9,8 +9,10 @@ Arabic step-by-step version: `ابدأ_هنا.md`.
 3. **Authentication → Sign In / Providers → Email**: Email provider on, "Confirm email" on.
    Under **Authentication → Sign In / Providers → User Signups**, "Allow new users to sign up" on.
 4. **Authentication → Emails → Templates**: in **Confirm signup** and **Magic Link**, put the code in
-   the message, e.g. `<p>Your IE Study code: <b>{{ .Token }}</b></p>`. Without `{{ .Token }}` students
-   get only a link and the code box can't be used.
+   the message, e.g. `<p>Your IE Study code: <b>{{ .Token }}</b></p>`, and **remove the link**
+   (`{{ .ConfirmationURL }}`). University mail (Microsoft 365) opens links to scan them, which uses up
+   the code before the student types it, so the site then says "wrong or expired".
+   Also check **Authentication → Sign In / Providers → Email → Email OTP Length** (the site accepts 6–10 digits).
 5. **Authentication → URL Configuration**: Site URL = the Pages URL (e.g. `https://ie-study.pages.dev`);
    Redirect URLs: add `https://ie-study.pages.dev/**` and `http://localhost:5173/**`.
 6. Copy the **Project URL** and the **anon / publishable key** (top **Connect** button, or
