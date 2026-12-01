@@ -32,7 +32,7 @@ create table public.profiles (
   created_at timestamptz not null default now()
 );
 
--- one row per (user, course); data = {"ans": {...}, "last": {...}, "done": {...}, "wrong": {...}}
+-- one row per (user, course); data = {"<question id>": {"a": <chosen option>} | {"d": 1}, ...}
 create table public.progress (
   user_id uuid references public.profiles(id) on delete cascade,
   course_id text not null,

@@ -4,6 +4,7 @@ import { getCourse, splitShort, TYPE_LABELS } from '../content'
 import { getProgress, isAnswered, isCorrect, loadArabic, saveArabic, setEntry, useProgress } from '../progress'
 import { buildSet, SET_TITLES, type SetKind } from '../study'
 import QuestionCard from '../components/QuestionCard'
+import SyncNote from '../components/SyncNote'
 import { BackIcon } from '../components/Icons'
 import { NotFound } from '../App'
 
@@ -97,6 +98,7 @@ export default function QuestionSet() {
               : 'No questions in this list.'}
           </div>
         )}
+        <SyncNote />
       </div>
     </main>
   )

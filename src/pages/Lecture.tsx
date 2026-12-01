@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getCourse, splitShort, TYPE_LABELS, TYPE_ORDER } from '../content'
 import { isAnswered, isCorrect, loadArabic, saveArabic, saveLast, setEntry, statsFor, pct, useProgress } from '../progress'
 import QuestionCard from '../components/QuestionCard'
+import SyncNote from '../components/SyncNote'
 import { BackIcon } from '../components/Icons'
 import { NotFound } from '../App'
 
@@ -130,7 +131,7 @@ export default function LecturePage() {
             <div className="arabic content" dir="rtl" lang="ar" dangerouslySetInnerHTML={{ __html: lec.notes_ar_html }} />
           </details>
         )}
-        <p className="muted small center">Your progress is saved on this device.</p>
+        <SyncNote />
       </div>
     </main>
   )

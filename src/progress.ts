@@ -1,7 +1,8 @@
-// Progress is kept in localStorage for now (moves to Supabase in session 5).
-// Compact: one JSON object per course, keyed by question id.
+// Progress: one JSON object per course, keyed by question id.
 //   { "l4-tf-1": { "a": 1 }, "l4-es-1": { "d": 1 } }
 //   a = chosen option index (T/F and MCQ), d = 1 when an essay/problem is marked done.
+// Kept in localStorage as a cache (per signed-in user) and synced to the Supabase
+// `progress` table by sync.ts: one row per (user, course).
 import { useSyncExternalStore } from 'react'
 import type { Course, Question } from './types'
 import { EXTRA_GROUP } from './content'
@@ -12,10 +13,19 @@ export interface Entry {
 }
 export type CourseProgress = Record<string, Entry>
 
-const KEY = (courseId: string) => `ie-study:progress:${courseId}`
+/** Progress saved before sign-in existed (or in dev mode). Merged into the account on first sign-in. */
+export const LOCAL_PREFIX = 'ie-study:progress:'
+let prefix = LOCAL_PREFIX
+const KEY = (courseId: string) => prefix + courseId
 const cache = new Map<string, CourseProgress>()
 const listeners = new Set<() => void>()
 let version = 0
+let onChange: ((courseId: string) => void) | null = null
+
+function notify() {
+  version++
+  listeners.forEach((l) => l())
+}
 
 function read(courseId: string): CourseProgress {
   let p = cache.get(courseId)
@@ -30,24 +40,65 @@ function read(courseId: string): CourseProgress {
   return p
 }
 
-function write(courseId: string, next: CourseProgress) {
+function store(courseId: string, next: CourseProgress) {
   cache.set(courseId, next)
   try {
     localStorage.setItem(KEY(courseId), JSON.stringify(next))
   } catch {
-    // storage full or blocked: progress stays for this visit only
+    // storage full or blocked: progress stays for this visit (and in the account once saved)
   }
-  version++
-  listeners.forEach((l) => l())
+}
+
+function write(courseId: string, next: CourseProgress) {
+  store(courseId, next)
+  notify()
+  onChange?.(courseId)
+}
+
+// ---- used by sync.ts ----
+
+/** Switch the local cache to a user's own keys (null = anonymous local progress). */
+export function setScope(userId: string | null, changed: ((courseId: string) => void) | null) {
+  prefix = userId ? `ie-study:u:${userId}:progress:` : LOCAL_PREFIX
+  onChange = changed
+  cache.clear()
+  notify()
+}
+
+/** Replace a course's progress without triggering a save (data that came from the server). */
+export function replaceCourse(courseId: string, data: CourseProgress) {
+  store(courseId, data)
+  notify()
+}
+
+/** Course ids that have progress in the current local scope (or under another prefix). */
+export function localCourses(pfx = prefix): string[] {
+  const out: string[] = []
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k?.startsWith(pfx)) out.push(k.slice(pfx.length))
+    }
+  } catch {
+    /* ignore */
+  }
+  return out
+}
+
+export function readRaw(key: string): CourseProgress {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? '{}') as CourseProgress
+  } catch {
+    return {}
+  }
 }
 
 function subscribe(l: () => void) {
   listeners.add(l)
   const onStorage = (e: StorageEvent) => {
-    if (e.key?.startsWith('ie-study:progress:')) {
+    if (e.key?.startsWith(prefix)) {
       cache.clear()
-      version++
-      l()
+      notify()
     }
   }
   window.addEventListener('storage', onStorage)
