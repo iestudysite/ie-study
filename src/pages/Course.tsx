@@ -1,6 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { EXTRA_GROUP, getCourse, splitShort } from '../content'
-import { countedQuestions, pct, statsFor, useProgress } from '../progress'
+import { EXTRA_GROUP, examCount, getCourse, splitShort } from '../content'
+import { countedQuestions, isCorrect, pct, statsFor, useProgress } from '../progress'
+import { courseItems } from '../study'
 import type { Course, LectureRef } from '../types'
 import { BackIcon, ChevronIcon } from '../components/Icons'
 import { NotFound } from '../App'
@@ -18,6 +19,8 @@ export default function CoursePage() {
   const counted = countedQuestions(course)
   const s = statsFor(counted, p)
   const finals = counted.filter((q) => q.final).length
+  const repeated = counted.filter((q) => examCount(q) >= 2).length
+  const mistakes = courseItems(course, true).filter(({ q }) => isCorrect(q, p[q.id]) === false).length
 
   return (
     <main className="page flush">
@@ -33,6 +36,24 @@ export default function CoursePage() {
       </header>
 
       <div className="pad">
+        <nav className="tools" aria-label="Study tools">
+          <Link to={`/c/${course.id}/exam${current ? `?g=${current.id}` : ''}`} className="tool tool-main">
+            <b>Exam mode</b><span>Timed T/F + MCQ</span>
+          </Link>
+          <Link to={`/c/${course.id}/set/mistakes`} className="tool">
+            <b className={mistakes ? 'amber' : ''}>{mistakes}</b><span>Mistakes</span>
+          </Link>
+          <Link to={`/c/${course.id}/weak`} className="tool">
+            <b>Topics</b><span>Weak points</span>
+          </Link>
+          <Link to={`/c/${course.id}/set/finals`} className="tool">
+            <b className="purple">{finals}</b><span>Final questions</span>
+          </Link>
+          <Link to={`/c/${course.id}/set/repeated`} className="tool">
+            <b className="teal">{repeated}</b><span>Repeated</span>
+          </Link>
+        </nav>
+
         <div className="seg" role="tablist" aria-label="Exam">
           {examGroups.map((g) => (
             <button
