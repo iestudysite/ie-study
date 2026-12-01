@@ -1,0 +1,194 @@
+{
+ "id": "l11",
+ "group": "fin",
+ "short": "Lec 11 · Polymers",
+ "title": "Lecture 11: Polymers",
+ "subtitle": "Polymerization, chain structures, crystallinity, Tg, thermoplastics, thermosets, elastomers, additives, environment",
+ "topics": [
+  "Thermoplastics, thermosets & elastomers",
+  "Structure: chains & crystallinity",
+  "Polymerization & bonds",
+  "Properties, additives & environment"
+ ],
+ "notes_ar_html": "<h3>Lecture 11 – ملاحظات</h3><ul><li>Stress whitening مو في السلايدات: يصير في البوليمرات.</li><li>أسئلة الـ T/F في الفاينل الجديد كلها من سلايد Effects of crystallinity و أنواع البوليمرات.</li></ul>",
+ "questions": [
+  {
+   "id": "l11-tf-1",
+   "type": "tf",
+   "question": "Thermoset plastics show large plastic deformations.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Thermosets are rigid, cross-linked networks: elastic then brittle fracture, no large plastic deformation.",
+   "explain_ar": "الثيرموست صلب وهش.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Thermoplastics, thermosets & elastomers"
+  },
+  {
+   "id": "l11-tf-2",
+   "type": "tf",
+   "question": "Cross-linked polymers show a higher elastic modulus as compared to branched polymers.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Cross-links (covalent bonds between chains) make the polymer stiffer than branched chains.",
+   "explain_ar": "الروابط بين السلاسل تزيد الـ stiffness.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Structure: chains & crystallinity"
+  },
+  {
+   "id": "l11-tf-3",
+   "type": "tf",
+   "question": "At very low temperatures, thermoplastics start behaving like ceramics.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Below Tg they are hard, rigid, brittle and glassy – like ceramics.",
+   "explain_ar": "تحت Tg تصير هشة زجاجية مثل السيراميك.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Thermoplastics, thermosets & elastomers"
+  },
+  {
+   "id": "l11-tf-4",
+   "type": "tf",
+   "question": "Polymers become more dense with an increase in their crystallinity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: as crystallinity increases → stiffer, harder, less ductile, MORE DENSE.",
+   "explain_ar": "الـ crystallinity تزيد الكثافة.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Structure: chains & crystallinity"
+  },
+  {
+   "id": "l11-tf-5",
+   "type": "tf",
+   "question": "With the increase in cross-linking, the strength of the polymer decreases.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Cross-linking increases strength and hardness.",
+   "explain_ar": "الـ cross-linking يزيد القوة.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Structure: chains & crystallinity"
+  },
+  {
+   "id": "l11-tf-6",
+   "type": "tf",
+   "question": "Thermoset plastics show elastic and strain-hardening behaviour.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Thermosets are rigid and brittle: elastic up to fracture, no plastic region, so no strain hardening.",
+   "explain_ar": "ما عندها منطقة لدنة.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Thermoplastics, thermosets & elastomers"
+  },
+  {
+   "id": "l11-mc-1",
+   "type": "mcq",
+   "question": "During polymerization, the monomers are linked by:",
+   "options": [
+    "Covalent bonds",
+    "Ionic bonds",
+    "Metallic bonds",
+    "Ionic and covalent bonds"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: monomers are linked by covalent (primary) bonds; chains are held together by secondary bonds.",
+   "explain_ar": "covalent.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Polymerization & bonds"
+  },
+  {
+   "id": "l11-mc-3",
+   "type": "mcq",
+   "question": "Which of the following materials should be selected if the tensile strength is the main focus?",
+   "options": [
+    "Aluminum oxide (Al₂O₃)",
+    "Plain carbon steel",
+    "Elastomer",
+    "Polyethylene"
+   ],
+   "answer": 1,
+   "explain_en": "Ceramics are weak in tension; elastomers and PE have low strength. Steel has the highest tensile strength here.",
+   "explain_ar": "الستيل أقوى بالشد.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Thermoplastics, thermosets & elastomers"
+  },
+  {
+   "id": "l11-es-1",
+   "type": "essay",
+   "question": "Differentiate between the following: (i) homopolymers and copolymers, (ii) thermoplastics and thermoset plastics.",
+   "answer_html": "<table class=\"m\"><tr><th></th><th>Homopolymer</th><th>Copolymer</th></tr><tr><td>Repeating units</td><td>All the same type</td><td>Two types of mers (terpolymer = three)</td></tr><tr><td>Example</td><td>Polyethylene</td><td>Polyvinyl acetate copolymer</td></tr></table><table class=\"m\"><tr><th></th><th>Thermoplastic</th><th>Thermoset</th></tr><tr><td>Structure</td><td>Linear (or branched) chains</td><td>Cross-linked 3-D network</td></tr><tr><td>Heating</td><td>Softens/melts; reversible; can be remelted (recyclable)</td><td>Irreversible; cannot be remelted; decomposes</td></tr><tr><td>Properties</td><td>Ductile, can be formed above Tg</td><td>Rigid, hard, brittle, dimensionally stable</td></tr><tr><td>Examples</td><td>PE, PP, PVC, nylon</td><td>Epoxy, phenolics</td></tr></table>",
+   "sources": [
+    "Final 2020 Q1(iv)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l11-es-2",
+   "type": "essay",
+   "question": "(i) List five benefits of polymers as compared to metals. (ii) Draw figures and then explain the different types of polymers with respect to their arrangement of molecules.",
+   "answer_html": "<p><b>(i)</b> Lower cost; easily formed into complicated shapes; no painting needed; better corrosion resistance; lighter; cosmetically pleasant.</p><p><b>(ii)</b></p><ul><li><b>Linear:</b> chains end-to-end, flexible (PE, PVC, nylon).</li><li><b>Branched:</b> side branches on the main chain → lower density, melting point and strength (PE).</li><li><b>Cross-linked:</b> adjacent chains joined by covalent bonds (rubbers, vulcanized rubber).</li><li><b>Network:</b> highly cross-linked 3-D network, strong and rigid (epoxies, phenolics).</li></ul><p class=\"tip\">Draw: one long wavy line; a line with short side lines; parallel lines with small bridges; a dense 3-D web.</p>",
+   "sources": [
+    "Final 2021 Q1(a)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l11-es-3",
+   "type": "essay",
+   "question": "(a) Mention three effects of increasing crystallinity on the properties of polymers. (b) Why are thermosetting plastics not recyclable? (c) What is the unique property of elastomers that makes them an important engineering material? (d) Give an example where elastomers are used in an engineering application.",
+   "answer_html": "<ul><li><b>(a)</b> Stiffer, harder, less ductile, more dense, less rubbery, more resistant to solvents and heat (any three).</li><li><b>(b)</b> Curing makes an irreversible cross-linked network; when reheated they do not melt, they decompose.</li><li><b>(c)</b> Very large <b>recoverable elastic deformation</b> (stretch and return to shape); good dampers.</li><li><b>(d)</b> Tyres, engine mounts, seals/O-rings, vibration dampers, conveyor belts.</li></ul>",
+   "sources": [
+    "New Final Q1(ii)"
+   ],
+   "final": true
+  }
+ ]
+}

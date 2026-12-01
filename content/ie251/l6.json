@@ -1,0 +1,406 @@
+{
+ "id": "l6",
+ "group": "m2",
+ "short": "Lec 6 · Physical",
+ "title": "Lecture 6: Physical Properties",
+ "subtitle": "Lecture 6: density, specific gravity, strength-to-weight, thermal expansion, melting, specific heat, conductivity, diffusivity",
+ "topics": [
+  "Melting, solidus/liquidus & Tg",
+  "Specific heat, conductivity & diffusivity",
+  "Thermal expansion",
+  "Density, specific gravity & strength-to-weight",
+  "Physical vs other properties"
+ ],
+ "notes_ar_html": "\n<h3>إجابات تحتاج انتباه</h3>\n<ol>\n<li><b>D1 (الـ specific heat):</b> الكتلة في السؤال الأصلي <b>10⁴ g</b> (عشرة آلاف جرام)، والرقم 4 مكتوب كأس صغير. في شرحي للمحاضرة قلت لك إنها 104 g وطلع الجواب 0.262، وهذا <b>غلط مني</b>. الصحيح: C = 2.73 × 10⁻³ J/g·°C. الرقم صغير جداً مقارنة بأي مادة حقيقية، بس هذا اللي تعطيه أرقام السؤال.</li>\n<li><b>B7 (أعلى strength-to-weight):</b> طالب اختار Nickel وأخذ صفر. من رسم سلايد 12 الترتيب: Aluminum ثم Steels ثم Nickel ثم Copper، فالجواب <b>Aluminum</b> (الـ Titanium مو من الخيارات).</li>\n<li><b>B8 (500°C ووزن أقل):</b> ما لقيت تصحيحه، والطالب اختار Nickel. حسب رسم سلايد 14: الألمنيوم ينهار قبل 500°C، والـ Ni و Mo ثقيلين، والـ Titanium يحافظ على strength-to-weight عالي لحد حوالي 500°C. الجواب الأقرب <b>Titanium</b>، والأفضل تتأكدون من الدكتور.</li>\n<li><b>B3 و C4 و C5 و C6:</b> كلها نفس فكرة رسمة سلايد 26 (specific volume مقابل temperature). وهي مشتركة مع محاضرة الـ structure (crystalline و non-crystalline)، فاحتمال تجي في أي اختبار. احفظ الرسمة.</li>\n</ol>\n<h3>من الأوراق اللي أرسلتها قريب</h3>\n<ul>\n<li>أضفت منها: <b>A1</b> (specific gravity)، و<b>A2</b> (coefficient of thermal expansion)، و<b>B13</b> (solidus).</li>\n<li>سؤال <i>\"Creep becomes a serious issue with cryogenic temperatures\"</i> يخص محاضرة 5، مو 6، فما حطيته هنا. جوابه <b>False</b>: الـ creep مشكلة الحرارة العالية.</li>\n<li>باقي أسئلة الأوراق (cast iron و phase diagrams و steels) تخص محاضرات ثانية.</li>\n</ul>\n<h3>ملاحظات عامة</h3>\n<ul>\n<li><b>مصدر الإجابات:</b> Graded = من تصحيح الدكتور على ورقة طالب. Key = من نموذج إجابة مطبوع في الملف. Slides = ما فيه تصحيح، فجاوبت من السلايدات.</li>\n<li>أسئلة المحاضرة 6 في الاختبارات السابقة قليلة نسبياً، وأغلبها اختيارات وتعاريف. ركّز على: الـ strength-to-weight، والـ thermal expansion والـ density، والـ solidus/liquidus، والـ conductivity مقابل الـ diffusivity، ورسمة الـ specific volume.</li>\n<li>ما لقيت في الاختبارات السابقة مسائل على قانون الـ thermal expansion (ΔL = αLΔT) أو الـ diffusivity (α = k/ρC). بس القوانين في السلايدات، فاحتمال تجي.</li>\n<li>استبعدت: سؤال \"Why do metallic bonds give high electrical and thermal conductivity\" (محاضرة الـ bonding)، وسؤال الـ semiconductors (محاضرة 1).</li>\n</ul>\n",
+ "questions": [
+  {
+   "id": "l6-tf-1",
+   "type": "tf",
+   "question": "The specific gravity of a material is the ratio of its density relative to the density of water.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "SG = ρ(material) / ρ(water); no units",
+   "explain_ar": "SG = كثافة المادة ÷ كثافة الماء.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Density, specific gravity & strength-to-weight"
+  },
+  {
+   "id": "l6-tf-2",
+   "type": "tf",
+   "question": "The coefficient of thermal expansion measures the change in the density of a material per degree rise of temperature.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "α measures the change in LENGTH per unit length per degree (mm/mm/°C), not density",
+   "explain_ar": "α يقيس التغير في الطول لكل درجة، مو الكثافة.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Thermal expansion"
+  },
+  {
+   "id": "l6-mc-1",
+   "type": "mcq",
+   "question": "Which of the following belongs to the electrical properties?",
+   "options": [
+    "Emission",
+    "Elastic modulus",
+    "Thermal conductivity",
+    "Resistivity"
+   ],
+   "answer": 3,
+   "explain_en": "Electrical property; thermal conductivity is thermal, elastic modulus is mechanical",
+   "explain_ar": "الـ resistivity خاصية كهربائية.",
+   "sources": [
+    "1437-M1"
+   ],
+   "basis": "Graded",
+   "topic": "Physical vs other properties"
+  },
+  {
+   "id": "l6-mc-2",
+   "type": "mcq",
+   "question": "Which material has an exact melting point?",
+   "options": [
+    "Crystalline",
+    "Amorphous",
+    "Super-cooled liquid"
+   ],
+   "answer": 0,
+   "explain_en": "Sharp melting point; amorphous softens gradually (Tg)",
+   "explain_ar": "المواد الـ crystalline لها نقطة انصهار محددة.",
+   "sources": [
+    "1437-M1",
+    "1437-M1b"
+   ],
+   "basis": "Graded",
+   "topic": "Melting, solidus/liquidus & Tg"
+  },
+  {
+   "id": "l6-mc-3",
+   "type": "mcq",
+   "question": "How does the specific volume–temperature curve of a non-crystalline material differ from a crystalline material when cooling from a melt past Tm?",
+   "options": [
+    "It stops changing volume entirely below the melting point",
+    "It shows a sharp, vertical drop in specific volume at Tm",
+    "It bypasses crystallization at Tm and continues as a supercooled liquid until reaching Tg",
+    "It expands exponentially upon cooling below Tm"
+   ],
+   "answer": 2,
+   "explain_en": "No sudden volume drop; only a slope change at Tg",
+   "explain_ar": "الزجاج يكمل كـ supercooled liquid لين Tg، بدون قفزة.",
+   "sources": [
+    "Mid1-1448"
+   ],
+   "basis": "Slides",
+   "topic": "Melting, solidus/liquidus & Tg"
+  },
+  {
+   "id": "l6-mc-4",
+   "type": "mcq",
+   "question": "Which of the following is <b>not</b> linked with physical properties?",
+   "options": [
+    "Thermal expansion",
+    "Dielectric strength",
+    "Impact toughness",
+    "Specific heat"
+   ],
+   "answer": 2,
+   "explain_en": "It is a mechanical property",
+   "explain_ar": "الـ impact toughness خاصية ميكانيكية.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Physical vs other properties"
+  },
+  {
+   "id": "l6-mc-5",
+   "type": "mcq",
+   "question": "Specific gravity of a material is:",
+   "options": [
+    "Density of that material divided by density of water",
+    "Density of water divided by density of that material",
+    "Density of that material divided by density of iron",
+    "Density of iron divided by density of that material"
+   ],
+   "answer": 0,
+   "explain_en": "Definition of specific gravity (relative density)",
+   "explain_ar": "كثافة المادة ÷ كثافة الماء.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Density, specific gravity & strength-to-weight"
+  },
+  {
+   "id": "l6-mc-6",
+   "type": "mcq",
+   "question": "Which of the following material properties is more important than others in the car and airplane industries?",
+   "options": [
+    "Density",
+    "Strength",
+    "Strength-to-weight ratio",
+    "None of the above"
+   ],
+   "answer": 2,
+   "explain_en": "Light but strong materials save weight and energy",
+   "explain_ar": "المطلوب مادة خفيفة وقوية.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Density, specific gravity & strength-to-weight"
+  },
+  {
+   "id": "l6-mc-7",
+   "type": "mcq",
+   "question": "Which of the following materials should be selected for the highest strength-to-weight ratio?",
+   "options": [
+    "Nickel",
+    "Aluminum",
+    "1045 Steel",
+    "Copper"
+   ],
+   "answer": 1,
+   "explain_en": "Slide 12 chart: Al > steels > Ni > Cu",
+   "explain_ar": "من رسم سلايد 12: Al ثم steels ثم Ni ثم Cu (شوف الملاحظات).",
+   "sources": [
+    "2023-M2"
+   ],
+   "flag": true,
+   "basis": "Graded",
+   "topic": "Density, specific gravity & strength-to-weight"
+  },
+  {
+   "id": "l6-mc-8",
+   "type": "mcq",
+   "question": "Which of the following materials should be selected for an application where the operating temperature is expected to be 500°C, and the weight of the component must be as low as possible?",
+   "options": [
+    "Titanium",
+    "Molybdenum",
+    "Nickel",
+    "Aluminum"
+   ],
+   "answer": 0,
+   "explain_en": "Slide 14: Ti keeps a high strength-to-weight up to ≈500°C",
+   "explain_ar": "الـ Ti يحافظ على قوته لحد ~500°C ووزنه خفيف (شوف الملاحظات).",
+   "sources": [
+    "2023-Q2"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Density, specific gravity & strength-to-weight"
+  },
+  {
+   "id": "l6-mc-9",
+   "type": "mcq",
+   "question": "As the temperature increases, the density of the material: <i>Justify your selection.</i>",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Remains unchanged"
+   ],
+   "answer": 1,
+   "explain_en": "Volume grows, mass constant → ρ = m/V drops",
+   "explain_ar": "الحجم يكبر والكتلة ثابتة، فالكثافة تقل.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Thermal expansion"
+  },
+  {
+   "id": "l6-mc-10",
+   "type": "mcq",
+   "question": "Thermal expansion implies:",
+   "options": [
+    "Decrease of density",
+    "Increase of density",
+    "No change in density",
+    "None of the above"
+   ],
+   "answer": 0,
+   "explain_en": "Same reason: thermal expansion = volume increase",
+   "explain_ar": "التمدد يعني الحجم يكبر، فالكثافة تقل.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Thermal expansion"
+  },
+  {
+   "id": "l6-mc-11",
+   "type": "mcq",
+   "question": "Gaps between rails are provided to compensate for the rail's:",
+   "options": [
+    "Weight change",
+    "Internal manufacturing defects",
+    "Thermal expansion",
+    "Friction between rails and train wheels"
+   ],
+   "answer": 2,
+   "explain_en": "Rails get longer in hot weather",
+   "explain_ar": "القضبان تطول في الحر.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Thermal expansion"
+  },
+  {
+   "id": "l6-mc-12",
+   "type": "mcq",
+   "question": "Heat of fusion of an element is the amount of heat required to:",
+   "options": [
+    "Fuse that element at its fusion temperature",
+    "Evaporate that element at its evaporation temperature",
+    "Condense that element at its condensation temperature",
+    "None of the above"
+   ],
+   "answer": 0,
+   "explain_en": "Fusion = melting",
+   "explain_ar": "Fusion = انصهار.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Melting, solidus/liquidus & Tg"
+  },
+  {
+   "id": "l6-mc-13",
+   "type": "mcq",
+   "question": "In the heating of most metal alloys, melting begins at a certain temperature and concludes at a higher temperature. Which of the following temperatures marks the beginning of melting?",
+   "options": [
+    "Liquidus",
+    "Solidus"
+   ],
+   "answer": 1,
+   "explain_en": "Solidus = start of melting; liquidus = end",
+   "explain_ar": "الـ solidus = بداية الانصهار، والـ liquidus = نهايته.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Melting, solidus/liquidus & Tg"
+  },
+  {
+   "id": "l6-mc-14",
+   "type": "mcq",
+   "question": "Thermal conductivity means:",
+   "options": [
+    "Heat energy required to increase the temperature of a unit mass of material by one degree",
+    "Capability of material to transfer heat",
+    "Temperature raised in the material by absorbing one Joule energy"
+   ],
+   "answer": 1,
+   "explain_en": "(i) is specific heat",
+   "explain_ar": "الـ conductivity = القدرة على نقل الحرارة.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Specific heat, conductivity & diffusivity"
+  },
+  {
+   "id": "l6-mc-15",
+   "type": "mcq",
+   "question": "Which of the following sentences is correct?",
+   "options": [
+    "Heat diffusivity is how much heat will flow in a material, while heat conductivity is how rapidly heat will flow in it",
+    "Heat diffusivity is how rapidly heat will flow in a material, while heat conductivity is how much heat will flow",
+    "Heat diffusivity is how much heat will melt the material, while heat conductivity is how rapidly heat will evaporate it",
+    "Heat diffusivity is how much heat will evaporate the material, while heat conductivity is how rapidly heat will melt it"
+   ],
+   "answer": 1,
+   "explain_en": "Slide 36",
+   "explain_ar": "الـ diffusivity = بسرعة كم، والـ conductivity = كمية كم.",
+   "sources": [
+    "1435-M2b"
+   ],
+   "basis": "Key",
+   "topic": "Specific heat, conductivity & diffusivity"
+  },
+  {
+   "id": "l6-es-1",
+   "type": "essay",
+   "question": "(i) What is the strength-to-weight ratio? (ii) Why is the strength-to-weight ratio important in material selection? (iii) Give two examples of materials with a high strength-to-weight ratio.",
+   "answer_html": "<p><b>(i)</b> Strength-to-weight ratio (specific strength) = <b>tensile strength ÷ density</b> (TS/ρ).</p>\n<p><b>(ii)</b> It shows how strong a material is for its weight. In aircraft, automobiles and other products where <b>weight and energy</b> are concerns, we need materials that are <b>light but strong</b>: less weight means less fuel/energy and better performance. Density alone or strength alone is not enough.</p>\n<p><b>(iii)</b> Examples: <b>titanium alloys</b> (highest among metals in slide 12), <b>aluminum alloys</b>, magnesium alloys, and <b>carbon fiber-reinforced polymers (composites)</b>.</p>",
+   "sources": [
+    "2023 Quiz-2",
+    "4 marks"
+   ]
+  },
+  {
+   "id": "l6-es-2",
+   "type": "essay",
+   "question": "How are density and strength considered together during the material selection process?",
+   "answer_html": "<ul><li>Density is important, but it is generally <b>not the only property</b> of interest.</li>\n<li>The two are combined in the <b>strength-to-weight ratio</b> = TS / ρ (and stiffness in the <b>stiffness-to-weight ratio</b> = E / ρ).</li>\n<li>A high ratio means a light but strong material, which is desired in aircraft, aerospace and automobiles.</li>\n<li>At elevated temperatures, specific strength and specific stiffness must also stay high.</li></ul>",
+   "sources": [
+    "Old-M2",
+    "2 marks"
+   ]
+  },
+  {
+   "id": "l6-es-3",
+   "type": "essay",
+   "question": "Differentiate between thermal conductivity and thermal diffusivity.",
+   "answer_html": "<table class=\"m\"><tr><th></th><th>Thermal conductivity (k)</th><th>Thermal diffusivity (α)</th></tr>\n<tr><td>Meaning</td><td>Capability of a material to transfer heat by conduction: <b>HOW MUCH</b> heat flows</td><td>Rate at which temperature spreads: <b>HOW RAPIDLY</b> heat flows</td></tr>\n<tr><td>Formula</td><td>k = QL / [A (T₂ − T₁)]</td><td>α = k / (ρC)</td></tr>\n<tr><td>Unit</td><td>W/m·K</td><td>m²/s</td></tr>\n<tr><td>Pipe analogy</td><td>Width of the pipe</td><td>Speed of the water</td></tr></table>\n<p class=\"tip\">Poker in a fire: how hot the handle gets = conductivity; how quickly you feel it = diffusivity.</p>",
+   "sources": [
+    "Old-M2",
+    "2 marks"
+   ]
+  },
+  {
+   "id": "l6-es-4",
+   "type": "essay",
+   "question": "Explain the volumetric changes that occur with temperature when crystalline and non-crystalline materials cool from a liquid to a solid state, and provide a diagram to illustrate these effects.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"470\" height=\"240\" viewBox=\"0 0 470 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"40\" y1=\"215\" x2=\"455\" y2=\"215\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"215\" x2=\"40\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"247.5\" y=\"231\" text-anchor=\"middle\"></text><text x=\"26\" y=\"115.0\" text-anchor=\"middle\" transform=\"rotate(-90 26 115.0)\">Specific volume (1/ρ)</text><text x=\"440\" y=\"232\" text-anchor=\"end\">Temperature →</text>\n<path d=\"M60 200 L250 140 L250 95 L440 35\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"2.4\"/>\n<path d=\"M60 134 L170 120 L250 95\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n<line x1=\"250\" y1=\"140\" x2=\"250\" y2=\"215\" stroke=\"#999\" stroke-dasharray=\"3 3\"/><text x=\"250\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\">Tm</text>\n<line x1=\"170\" y1=\"120\" x2=\"170\" y2=\"215\" stroke=\"#999\" stroke-dasharray=\"3 3\"/><text x=\"170\" y=\"230\" text-anchor=\"middle\" font-weight=\"bold\">Tg</text>\n<text x=\"350\" y=\"60\" fill=\"#222\">Liquid</text>\n<text x=\"255\" y=\"122\" fill=\"#1f4e8c\" font-size=\"9\">sudden contraction</text><text x=\"255\" y=\"133\" fill=\"#1f4e8c\" font-size=\"9\">(crystallization)</text>\n<text x=\"80\" y=\"208\" fill=\"#1f4e8c\" font-weight=\"bold\">Crystalline solid</text>\n<text x=\"62\" y=\"150\" fill=\"#c0392b\" font-weight=\"bold\">Glass (non-crystalline)</text>\n<text x=\"150\" y=\"102\" fill=\"#c0392b\" font-size=\"9\">supercooled liquid</text></svg></div><ul>\n<li><b>Liquid:</b> both materials contract as they cool (volume decreases gradually).</li>\n<li><b>Crystalline material:</b> at the melting point <b>Tm</b> the atoms pack into an ordered lattice, so there is a <b>sudden, sharp drop</b> in specific volume at one temperature. After that, the solid continues to contract at a smaller rate.</li>\n<li><b>Non-crystalline (glass):</b> it does <b>not</b> crystallize at Tm. It continues as a <b>supercooled liquid</b> below Tm, contracting gradually, until the <b>glass transition temperature Tg</b>, where the slope changes and it becomes a hard, glassy solid. There is no sudden volume change.</li>\n<li>The glass ends with a <b>larger specific volume</b> (lower density) than the crystalline solid, because its atoms are randomly arranged and not closely packed.</li>\n<li>(An alloy, by comparison, contracts gradually between the liquidus and the solidus.)</li></ul>",
+   "sources": [
+    "Mid1-1448",
+    "10 marks"
+   ]
+  },
+  {
+   "id": "l6-es-5",
+   "type": "essay",
+   "question": "The following are temperature–volume per unit weight diagrams for two materials: one of crystalline structure and the other of amorphous structure. (1) Which one is crystalline? (2) Put Tg (glass transition temperature) in the correct place on the correct diagram. (3) Put Tm (melting temperature) in the correct place on the correct diagram.",
+   "answer_html": "<div class=\"qfig\"><div class=\"row\"><svg width=\"215\" height=\"185\" viewBox=\"0 0 215 185\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"115.0\" y=\"156\" text-anchor=\"middle\">Temperature</text><text x=\"16\" y=\"77.5\" text-anchor=\"middle\" transform=\"rotate(-90 16 77.5)\">Volume / unit weight</text><path d=\"M45 115 L110 90 L185 30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/><text x=\"110\" y=\"178\" font-weight=\"bold\" text-anchor=\"middle\">(a)</text><line x1=\"110\" y1=\"90\" x2=\"110\" y2=\"140\" stroke=\"#c0392b\" stroke-dasharray=\"3 3\"/><text x=\"110\" y=\"132\" fill=\"#c0392b\" font-weight=\"bold\" text-anchor=\"middle\" dx=\"10\">Tg</text></svg><svg width=\"215\" height=\"185\" viewBox=\"0 0 215 185\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"115.0\" y=\"156\" text-anchor=\"middle\">Temperature</text><text x=\"16\" y=\"77.5\" text-anchor=\"middle\" transform=\"rotate(-90 16 77.5)\">Volume / unit weight</text><path d=\"M45 125 L125 100 L125 60 L185 35\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/><text x=\"110\" y=\"178\" font-weight=\"bold\" text-anchor=\"middle\">(b)</text><line x1=\"125\" y1=\"100\" x2=\"125\" y2=\"140\" stroke=\"#c0392b\" stroke-dasharray=\"3 3\"/><text x=\"135\" y=\"132\" fill=\"#c0392b\" font-weight=\"bold\">Tm</text></svg></div></div><p><b>(1)</b> <b>(b)</b> is crystalline: it shows a <b>sudden (vertical) change</b> in volume at one temperature. (a) is amorphous: it shows only a change in slope.</p>\n<p><b>(2)</b> <b>Tg</b> goes on diagram <b>(a)</b>, at the point where the slope changes.</p>\n<p><b>(3)</b> <b>Tm</b> goes on diagram <b>(b)</b>, at the vertical drop.</p>",
+   "figure_html": "<div class=\"qfig\"><div class=\"row\"><svg width=\"215\" height=\"185\" viewBox=\"0 0 215 185\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"115.0\" y=\"156\" text-anchor=\"middle\">Temperature</text><text x=\"16\" y=\"77.5\" text-anchor=\"middle\" transform=\"rotate(-90 16 77.5)\">Volume / unit weight</text><path d=\"M45 115 L110 90 L185 30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/><text x=\"110\" y=\"178\" font-weight=\"bold\" text-anchor=\"middle\">(a)</text></svg><svg width=\"215\" height=\"185\" viewBox=\"0 0 215 185\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"115.0\" y=\"156\" text-anchor=\"middle\">Temperature</text><text x=\"16\" y=\"77.5\" text-anchor=\"middle\" transform=\"rotate(-90 16 77.5)\">Volume / unit weight</text><path d=\"M45 125 L125 100 L125 60 L185 35\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/><text x=\"110\" y=\"178\" font-weight=\"bold\" text-anchor=\"middle\">(b)</text></svg></div></div>",
+   "sources": [
+    "1435-M1 Q5",
+    "1436-M1 Q1(b)"
+   ]
+  },
+  {
+   "id": "l6-es-6",
+   "type": "essay",
+   "question": "Provide the six missing labels for the following figure.",
+   "answer_html": "<div class=\"qfig\"><svg width=\"490\" height=\"250\" viewBox=\"0 0 490 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"40\" y1=\"230\" x2=\"470\" y2=\"230\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"230\" x2=\"40\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"255.0\" y=\"246\" text-anchor=\"middle\">Temperature</text><text x=\"26\" y=\"122.5\" text-anchor=\"middle\" transform=\"rotate(-90 26 122.5)\">Specific volume (1/density)</text>\n<path d=\"M70 210 L245 150 L245 110 L460 35\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<path d=\"M70 180 L215 128 L300 90\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<path d=\"M70 145 L165 110 L245 75\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<text x=\"60\" y=\"140\" font-size=\"9.5\">Glass</text><text x=\"45\" y=\"178\" font-size=\"9.5\">Solid alloy</text><text x=\"80\" y=\"224\" font-size=\"9.5\">Solid pure metal</text><circle cx=\"420\" cy=\"50\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"420\" y=\"53.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">1</text><circle cx=\"300\" cy=\"90\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"300\" y=\"93.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">2</text><circle cx=\"262\" cy=\"108\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"262\" y=\"111.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">3</text><circle cx=\"215\" cy=\"128\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"215\" y=\"131.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4</text><circle cx=\"245\" cy=\"140\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"245\" y=\"143.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">5</text><circle cx=\"165\" cy=\"110\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"165\" y=\"113.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">6</text></svg><table class=\"m\" style=\"width:70%;margin:6px auto\"><tr><th>#</th><th>Label</th></tr><tr><td>1</td><td><b>Liquid</b></td></tr><tr><td>2</td><td><b>Liquidus (alloy)</b></td></tr><tr><td>3</td><td><b>Mixture of liquid and solid alloy</b></td></tr><tr><td>4</td><td><b>Solidus (alloy)</b></td></tr><tr><td>5</td><td><b>Melting point (pure metal)</b></td></tr><tr><td>6</td><td><b>Glass transition temperature (Tg)</b></td></tr></table></div>",
+   "figure_html": "<div class=\"qfig\"><svg width=\"490\" height=\"250\" viewBox=\"0 0 490 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans\" font-size=\"10\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#222\"/></marker></defs><line x1=\"40\" y1=\"230\" x2=\"470\" y2=\"230\" stroke=\"#222\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"230\" x2=\"40\" y2=\"15\" stroke=\"#222\" marker-end=\"url(#ar)\"/><text x=\"255.0\" y=\"246\" text-anchor=\"middle\">Temperature</text><text x=\"26\" y=\"122.5\" text-anchor=\"middle\" transform=\"rotate(-90 26 122.5)\">Specific volume (1/density)</text>\n<path d=\"M70 210 L245 150 L245 110 L460 35\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<path d=\"M70 180 L215 128 L300 90\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<path d=\"M70 145 L165 110 L245 75\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.4\"/>\n<text x=\"60\" y=\"140\" font-size=\"9.5\">Glass</text><text x=\"45\" y=\"178\" font-size=\"9.5\">Solid alloy</text><text x=\"80\" y=\"224\" font-size=\"9.5\">Solid pure metal</text><circle cx=\"420\" cy=\"50\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"420\" y=\"53.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">1</text><circle cx=\"300\" cy=\"90\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"300\" y=\"93.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">2</text><circle cx=\"262\" cy=\"108\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"262\" y=\"111.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">3</text><circle cx=\"215\" cy=\"128\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"215\" y=\"131.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4</text><circle cx=\"245\" cy=\"140\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"245\" y=\"143.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">5</text><circle cx=\"165\" cy=\"110\" r=\"9\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"165\" y=\"113.5\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">6</text></svg></div>",
+   "sources": [
+    "2023-M2 Q2(a)",
+    "3 marks"
+   ]
+  },
+  {
+   "id": "l6-pr-1",
+   "type": "problem",
+   "question": "What is the specific heat of a substance if 10⁴ g of that substance increases in temperature from 10°C to 65°C when it absorbs 1.5 × 10³ Joules of heat?",
+   "answer_html": "<ul><li>H = C m (T₂ − T₁) → C = H / [m (T₂ − T₁)]</li><li>m = 10⁴ g, ΔT = 65 − 10 = 55°C, H = 1.5 × 10³ J</li><li>C = 1500 / (10⁴ × 55) = 1500 / 550,000 = <b>2.73 × 10⁻³ J/g·°C</b> (= 2.73 J/kg·°C)</li><li>Watch the mass: it is 10⁴ g (10,000 g = 10 kg), not 104 g (see notes).</li></ul>",
+   "sources": [
+    "1435-M2b",
+    "Q4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "l1",
+ "group": "m1",
+ "short": "Lec 1 · Introduction",
+ "title": "Lecture 1: Introduction to Materials",
+ "subtitle": "Classes of materials, properties, the 3 P's, structure-based classification, advanced materials",
+ "topics": [
+  "Material classes & properties",
+  "Selection, 3 P's & environment",
+  "Crystalline vs non-crystalline"
+ ],
+ "notes_ar_html": "<h3>Lecture 1 – ملاحظات</h3><ul>\n<li>أسئلة الميد الأول من الملف (Newest to Oldest). الأسئلة اللي عن الـ stress–strain والـ tensile موجودة في Lec 4–5 (مجموعة Mid 2) لأنها من التشابتر هذاك.</li>\n<li>بعض أسئلة 1435 كانت \"اختر أكثر من إجابة\". حولتها لخيار واحد يجمع الإجابات الصحيحة، ومكتوب هذا في الشرح.</li>\n<li>سؤال الـ plier والـ substitution/recycling: السلايدات ما تعطي قائمة جاهزة، فالإجابة عامة من الكتاب.</li></ul>",
+ "questions": [
+  {
+   "id": "l1-tf-1",
+   "type": "tf",
+   "question": "Composites are designed to display a combination of properties of each component material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: the design goal of a composite is a combination of properties not shown by any single material.",
+   "explain_ar": "هذا تعريف الكومبوزت في السلايد.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-tf-2",
+   "type": "tf",
+   "question": "Polymers are usually classified as low-density materials.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide table: polymers – very large molecules, low density, low weight.",
+   "explain_ar": "البوليمرات خفيفة (low density).",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-tf-3",
+   "type": "tf",
+   "question": "The higher the strength of a material, the easier it is to manufacture.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Higher strength makes forming and machining harder, so producibility goes DOWN.",
+   "explain_ar": "كل ما زادت القوة صار التصنيع أصعب.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Selection, 3 P's & environment"
+  },
+  {
+   "id": "l1-tf-4",
+   "type": "tf",
+   "question": "Metals have high strength and hardness, high electrical and thermal conductivity.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide table: metals are good conductors of electricity and heat, strong but deformable.",
+   "explain_ar": "المعادن قوية وموصلة للحرارة والكهرباء.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-tf-5",
+   "type": "tf",
+   "question": "Increasing the temperature normally reduces the strength of materials.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide chart 'strength at high temperatures': strength drops as temperature rises.",
+   "explain_ar": "الحرارة ترفع ← القوة تنزل.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Selection, 3 P's & environment"
+  },
+  {
+   "id": "l1-tf-6",
+   "type": "tf",
+   "question": "Non-crystalline materials do not have long-range order of atoms.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide: non-crystalline materials do not show long-range atomic order (e.g. plastics, glass).",
+   "explain_ar": "الـ non-crystalline ما فيها ترتيب بعيد المدى.",
+   "sources": [
+    "1436-M1b"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l1-tf-7",
+   "type": "tf",
+   "question": "Non-crystalline materials can only be liquids or gases.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Glass and many plastics are SOLID non-crystalline materials.",
+   "explain_ar": "الزجاج صلب وهو non-crystalline.",
+   "sources": [
+    "1436-M1b"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l1-tf-8",
+   "type": "tf",
+   "question": "Grains are the crystals in a polycrystalline material.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slide definition: grains are the crystals in a polycrystalline material.",
+   "explain_ar": "تعريف السلايد.",
+   "sources": [
+    "1436-M1b",
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l1-tf-9",
+   "type": "tf",
+   "question": "Single crystal material also has grain boundaries.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "A single crystal has only ONE crystal, so there are no grain boundaries.",
+   "explain_ar": "الـ single crystal كريستالة وحدة، ما فيها grain boundaries.",
+   "sources": [
+    "2018-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l1-tf-10",
+   "type": "tf",
+   "question": "A single crystal is a crystalline material without grain boundaries.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Same idea: one continuous lattice, no grain boundaries.",
+   "explain_ar": "صح، نفس الفكرة.",
+   "sources": [
+    "1436-M1c"
+   ],
+   "basis": "Slides",
+   "topic": "Crystalline vs non-crystalline"
+  },
+  {
+   "id": "l1-tf-11",
+   "type": "tf",
+   "question": "Structure of metals is crystalline structure.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Virtually all metals are crystalline in the solid state.",
+   "explain_ar": "المعادن crystalline.",
+   "sources": [
+    "1434-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-1",
+   "type": "mcq",
+   "question": "Which of the materials are NOT considered as manufacturing material?",
+   "options": [
+    "Metals",
+    "Polymers",
+    "Oils",
+    "Composites"
+   ],
+   "answer": 2,
+   "explain_en": "The four classes are metals, ceramics, polymers and composites.",
+   "explain_ar": "الأصناف: معادن، سيراميك، بوليمر، كومبوزت. الزيت مو منها.",
+   "sources": [
+    "1437-M1",
+    "1436-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-2",
+   "type": "mcq",
+   "question": "Which of the following belongs to electrical property?",
+   "options": [
+    "Emission",
+    "Elastic modulus",
+    "Thermal conductivity",
+    "Resistivity"
+   ],
+   "answer": 3,
+   "explain_en": "Slide table: Electrical → resistivity, dielectric constant. Thermal conductivity is physical, modulus is mechanical.",
+   "explain_ar": "الـ resistivity خاصية كهربائية.",
+   "sources": [
+    "1437-M1",
+    "1436-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-3",
+   "type": "mcq",
+   "question": "Manufacturing materials are classified into:",
+   "options": [
+    "Metals, polymers, ceramics and composites",
+    "Metals, woods, oils and polymers",
+    "Metals and non-metals only",
+    "Solids, liquids and gases"
+   ],
+   "answer": 0,
+   "explain_en": "Slide 'Classification of materials': metals & alloys, ceramics & glasses, polymers, composites. (Original question had several boxes to tick.)",
+   "explain_ar": "الأربعة أصناف.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-4",
+   "type": "mcq",
+   "question": "Which is an environmental factor affecting manufacturing materials?",
+   "options": [
+    "Humidity",
+    "Temperature",
+    "Stiffness",
+    "Magnetism"
+   ],
+   "answer": 1,
+   "explain_en": "Slide 'Environmental and other effects': temperature, corrosion, fatigue, strain rate.",
+   "explain_ar": "الحرارة من العوامل البيئية في السلايد (Temperature, Corrosion, Fatigue, Strain rate).",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Selection, 3 P's & environment"
+  },
+  {
+   "id": "l1-mc-5",
+   "type": "mcq",
+   "question": "Successful commercial products should fulfil optimum:",
+   "options": [
+    "Performance",
+    "Price",
+    "Producibility",
+    "All of these"
+   ],
+   "answer": 3,
+   "explain_en": "The three P's: price, performance and producibility.",
+   "explain_ar": "الـ 3P: Price, Performance, Producibility.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Selection, 3 P's & environment"
+  },
+  {
+   "id": "l1-mc-6",
+   "type": "mcq",
+   "question": "Which of the following are the new materials used in automotive manufacturing?",
+   "options": [
+    "Woods",
+    "Composites and aluminum alloys",
+    "Mild steel",
+    "Cast iron"
+   ],
+   "answer": 1,
+   "explain_en": "Slide examples: steel vs aluminium in the car chassis (BMW, Tesla). Composites are also used for lighter cars. (Original question allowed more than one tick.)",
+   "explain_ar": "الجديد: الكومبوزت والألمنيوم.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-7",
+   "type": "mcq",
+   "question": "Composites are made by combining:",
+   "options": [
+    "Solids and liquids",
+    "Metals and ceramics only",
+    "Polymers and metals only",
+    "Polymers, metals and ceramics"
+   ],
+   "answer": 3,
+   "explain_en": "Composites combine two or more of the other classes: metals, ceramics and polymers.",
+   "explain_ar": "الكومبوزت يجمع من الثلاثة.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-mc-8",
+   "type": "mcq",
+   "question": "Crystalline materials are:",
+   "options": [
+    "Liquids",
+    "Metals",
+    "Gases",
+    "Plastics"
+   ],
+   "answer": 1,
+   "explain_en": "Slide: crystalline e.g. metals, ceramics. Plastics are mostly non-crystalline.",
+   "explain_ar": "المعادن crystalline.",
+   "sources": [
+    "1435-M1"
+   ],
+   "basis": "Slides",
+   "topic": "Material classes & properties"
+  },
+  {
+   "id": "l1-es-1",
+   "type": "essay",
+   "question": "Write down the classification of materials based on their structure and give a short description of each.",
+   "answer_html": "<ul><li><b>Crystalline:</b> one or many crystals; atoms or ions show a long-range periodic arrangement (metals, ceramics).</li><li>&nbsp;&nbsp;– <b>Single crystal:</b> only one crystal, no grain boundaries (quartz, silicon).</li><li>&nbsp;&nbsp;– <b>Polycrystalline:</b> many crystals (grains) separated by grain boundaries (common metals, SiC).</li><li><b>Non-crystalline (amorphous):</b> no long-range atomic order (plastics, glass).</li></ul><p class=\"tip\">The graded paper that wrote FCC/BCC/HCP here got 0: the question asks crystalline vs non-crystalline.</p>",
+   "sources": [
+    "Mid1 (recent) Q5",
+    "1436-M1b Q1(c)"
+   ]
+  },
+  {
+   "id": "l1-es-2",
+   "type": "essay",
+   "question": "Write about the electrical property of semiconductors and why semiconductors have revolutionized the electronic industry.",
+   "answer_html": "<p>Semiconductors have electrical properties <b>between conductors</b> (metals) <b>and insulators</b> (ceramics, polymers). They made <b>integrated circuits</b> possible, which totally revolutionized the electronics and computer industries.</p>",
+   "sources": [
+    "Mid1 (recent) Q6"
+   ]
+  },
+  {
+   "id": "l1-es-3",
+   "type": "essay",
+   "question": "What are advanced materials? Give two examples.",
+   "answer_html": "<p>Materials used in <b>high-technology (high-tech) applications</b>. Examples: <b>semiconductors, biomaterials, smart materials (shape-memory alloys), nano-engineered materials</b>.</p>",
+   "sources": [
+    "1436-M1b Q1(a)"
+   ]
+  },
+  {
+   "id": "l1-es-4",
+   "type": "essay",
+   "question": "What are the important environmental factors in material selection for design?",
+   "answer_html": "<ul><li>Temperature</li><li>Corrosion</li><li>Fatigue</li><li>Strain rate</li></ul><p>They must be considered so that parts do not fail unexpectedly.</p>",
+   "sources": [
+    "1436-M1b Q1(b)"
+   ]
+  },
+  {
+   "id": "l1-es-5",
+   "type": "essay",
+   "question": "Select which properties are important for the design of a plier from the list: Economic, Mechanical, Hardness, Physical, Chemical, Optical reflectivity, Thermal expansion, Emission, Electrical, Magnetic, Manufacturing, Aesthetics.",
+   "answer_html": "<p><b>Important:</b> Economic (price), Mechanical (strength, toughness), Hardness (jaws must not wear), Chemical (corrosion resistance), Electrical (insulated handles), Manufacturing (forging, machining), Aesthetics.</p><p><b>Not important:</b> optical reflectivity, emission, magnetic, thermal expansion.</p><p class=\"tip\">The graded paper circled optical reflectivity, emission and aesthetics only, and got 0.</p>",
+   "sources": [
+    "1436-M1b Q3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "id": "l8",
+ "group": "fin",
+ "short": "Lec 8 · Metals 2",
+ "title": "Lecture 8: Metals (Part 2) – Nonferrous",
+ "subtitle": "Al, Mg, Cu, Ni, Ti, superalloys, shape-memory alloys, refractory metals, metal foams",
+ "topics": [
+  "Aluminum & magnesium",
+  "Copper & nickel",
+  "Titanium",
+  "Superalloys, refractory, SMA & foams"
+ ],
+ "notes_ar_html": "<h3>Lecture 8 – ملاحظات</h3><ul><li>كل أسئلة الفاينل هنا عليها علامة Final. قسم <b>New practice</b> أسئلة جديدة كتبتها من السلايدات للتدريب.</li><li>أعلى strength-to-weight من (Al, Ni, Ti, Mg): <b>Titanium</b> حسب السلايدات.</li><li>الفاينل الجديد: 500°C + أقل وزن = <b>Titanium</b> (يتحمل لحد 550°C). في الصورة فيه علامة ✓ جنب Nickel بس هذي إجابة الطالب، والنيكل ثقيل.</li><li>أعلى قوة في الحرارة العالية من (Ti, Ni, W, Mg): <b>Tungsten</b> لأنه refractory.</li></ul>",
+ "questions": [
+  {
+   "id": "l8-tf-1",
+   "type": "tf",
+   "question": "Copper possesses good strength at elevated temperatures.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Copper's strength and hardness are relatively low; for high temperatures we use Ni alloys, superalloys or refractory metals.",
+   "explain_ar": "النحاس قوته قليلة، مو للحرارة العالية.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Copper & nickel"
+  },
+  {
+   "id": "l8-tf-2",
+   "type": "tf",
+   "question": "Nickel has a high strength-to-weight ratio as compared to aluminum.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Nickel is about 3 times denser than aluminium (8.9 vs 2.7 g/cm³). Its advantage is corrosion resistance and high-temperature strength, not lightness.",
+   "explain_ar": "النيكل ثقيل، ميزته الحرارة والتآكل.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Aluminum & magnesium"
+  },
+  {
+   "id": "l8-mc-1",
+   "type": "mcq",
+   "question": "Which of the following materials should be selected for an application where the operating temperature is expected to be 1100°C?",
+   "options": [
+    "Titanium",
+    "Stainless steel",
+    "Nickel",
+    "Cast iron"
+   ],
+   "answer": 2,
+   "explain_en": "Slides: nickel-based superalloys work around 1100°C (Ti alloys only up to ~550°C).",
+   "explain_ar": "النيكل وسبائكه (superalloys) تشتغل لحد ~1100°C.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Copper & nickel"
+  },
+  {
+   "id": "l8-mc-2",
+   "type": "mcq",
+   "question": "Which of the following has the highest strength-to-weight ratio?",
+   "options": [
+    "Aluminum",
+    "Nickel",
+    "Titanium",
+    "Magnesium"
+   ],
+   "answer": 2,
+   "explain_en": "Slides: Ti is stiffer and stronger than Al and is used where its excellent strength-to-weight ratio is exploited (aerospace).",
+   "explain_ar": "التيتانيوم أعلى strength-to-weight.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Aluminum & magnesium"
+  },
+  {
+   "id": "l8-mc-3",
+   "type": "mcq",
+   "question": "Which material should be selected for an application where the operating temperature is expected to be 500°C and the weight of the component must be as low as possible?",
+   "options": [
+    "Titanium",
+    "Stainless steel",
+    "Nickel",
+    "Tungsten"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: titanium alloys are used up to 550°C where their strength-to-weight ratio matters. Ni and W are heavy.",
+   "explain_ar": "Ti يتحمل لحد 550°C وخفيف.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Copper & nickel"
+  },
+  {
+   "id": "l8-mc-4",
+   "type": "mcq",
+   "question": "Which of the following materials has the highest strength at elevated temperature?",
+   "options": [
+    "Titanium",
+    "Nickel",
+    "Tungsten",
+    "Magnesium"
+   ],
+   "answer": 2,
+   "explain_en": "Slides: refractory metals (Mo, Nb, W, Ta) maintain their strength at elevated temperatures more than most other metals.",
+   "explain_ar": "الـ refractory metals مثل التنجستن تحافظ على قوتها بالحرارة أكثر من غيرها.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Aluminum & magnesium"
+  },
+  {
+   "id": "l8-es-1",
+   "type": "essay",
+   "question": "Discuss those properties of nickel that make it suitable to be selected for turbine engines.",
+   "answer_html": "<ul><li>Retains good <b>strength at elevated temperatures</b>; high-temperature properties much better than iron.</li><li>Excellent <b>corrosion (oxidation) resistance</b>.</li><li>Good <b>toughness</b>; E similar to steel.</li><li>Base of many <b>superalloys</b> (Ni-based) with excellent tensile strength, <b>creep resistance</b> and corrosion resistance around 1100°C.</li><li>Ni alloys work up to ~900°C; turbine efficiency increases with higher temperature.</li></ul>",
+   "sources": [
+    "Final 2021 Q1(e)"
+   ],
+   "final": true
+  }
+ ]
+}

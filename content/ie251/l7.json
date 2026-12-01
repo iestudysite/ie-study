@@ -1,0 +1,1117 @@
+{
+ "id": "l7",
+ "group": "m2",
+ "short": "Lec 7 · Metals 1",
+ "title": "Lecture 7: Metals (Part 1)",
+ "subtitle": "Lecture 7: alloys, solid solutions, phase diagrams & lever rule, iron–carbon diagram, steels, cast irons",
+ "topics": [
+  "Cast irons",
+  "Stainless & tool steels",
+  "Steels: carbon content, AISI & low-alloy",
+  "Iron–carbon diagram & phases",
+  "Phase diagrams & eutectic",
+  "Alloys & solid solutions"
+ ],
+ "notes_ar_html": "\n<h3>حدود الفصل</h3>\n<ul>\n<li>الأسئلة هنا من <b>محاضرة 7 بس</b>: السبائك، الـ solid solutions، الـ phase diagrams والـ lever rule، الـ iron–carbon diagram، أنواع الحديد الصلب، والـ cast iron.</li>\n<li><b>استبعدت</b> كل اللي يخص المحاضرة 8: الـ heat treatment (quenching و tempering و annealing و normalizing و carburizing و nitriding)، والمعادن غير الحديدية (Al و Ni و Ti و Mg و Cu و bronze)، والـ superalloys بالتفصيل، والـ refractory metals، والـ metal foams.</li>\n<li>استبعدت بعد مسائل الـ eutectic المعقدة (primary α و eutectic microconstituents) لأنها أعمق من السلايدات.</li>\n</ul>\n<h3>إجابات تحتاج انتباه</h3>\n<ol>\n<li><b>TF 2 (cementite = solid solution):</b> الطالب جاوب True والعلامة مو واضحة. حسب السلايد الجواب <b>False</b>: الـ cementite مركب (intermetallic compound).</li>\n<li><b>MC 18 (أعلى ductility):</b> ما لقيت تصحيح. السلايد يقول الـ ferrite \"soft and ductile\"، فجاوبت <b>Ferrite</b>. (الـ austenite بعد قابل للتشكيل، بس موجود في الحرارة العالية.)</li>\n<li><b>MC 25 (principal element في low-alloy steels):</b> ما لقيت تصحيح. جاوبت <b>Carbon</b> لأن كل الحديد الصلب أساسه Fe–C. اسألوا الدكتور.</li>\n<li><b>MC 37 (FALSE مقارنة بالحديد النقي):</b> جاوبت <b>higher melting point</b> لأن الكربون يقلل درجة الانصهار (من 1538 إلى 1147°C). بس خيار \"more corrosion resistant\" بعد مو صحيح للحديد الكربوني، فالسؤال فيه غموض.</li>\n<li><b>مسائل الـ Sn–Pb:</b> الأرقام تعتمد على قراءة الرسمة. في الأوراق المصححة قراءات تختلف بكم % وأخذت الدرجة كاملة. المهم ترسم الـ tie line وتطبق الـ lever rule صح.</li>\n<li><b>خطأ في السلايد (مثال 60% Pb عند 230°C):</b> مكتوب \"liquid 45% tin and 65% lead\" والصحيح <b>55% lead</b>. وتسمية القانون فوق الحسبة معكوسة: الـ liquid fraction = CS/(CS+CL)، بس الأرقام (83% و 17%) صحيحة.</li>\n<li><b>الـ lever rule (احفظها كذا):</b> نسبة الطور = <b>المسافة للطرف المقابل</b> ÷ طول الـ tie line كامل. يعني نسبة الصلب = (C₀ − C_L)/(C_S − C_L).</li>\n</ol>\n<h3>أكثر شي تكرر</h3>\n<ul><li>الفرق بين gray و white cast iron، وتحويل gray إلى ductile، والـ chromium والكربون في الـ stainless، وحساب الـ lever rule في Sn–Pb و Cu–Ni.</li></ul>\n<h3>أسئلة الفاينل</h3><ul><li><b>Martensite has a BCC structure</b> = False: السلايد يقول الخلية ما عادت مكعبة (BCT).</li><li><b>Martensite absorbs more carbon than austenite</b> = False: جملة السلايد عن الأوستنايت مقابل الفيرايت. الـ martensite ياخذ نفس كربون الأوستنايت اللي تكوّن منه.</li><li>الـ spheroidite مو مشروح بالسلايدات بس جا في الفاينل: هو أنعم وألدن وأعلى toughness من الـ pearlite.</li><li>مسألة Pb–Sn (point A) جت في فاينل 2020 والفاينل الجديد.</li></ul>",
+ "questions": [
+  {
+   "id": "l7-tf-1",
+   "type": "tf",
+   "question": "Carbon dissolves in iron to form a substitutional solid solution for making steels.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Carbon atoms are small, so they fit into the spaces between iron atoms: an interstitial solid solution.",
+   "explain_ar": "الكربون ذرة صغيرة تدخل بين ذرات الحديد، فهو interstitial مو substitutional.",
+   "sources": [
+    "1438-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Alloys & solid solutions"
+  },
+  {
+   "id": "l7-tf-2",
+   "type": "tf",
+   "question": "In the iron-carbon phase diagram, cementite represents a solid solution.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Cementite (Fe₃C) is a hard, brittle intermetallic compound (an intermediate phase), not a solid solution.",
+   "explain_ar": "الـ cementite مركب (intermetallic compound / intermediate phase)، مو solid solution.",
+   "sources": [
+    "1436-M2"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-tf-3",
+   "type": "tf",
+   "question": "Within a single phase, all the grains have the same crystal lattice structure.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "A phase = a homogeneous mass of material in which the grains all have the same crystal lattice structure.",
+   "explain_ar": "هذا تعريف الـ phase في السلايد.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Phase diagrams & eutectic"
+  },
+  {
+   "id": "l7-tf-4",
+   "type": "tf",
+   "question": "Austenite can absorb a significantly higher amount of carbon as compared to ferrite.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Austenite (FCC) dissolves up to ≈2.1% C; ferrite (BCC) only ≈0.022%.",
+   "explain_ar": "الـ austenite يذوب فيه لحد 2.1% كربون، والـ ferrite بس 0.022%.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-tf-5",
+   "type": "tf",
+   "question": "Ferrite is a hard and brittle phase in steel.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Ferrite is soft and ductile. Cementite is the hard and brittle one.",
+   "explain_ar": "الـ ferrite لين و ductile. اللي قاسي وهش هو الـ cementite.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-tf-6",
+   "type": "tf",
+   "question": "By increasing the amount of carbon in stainless steel, its corrosion protection reduces.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Carbon combines with chromium to form chromium carbide, leaving less free Cr to form the protective oxide film.",
+   "explain_ar": "الكربون يتحد مع الكروم ويكوّن chromium carbide، فيقل الكروم الحر اللي يسوي طبقة الحماية.",
+   "sources": [
+    "Old-M2",
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Stainless & tool steels"
+  },
+  {
+   "id": "l7-tf-7",
+   "type": "tf",
+   "question": "Gray cast irons usually have a higher amount of silicon and carbon than white cast iron.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Gray: 2.5–4.5% C and 1–3% Si. White cast iron usually has less carbon and silicon.",
+   "explain_ar": "الـ gray فيه كربون وسيليكون أكثر، والـ white أقل.",
+   "sources": [
+    "Old-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-tf-8",
+   "type": "tf",
+   "question": "Gray cast iron is converted to ductile cast iron after a heat treatment.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Ductile iron is made by CHEMICAL treatment of the molten gray iron (adding Mg and/or Ce) before solidification. Heat treatment is how white iron becomes malleable iron.",
+   "explain_ar": "الـ ductile يجي من معالجة كيميائية (Mg أو Ce) للحديد المصهور. المعالجة الحرارية تحوّل الـ white إلى malleable.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-tf-9",
+   "type": "tf",
+   "question": "White cast iron is suitable for applications where high-vibration damping is required.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Vibration damping comes from graphite flakes, which white cast iron does not have. That is gray cast iron (engine blocks).",
+   "explain_ar": "امتصاص الاهتزاز من رقائق الـ graphite، وهذي موجودة في الـ gray مو الـ white.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-tf-10",
+   "type": "tf",
+   "question": "White cast iron is hard and brittle.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explain_en": "Slides: white cast iron – carbon as cementite, hard, brittle, wear resistant.",
+   "explain_ar": "الأبيض صلب وهش.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-tf-11",
+   "type": "tf",
+   "question": "The ductility of steel increases with the increase in the amount of carbon.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "More carbon → stronger and harder but LESS ductile.",
+   "explain_ar": "الكربون يقلل اللدونة.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-tf-12",
+   "type": "tf",
+   "question": "Martensite has a BCC structure.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: carbon distorts the lattice in martensite, the unit cell is no longer cubic (body-centred tetragonal, BCT).",
+   "explain_ar": "الـ martensite مو مكعب (BCT).",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-tf-13",
+   "type": "tf",
+   "question": "Martensite can absorb a significantly higher amount of carbon as compared to austenite.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "explain_en": "The slide sentence is about AUSTENITE vs FERRITE. Martensite keeps the same carbon that was in the austenite (it is formed from it by quenching).",
+   "explain_ar": "جملة السلايد: الأوستنايت أكثر من الفيرايت.",
+   "sources": [
+    "Final 2020"
+   ],
+   "final": true,
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-1",
+   "type": "mcq",
+   "question": "Which of the following attributes explains why pure metals are not frequently used in engineering applications?",
+   "options": [
+    "Softness",
+    "Ductility",
+    "Brittleness",
+    "Shine / luster"
+   ],
+   "answer": 0,
+   "explain_en": "Pure metals are relatively soft and weak, so they are alloyed to enhance strength, hardness and corrosion resistance.",
+   "explain_ar": "المعادن النقية لينة وضعيفة، عشان كذا نسبكها عشان نزيد قوتها وقساوتها.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Alloys & solid solutions"
+  },
+  {
+   "id": "l7-mc-2",
+   "type": "mcq",
+   "question": "Metals are alloyed to enhance their:",
+   "options": [
+    "Hardness",
+    "Strength",
+    "Corrosion resistance",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain_en": "Alloys have enhanced strength, hardness and corrosion resistance compared with pure metals.",
+   "explain_ar": "السبائك تحسّن القوة والقساوة ومقاومة التآكل كلها.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Alloys & solid solutions"
+  },
+  {
+   "id": "l7-mc-3",
+   "type": "mcq",
+   "question": "In alloys, the solvent is always a:",
+   "options": [
+    "Metal",
+    "Non-metal",
+    "Any of the above"
+   ],
+   "answer": 0,
+   "explain_en": "The base element (solvent) is metallic; the dissolved element (solute) can be metallic or non-metallic.",
+   "explain_ar": "المذيب (solvent) دائماً معدن، والمذاب ممكن معدن أو لا.",
+   "sources": [
+    "1436-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Alloys & solid solutions"
+  },
+  {
+   "id": "l7-mc-4",
+   "type": "mcq",
+   "question": "When an intermediate phase is mixed with the primary solid solution: <i>Give one example at room temperature.</i>",
+   "options": [
+    "A single-phase structure is formed",
+    "A two-phase structure is formed",
+    "A three-phase structure is formed",
+    "An intermetallic compound is formed"
+   ],
+   "answer": 1,
+   "explain_en": "Two phases coexist. Example: ferrite (α) + cementite (Fe₃C) in steel at room temperature (pearlite).",
+   "explain_ar": "يصير two-phase. مثال: ferrite + cementite في الحديد الصلب (pearlite).",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Alloys & solid solutions"
+  },
+  {
+   "id": "l7-mc-5",
+   "type": "mcq",
+   "question": "An alloy of copper and silver, both in the solid state, is a:",
+   "options": [
+    "One-phase alloy",
+    "Two-phase alloy",
+    "Three-phase alloy",
+    "Four-phase alloy"
+   ],
+   "answer": 1,
+   "explain_en": "Cu–Ag is a eutectic system with limited solubility, so in the solid state it is α + β (two phases).",
+   "explain_ar": "نظام eutectic بذوبانية محدودة، فالصلب يكون α + β.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Phase diagrams & eutectic"
+  },
+  {
+   "id": "l7-mc-6",
+   "type": "mcq",
+   "question": "An alloy of eutectic composition is an alloy that:",
+   "options": [
+    "Melts and solidifies over a range of temperatures",
+    "Melts and solidifies at a fixed temperature",
+    "Melts and solidifies at a very high temperature",
+    "Melts and solidifies at a very low temperature"
+   ],
+   "answer": 1,
+   "explain_en": "At the eutectic composition, liquid turns directly into two solids at one temperature (like a pure metal).",
+   "explain_ar": "عند الـ eutectic السائل يتحول لصلبين عند حرارة وحدة ثابتة.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Phase diagrams & eutectic"
+  },
+  {
+   "id": "l7-mc-7",
+   "type": "mcq",
+   "question": "How many phases are present in the tin–lead (Sn–Pb) phase diagram?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explain_en": "Three phases: liquid (L), α (lead-rich solid solution) and β (tin-rich solid solution). α+L, β+L, α+β are two-phase regions, not new phases.",
+   "explain_ar": "ثلاث: L و α و β. المناطق مثل α+β مو phases جديدة.",
+   "sources": [
+    "2023 Quiz-2"
+   ],
+   "basis": "Slides",
+   "topic": "Phase diagrams & eutectic"
+  },
+  {
+   "id": "l7-mc-8",
+   "type": "mcq",
+   "question": "Pure iron transforms from BCC to FCC at:",
+   "options": [
+    "723°C",
+    "850°C",
+    "912°C",
+    "1394°C"
+   ],
+   "answer": 2,
+   "explain_en": "At 912°C ferrite (α, BCC) → austenite (γ, FCC). At 1394°C austenite → δ (BCC). 723°C is the eutectoid line.",
+   "explain_ar": "عند 912°C يتحول الـ ferrite (BCC) إلى austenite (FCC).",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-9",
+   "type": "mcq",
+   "question": "Which of the following phases does NOT exist in the iron–carbon phase diagram?",
+   "options": [
+    "Cementite",
+    "Ferrite",
+    "Martensite",
+    "Austenite"
+   ],
+   "answer": 2,
+   "explain_en": "Martensite forms only by rapid cooling (quenching); it is not an equilibrium phase, so it is not on the diagram.",
+   "explain_ar": "الـ martensite يتكوّن بالتبريد السريع، مو موجود في الـ phase diagram (اللي هو حالة اتزان).",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-10",
+   "type": "mcq",
+   "question": "When molten iron with 4.3% carbon solidifies (eutectic composition), the unit cells of iron appear in which form?",
+   "options": [
+    "Alpha",
+    "Beta",
+    "Delta",
+    "Gamma"
+   ],
+   "answer": 3,
+   "explain_en": "Eutectic reaction at 1147°C: L → γ (austenite) + Fe₃C. So iron appears as gamma (FCC).",
+   "explain_ar": "تفاعل الـ eutectic: سائل ← γ + Fe₃C، فيطلع gamma.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-11",
+   "type": "mcq",
+   "question": "When pure molten iron solidifies, the unit cells of iron appear in which form?",
+   "options": [
+    "Alpha",
+    "Beta",
+    "Delta",
+    "Gamma"
+   ],
+   "answer": 2,
+   "explain_en": "Pure iron solidifies at 1538°C as δ-ferrite (BCC), which turns to γ at 1394°C and to α at 912°C.",
+   "explain_ar": "الحديد النقي يتجمد أول شي كـ delta (BCC).",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-12",
+   "type": "mcq",
+   "question": "At the eutectoid point of the iron–carbon phase diagram, the microstructure of steel is:",
+   "options": [
+    "Pearlite",
+    "Ferrite",
+    "Cementite",
+    "Austenite"
+   ],
+   "answer": 0,
+   "explain_en": "At 0.77% C and 727°C, austenite → ferrite + cementite in layers: pearlite.",
+   "explain_ar": "عند 0.77% و 727°C يتكوّن pearlite (طبقات ferrite و cementite).",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-13",
+   "type": "mcq",
+   "question": "At any temperature, how much (maximum) of 0.5 g of carbon can be dissolved as a solid solution in ferrite iron?",
+   "options": [
+    "0.011 g",
+    "0.022 g",
+    "0.5 g",
+    "0.25 g"
+   ],
+   "answer": 1,
+   "explain_en": "The maximum solubility of carbon in ferrite is about 0.022 (at 727°C), which is the graded answer.",
+   "explain_ar": "أقصى ذوبان للكربون في الـ ferrite حوالي 0.022.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-14",
+   "type": "mcq",
+   "question": "Which of the following phases is preferable if the primary focus is to achieve high magnetic properties?",
+   "options": [
+    "Austenite",
+    "Ferrite",
+    "Cementite"
+   ],
+   "answer": 1,
+   "explain_en": "Ferrite is magnetic from room temperature up to 768°C (Curie temperature).",
+   "explain_ar": "الـ ferrite مغناطيسي لحد 768°C.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-15",
+   "type": "mcq",
+   "question": "Which of the following is true?",
+   "options": [
+    "Austenite is denser than ferrite; austenite is brittle",
+    "Austenite is denser than cementite; austenite is brittle",
+    "Austenite is denser than ferrite; austenite possesses good formability",
+    "Austenite is less dense than ferrite; austenite can dissolve more carbon than ferrite"
+   ],
+   "answer": 2,
+   "explain_en": "Slide: austenite (FCC) is denser than ferrite and possesses good formability. It is not brittle.",
+   "explain_ar": "الـ austenite أكثف من الـ ferrite وقابل للتشكيل، مو هش.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-16",
+   "type": "mcq",
+   "question": "Which of the following phases has the highest hardness?",
+   "options": [
+    "Pearlite",
+    "Cementite",
+    "Spheroidite",
+    "Austenite"
+   ],
+   "answer": 1,
+   "explain_en": "Cementite (Fe₃C) is a very hard and brittle intermetallic compound.",
+   "explain_ar": "الـ cementite أقسى شي (وهش).",
+   "sources": [
+    "2023 MCQ photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-17",
+   "type": "mcq",
+   "question": "Which of the following is considered an intermediate phase in the iron–carbon phase diagram?",
+   "options": [
+    "Cementite",
+    "Martensite",
+    "Ferrite",
+    "Austenite"
+   ],
+   "answer": 0,
+   "explain_en": "Fe₃C (cementite) is the intermediate phase (a metallic compound of iron and carbon).",
+   "explain_ar": "الـ cementite هو الـ intermediate phase.",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-18",
+   "type": "mcq",
+   "question": "Which of the following phases is preferred in steels if very high ductility is required?",
+   "options": [
+    "Austenite",
+    "Martensite",
+    "Ferrite",
+    "Cementite"
+   ],
+   "answer": 2,
+   "explain_en": "Slide: ferrite is soft and ductile. Martensite and cementite are hard and brittle. (Austenite exists mainly at high temperature.)",
+   "explain_ar": "حسب السلايد: الـ ferrite لين و ductile.",
+   "sources": [
+    "2023 photo"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-19",
+   "type": "mcq",
+   "question": "In plain carbon steels, increasing the carbon content:",
+   "options": [
+    "Increases hardness, decreases ductility, increases strength",
+    "Increases hardness, decreases ductility, decreases strength",
+    "Decreases hardness, decreases ductility, increases strength",
+    "Increases hardness, increases ductility, increases strength"
+   ],
+   "answer": 0,
+   "explain_en": "Carbon ↑ → strength ↑ and hardness ↑, ductility ↓.",
+   "explain_ar": "الكربون ⬆️: القوة والقساوة ⬆️ والـ ductility ⬇️.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-20",
+   "type": "mcq",
+   "question": "Which of the following alloys of iron and carbon has the highest tensile strength?",
+   "options": [
+    "Medium carbon steel",
+    "High carbon steel",
+    "Low carbon steel"
+   ],
+   "answer": 1,
+   "explain_en": "Strength of plain carbon steel increases with carbon content.",
+   "explain_ar": "كل ما زاد الكربون زادت القوة.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-21",
+   "type": "mcq",
+   "question": "If the carbon content of steel is increased, which of the following will be reduced?",
+   "options": [
+    "Brittleness",
+    "Strength",
+    "Hardness",
+    "Ductility"
+   ],
+   "answer": 3,
+   "explain_en": "More carbon → stronger and harder, but less ductile.",
+   "explain_ar": "الكربون ⬆️ ← الـ ductility ⬇️.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-22",
+   "type": "mcq",
+   "question": "According to the AISI-SAE designation system, 1020 steel is:",
+   "options": [
+    "Plain carbon steel containing 0.20 wt% carbon",
+    "Stainless steel of 0.10 wt% carbon",
+    "Alloy steel of 0.2 wt% silicon",
+    "Tool steel of 0.2 wt% carbon"
+   ],
+   "answer": 0,
+   "explain_en": "10XX = plain carbon steel; XX = carbon in hundredths of a percent → 0.20% C.",
+   "explain_ar": "10 = plain carbon، و 20 = 0.20% كربون.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-23",
+   "type": "mcq",
+   "question": "The percentage of carbon in plain medium carbon steels is:",
+   "options": [
+    "0.4%",
+    "0.3% – 0.5%",
+    "0.2% – 0.5%",
+    "> 0.5%"
+   ],
+   "answer": 2,
+   "explain_en": "Low < 0.20% C, medium 0.20–0.50% C, high > 0.50% C.",
+   "explain_ar": "Low أقل من 0.2، medium من 0.2 إلى 0.5، high أكثر من 0.5.",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-24",
+   "type": "mcq",
+   "question": "In low alloy steels, the amount of all alloying elements is approximately:",
+   "options": [
+    "10%",
+    "20%",
+    "15%",
+    "5%"
+   ],
+   "answer": 3,
+   "explain_en": "Low alloy steels contain additional alloying elements totaling less than ≈5% by weight.",
+   "explain_ar": "الـ low alloy مجموع عناصر السبك أقل من 5%.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-25",
+   "type": "mcq",
+   "question": "The principal alloying element in low-alloy steels is:",
+   "options": [
+    "Nickel",
+    "Chromium",
+    "Molybdenum",
+    "Carbon"
+   ],
+   "answer": 3,
+   "explain_en": "All steels are iron–carbon alloys; Ni, Cr and Mo are additional alloying elements. No official key was found for this one.",
+   "explain_ar": "كل الحديد الصلب أساسه Fe–C، والـ Ni و Cr و Mo إضافية. ما لقيت تصحيح له.",
+   "sources": [
+    "2023 photo"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Steels: carbon content, AISI & low-alloy"
+  },
+  {
+   "id": "l7-mc-26",
+   "type": "mcq",
+   "question": "The principal alloying element in stainless steel is:",
+   "options": [
+    "Silicon",
+    "Manganese",
+    "Chromium",
+    "Silver"
+   ],
+   "answer": 2,
+   "explain_en": "Chromium (usually > 15%) forms a thin protective oxide film.",
+   "explain_ar": "الكروم (أكثر من 15%) يكوّن طبقة أكسيد تحمي من التآكل.",
+   "sources": [
+    "1435-M2",
+    "2024 photo"
+   ],
+   "basis": "Key",
+   "topic": "Stainless & tool steels"
+  },
+  {
+   "id": "l7-mc-27",
+   "type": "mcq",
+   "question": "High carbon content in stainless steel results in:",
+   "options": [
+    "Decrease in corrosion resistance, increase in strength",
+    "Increase in corrosion resistance, decrease in strength",
+    "No effect on corrosion resistance but increase in strength",
+    "No effect on strength but increase in corrosion resistance"
+   ],
+   "answer": 0,
+   "explain_en": "Carbon strengthens SS but forms chromium carbide, reducing free Cr and corrosion protection.",
+   "explain_ar": "الكربون يزيد القوة لكن يقلل الحماية من التآكل (chromium carbide).",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Stainless & tool steels"
+  },
+  {
+   "id": "l7-mc-28",
+   "type": "mcq",
+   "question": "Which of the following is true for stainless steels? <i>Justify your selection.</i>",
+   "options": [
+    "High manufacturability; high price",
+    "High manufacturability; lower price",
+    "Poor manufacturability; high price",
+    "Poor manufacturability; poor strength"
+   ],
+   "answer": 2,
+   "explain_en": "Their combination of strength and ductility makes SS difficult to work in manufacturing, and they are significantly more expensive.",
+   "explain_ar": "صعب تشكيله (قوي ولدن) وغالي.",
+   "sources": [
+    "2023-M2"
+   ],
+   "basis": "Graded",
+   "topic": "Stainless & tool steels"
+  },
+  {
+   "id": "l7-mc-29",
+   "type": "mcq",
+   "question": "Cutting tools are made of:",
+   "options": [
+    "Tool steel",
+    "Plain carbon steel",
+    "Stainless steel",
+    "Cast iron"
+   ],
+   "answer": 0,
+   "explain_en": "Tool steels (e.g., high-speed T and M types) are designed for cutting tools, dies and molds.",
+   "explain_ar": "أدوات القطع من الـ tool steel.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Stainless & tool steels"
+  },
+  {
+   "id": "l7-mc-30",
+   "type": "mcq",
+   "question": "Which of the following materials should be selected for an application where high hardness is required?",
+   "options": [
+    "Gray cast iron",
+    "White cast iron"
+   ],
+   "answer": 1,
+   "explain_en": "White cast iron contains cementite, so it is hard and has excellent wear resistance.",
+   "explain_ar": "الـ white فيه cementite فهو قاسي ومقاوم للتآكل.",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-31",
+   "type": "mcq",
+   "question": "Which of the following microstructures shows ductile cast iron?",
+   "options": [
+    "(a)",
+    "(b)",
+    "(c)"
+   ],
+   "answer": 1,
+   "explain_en": "Ductile (nodular) iron has graphite SPHEROIDS (round nodules) = (b). (a) shows graphite flakes = gray cast iron.",
+   "explain_ar": "الـ ductile فيه كرات graphite = (b). الرقائق (a) = gray.",
+   "figure_html": "<img class=\"qimg\" style=\"max-height:170px\" src=\"img/8db532ecc0.jpg\">",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-32",
+   "type": "mcq",
+   "question": "Which of the following usually has a lower percentage of carbon?",
+   "options": [
+    "Gray cast iron",
+    "White cast iron"
+   ],
+   "answer": 1,
+   "explain_en": "White cast iron usually has less carbon and silicon than gray cast iron.",
+   "explain_ar": "الـ white كربونه أقل.",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-33",
+   "type": "mcq",
+   "question": "Which of the following usually has a higher percentage of silicon?",
+   "options": [
+    "White cast iron",
+    "Stainless steel",
+    "Tool steel",
+    "Low alloy steel"
+   ],
+   "answer": 0,
+   "explain_en": "Cast irons contain more silicon than steels (cast iron chemistries chart).",
+   "explain_ar": "الحديد الزهر (cast iron) فيه سيليكون أكثر من أنواع الحديد الصلب.",
+   "sources": [
+    "2023 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-34",
+   "type": "mcq",
+   "question": "Which of the following is the most common application of gray cast iron?",
+   "options": [
+    "Engine blocks",
+    "Wear plates",
+    "Brake shoes",
+    "Gears"
+   ],
+   "answer": 0,
+   "explain_en": "Gray iron's vibration damping makes it ideal for engine blocks and heads, motor housings, machine tool bases.",
+   "explain_ar": "الـ gray يمتص الاهتزاز، فيُستخدم في بلوك المحرك.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-35",
+   "type": "mcq",
+   "question": "______ is the only cast iron free from graphite.",
+   "options": [
+    "Malleable cast iron",
+    "Gray cast iron",
+    "White cast iron",
+    "Ductile cast iron"
+   ],
+   "answer": 2,
+   "explain_en": "In white cast iron, carbon stays combined as cementite (Fe₃C); there is no graphite.",
+   "explain_ar": "الـ white الكربون فيه متحد كـ cementite، ما فيه graphite.",
+   "sources": [
+    "2024 photo"
+   ],
+   "basis": "Slides",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-36",
+   "type": "mcq",
+   "question": "By heat treatment, white cast iron can be transformed into:",
+   "options": [
+    "Gray cast iron",
+    "Malleable cast iron",
+    "Ductile cast iron",
+    "Stainless steel"
+   ],
+   "answer": 1,
+   "explain_en": "Heat treating white iron makes the carbon form graphite aggregates: malleable iron (up to 20% elongation).",
+   "explain_ar": "معالجة الـ white حرارياً تعطي malleable.",
+   "sources": [
+    "1435-M2"
+   ],
+   "basis": "Key",
+   "topic": "Cast irons"
+  },
+  {
+   "id": "l7-mc-37",
+   "type": "mcq",
+   "question": "Which of the following statements regarding iron–carbon alloys is FALSE compared with pure iron?",
+   "options": [
+    "They are more corrosion resistant",
+    "They are harder",
+    "They have higher tensile strength",
+    "They have a higher melting point"
+   ],
+   "answer": 3,
+   "explain_en": "Adding carbon LOWERS the melting temperature (1538°C for pure iron down to 1147°C at 4.3% C). Note: option (i) is also doubtful, see notes.",
+   "explain_ar": "الكربون يقلل درجة الانصهار. (والخيار الأول بعد مشكوك فيه، شوف الملاحظات).",
+   "sources": [
+    "2024 photo"
+   ],
+   "flag": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-mc-39",
+   "type": "mcq",
+   "question": "Which of the following microstructures/phases has the highest hardness?",
+   "options": [
+    "Pearlite",
+    "Cementite",
+    "Spheroidite",
+    "Austenite"
+   ],
+   "answer": 1,
+   "explain_en": "Slides: cementite (Fe₃C) is a very hard and brittle intermetallic compound.",
+   "explain_ar": "الـ cementite أقسى شي.",
+   "sources": [
+    "New Final"
+   ],
+   "final": true,
+   "basis": "Slides",
+   "topic": "Iron–carbon diagram & phases"
+  },
+  {
+   "id": "l7-es-1",
+   "type": "essay",
+   "question": "What is an 'intermediate phase' in the case of alloy creation? What information do we get from a phase diagram?",
+   "answer_html": "<p><b>Intermediate phase:</b> when the amount of the dissolving element exceeds the solid solubility limit of the base metal, a <b>second phase</b> forms in the alloy. Its crystal structure is <b>different</b> from those of the pure metals. Example: <b>cementite (Fe₃C)</b> in steel (an intermetallic compound).</p>\n<p><b>A phase diagram</b> is a graph of temperature (vertical) vs composition (horizontal). For any point it tells us:</p>\n<ul><li>Which <b>phase(s)</b> are present (e.g., L, α, α + L) at equilibrium.</li><li>The <b>composition</b> of each phase (ends of the horizontal tie line).</li><li>The <b>proportion</b> of each phase (inverse lever rule).</li><li>Melting/solidification temperatures: liquidus, solidus, eutectic and eutectoid points.</li></ul>",
+   "sources": [
+    "Old-M2"
+   ]
+  },
+  {
+   "id": "l7-es-2",
+   "type": "essay",
+   "question": "In a phase diagram, what do you understand by eutectic composition and eutectoid composition?",
+   "answer_html": "<table><tr><th></th><th>Eutectic</th><th>Eutectoid</th></tr>\n<tr><td>Reaction (on cooling)</td><td><b>Liquid → Solid₁ + Solid₂</b></td><td><b>Solid → Solid₁ + Solid₂</b></td></tr>\n<tr><td>Fe–C example</td><td>4.3% C, 1147°C: L → γ + Fe₃C</td><td>0.77% C, 727°C: γ → α + Fe₃C (pearlite)</td></tr>\n<tr><td>Meaning</td><td>Lowest temperature at which the alloy is still completely liquid; melts at one fixed temperature</td><td>Same idea, but in the solid region of the diagram</td></tr></table>\n<p>Sn–Pb eutectic: 61.9% Sn at 183°C.</p>",
+   "sources": [
+    "Old-M2 Q2(d)",
+    "3 marks"
+   ]
+  },
+  {
+   "id": "l7-es-3",
+   "type": "essay",
+   "question": "(i) Mention the composition of stainless steel. How is the corrosion protection property incorporated in stainless steel? (ii) Why does the corrosion protection reduce by increasing the amount of carbon in stainless steels?",
+   "answer_html": "<ul><li><b>Composition:</b> iron + <b>chromium (usually > 15%)</b> as the principal alloying element, plus carbon, and nickel in some grades.</li>\n<li><b>Corrosion protection:</b> chromium forms a <b>thin, protective chromium-oxide film</b> on the surface that blocks corrosion. Nickel is added in some SS to increase corrosion protection.</li>\n<li><b>Effect of carbon:</b> carbon strengthens and hardens SS, but it <b>combines with chromium to form chromium carbide</b>. This reduces the amount of <b>free chromium</b> available to form the protective oxide film, so corrosion protection decreases.</li></ul>",
+   "sources": [
+    "Old-M2",
+    "1438-M2 Q2(a)"
+   ]
+  },
+  {
+   "id": "l7-es-4",
+   "type": "essay",
+   "question": "Mention at least three differences between gray cast iron and white cast iron (apart from their color). Mention two applications of white cast iron.",
+   "answer_html": "<table><tr><th></th><th>Gray cast iron</th><th>White cast iron</th></tr>\n<tr><td>Form of carbon</td><td>Free <b>graphite flakes</b></td><td>Chemically combined as <b>cementite (Fe₃C)</b>, no graphite</td></tr>\n<tr><td>C and Si content</td><td>Higher (2.5–4.5% C, 1–3% Si)</td><td>Usually lower</td></tr>\n<tr><td>Cooling rate</td><td>Slower</td><td><b>More rapid</b> cooling after pouring</td></tr>\n<tr><td>Properties</td><td>Good <b>vibration damping</b>, internal lubrication, machinable; brittle</td><td><b>Hard</b>, brittle, <b>excellent wear resistance</b> (TS ≈ 276 MPa)</td></tr>\n<tr><td>Applications</td><td>Engine blocks and heads, motor housings, machine tool bases</td><td><b>Railway brake shoes</b>, wear-resistant parts (e.g., wear plates)</td></tr></table>",
+   "sources": [
+    "1438-M2 Q2(b)",
+    "Old-M2",
+    "2024 photo"
+   ]
+  },
+  {
+   "id": "l7-es-5",
+   "type": "essay",
+   "question": "(i) What are the two attractive properties of gray cast iron that make it the most widely used cast iron? (ii) How can we convert gray cast iron into ductile cast iron, and what is the key difference between these two cast irons?",
+   "answer_html": "<ul><li><b>(i)</b> Due to the dispersed graphite flakes: (1) <b>good vibration damping</b> (engines and machinery), (2) <b>internal lubricating qualities</b>, which make it machinable.</li>\n<li><b>(ii)</b> The molten gray iron is <b>chemically treated</b> (adding <b>magnesium and/or cerium</b>) <b>before solidification</b>, so the graphite forms <b>spheroids (nodules) instead of flakes</b>.</li>\n<li><b>Key difference:</b> graphite <b>flakes</b> (gray, brittle) vs graphite <b>spheroids</b> (ductile/nodular iron: tougher and more ductile).</li></ul>",
+   "sources": [
+    "Old-M2 Q2(b)/(e)",
+    "1438-M2 Q2(c)"
+   ]
+  },
+  {
+   "id": "l7-es-6",
+   "type": "essay",
+   "question": "Identify the phases in the iron–carbon phase diagram (label the numbered boxes).",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 345\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 300.0 L50.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 300.0 L464.0 300.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"110.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1</text><text x=\"170.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2</text><text x=\"230.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">3</text><text x=\"290.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">4</text><text x=\"350.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">5</text><text x=\"410.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">6</text><text x=\"46.0\" y=\"303.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">400</text><text x=\"46.0\" y=\"256.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">600</text><text x=\"46.0\" y=\"209.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">800</text><text x=\"46.0\" y=\"163.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"46.0\" y=\"116.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1200</text><text x=\"46.0\" y=\"69.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1400</text><text x=\"46.0\" y=\"23.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1600</text><text x=\"250.0\" y=\"334.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Carbon (wt%)</text><text x=\"12\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 12 160)\">Temperature (°C)</text><path d=\"M50.0 34.5 L308.0 125.7 L450.2 99.4\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 34.5 L176.6 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M176.6 125.7 L450.2 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 180.6 L96.2 223.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M96.2 223.7 L176.6 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M51.3 223.7 L450.2 223.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 180.6 L51.3 223.7 L50.3 300.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M450.2 300.0 L450.2 99.4\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><circle cx=\"96.2\" cy=\"223.71089999999998\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"100.2\" y=\"218.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">0.77%, 727°C</text><circle cx=\"308.0\" cy=\"125.72489999999999\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"312.0\" y=\"138.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">4.3%, 1147°C</text><circle cx=\"176.6\" cy=\"125.72489999999999\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"180.6\" y=\"120.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">2.11%</text><text x=\"53.0\" y=\"177.6\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">912°C</text><text x=\"53.0\" y=\"31.5\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">1538°C</text><text x=\"266.0\" y=\"58.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">Liquid (L)</text><text x=\"167.0\" y=\"93.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">γ + L</text><text x=\"413.0\" y=\"119.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">L+Fe₃C</text><text x=\"95.0\" y=\"163.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">γ (austenite)</text><text x=\"284.0\" y=\"179.4\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">γ + Fe₃C</text><text x=\"66.2\" y=\"210.8\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">α+γ</text><text x=\"260.0\" y=\"265.7\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">α + Fe₃C</text><text x=\"110.0\" y=\"290.2\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">α (ferrite)</text><line x1=\"86.0\" y1=\"285.1685\" x2=\"50.72\" y2=\"262.672\" stroke=\"#c0392b\" stroke-width=\"1\"/></svg></div><table><tr><th>#</th><th>Region</th><th>#</th><th>Region</th></tr><tr><td>1</td><td><b>Liquid (L)</b></td><td>5</td><td><b>γ + Fe₃C</b> (austenite + cementite)</td></tr><tr><td>2</td><td><b>γ + L</b></td><td>6</td><td><b>α + γ</b> (ferrite + austenite)</td></tr><tr><td>3</td><td><b>L + Fe₃C</b></td><td>7</td><td><b>α + Fe₃C</b> (ferrite + cementite)</td></tr><tr><td>4</td><td><b>γ</b> (austenite, FCC)</td><td>8</td><td><b>α</b> (ferrite, BCC)</td></tr></table>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 345\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 300.0 L50.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 300.0 L464.0 300.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"110.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1</text><text x=\"170.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2</text><text x=\"230.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">3</text><text x=\"290.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">4</text><text x=\"350.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">5</text><text x=\"410.0\" y=\"313.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">6</text><text x=\"46.0\" y=\"303.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">400</text><text x=\"46.0\" y=\"256.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">600</text><text x=\"46.0\" y=\"209.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">800</text><text x=\"46.0\" y=\"163.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"46.0\" y=\"116.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1200</text><text x=\"46.0\" y=\"69.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1400</text><text x=\"46.0\" y=\"23.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1600</text><text x=\"250.0\" y=\"334.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Carbon (wt%)</text><text x=\"12\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 12 160)\">Temperature (°C)</text><path d=\"M50.0 34.5 L308.0 125.7 L450.2 99.4\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 34.5 L176.6 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M176.6 125.7 L450.2 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 180.6 L96.2 223.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M96.2 223.7 L176.6 125.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M51.3 223.7 L450.2 223.7\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 180.6 L51.3 223.7 L50.3 300.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M450.2 300.0 L450.2 99.4\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><circle cx=\"96.2\" cy=\"223.71089999999998\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"100.2\" y=\"218.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">0.77%, 727°C</text><circle cx=\"308.0\" cy=\"125.72489999999999\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"312.0\" y=\"138.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">4.3%, 1147°C</text><circle cx=\"176.6\" cy=\"125.72489999999999\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"180.6\" y=\"120.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"8.5\">2.11%</text><text x=\"53.0\" y=\"177.6\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">912°C</text><text x=\"53.0\" y=\"31.5\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">1538°C</text><rect x=\"255.0\" y=\"46.035\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"266.0\" y=\"58.035\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">1</text><rect x=\"156.0\" y=\"81.03\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"167.0\" y=\"93.03\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">2</text><rect x=\"402.0\" y=\"107.8595\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"413.0\" y=\"119.8595\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">3</text><rect x=\"84.0\" y=\"151.01999999999998\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"95.0\" y=\"163.01999999999998\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4</text><rect x=\"273.0\" y=\"167.351\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"284.0\" y=\"179.351\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">5</text><rect x=\"55.2\" y=\"198.8465\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"66.2\" y=\"210.8465\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">6</text><rect x=\"249.0\" y=\"253.67200000000003\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"260.0\" y=\"265.672\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">7</text><rect x=\"99.0\" y=\"278.1685\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"110.0\" y=\"290.1685\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">8</text><line x1=\"86.0\" y1=\"285.1685\" x2=\"50.72\" y2=\"262.672\" stroke=\"#c0392b\" stroke-width=\"1\"/></svg></div>",
+   "sources": [
+    "2023 photo Q3",
+    "4 marks",
+    "New Final Q3(iii)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l7-es-7",
+   "type": "essay",
+   "question": "Provide names/labels for the two phases (A and B) in the figure below.",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 540 300\" width=\"540\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M60.0 260.0 L60.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M60.0 260.0 L346.0 260.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"115.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0.5</text><text x=\"170.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1.0</text><text x=\"225.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1.5</text><text x=\"280.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2.0</text><text x=\"335.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2.5</text><text x=\"56.0\" y=\"263.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">400</text><text x=\"56.0\" y=\"230.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">500</text><text x=\"56.0\" y=\"197.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">600</text><text x=\"56.0\" y=\"164.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">700</text><text x=\"56.0\" y=\"131.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">800</text><text x=\"56.0\" y=\"98.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">900</text><text x=\"56.0\" y=\"65.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"56.0\" y=\"32.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1100</text><text x=\"200.0\" y=\"292.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Carbon (wt%)</text><text x=\"14\" y=\"140\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 140)\">Temperature (°C)</text><path d=\"M60.0 91.0 L144.7 152.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M144.7 152.1 L269.0 29.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M62.2 152.1 L346.0 152.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M144.7 260.0 L144.7 45.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"144.7\" y1=\"167.6\" x2=\"266\" y2=\"180\" stroke=\"currentColor\" marker-end=\"url(#ar3)\"/><clipPath id=\"cp\"><circle cx=\"300\" cy=\"190\" r=\"32\"/></clipPath><g clip-path=\"url(#cp)\"><rect x=\"268\" y=\"158\" width=\"64\" height=\"64\" fill=\"#e9eef5\"/><rect x=\"260\" y=\"134.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"143.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"152.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"161.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"170.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"179.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"188.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"197.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"206.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"215.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"224.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"233.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"242.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/></g><circle cx=\"300\" cy=\"190\" r=\"32\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"318\" y1=\"170\" x2=\"360\" y2=\"145\" stroke=\"currentColor\"/><line x1=\"310\" y1=\"196\" x2=\"360\" y2=\"220\" stroke=\"currentColor\"/><text x=\"364.0\" y=\"148.0\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">A = Ferrite (α), light layers</text><text x=\"364.0\" y=\"224.0\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"9.5\" font-weight=\"bold\">B = Cementite (Fe₃C), dark layers</text></svg></div><p>The steel at the eutectoid composition (0.77% C) is cooled below 727°C: γ → α + Fe₃C. The layered structure is <b>pearlite</b>: <b>A = ferrite (α)</b> and <b>B = cementite (Fe₃C)</b>. (The graded paper that wrote 'carbon atoms / martensite' got 0.)</p>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 540 300\" width=\"540\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M60.0 260.0 L60.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M60.0 260.0 L346.0 260.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"115.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0.5</text><text x=\"170.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1.0</text><text x=\"225.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">1.5</text><text x=\"280.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2.0</text><text x=\"335.0\" y=\"273.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">2.5</text><text x=\"56.0\" y=\"263.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">400</text><text x=\"56.0\" y=\"230.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">500</text><text x=\"56.0\" y=\"197.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">600</text><text x=\"56.0\" y=\"164.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">700</text><text x=\"56.0\" y=\"131.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">800</text><text x=\"56.0\" y=\"98.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">900</text><text x=\"56.0\" y=\"65.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"56.0\" y=\"32.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1100</text><text x=\"200.0\" y=\"292.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Carbon (wt%)</text><text x=\"14\" y=\"140\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 140)\">Temperature (°C)</text><path d=\"M60.0 91.0 L144.7 152.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M144.7 152.1 L269.0 29.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M62.2 152.1 L346.0 152.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M144.7 260.0 L144.7 45.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"144.7\" y1=\"167.6\" x2=\"266\" y2=\"180\" stroke=\"currentColor\" marker-end=\"url(#ar3)\"/><clipPath id=\"cp\"><circle cx=\"300\" cy=\"190\" r=\"32\"/></clipPath><g clip-path=\"url(#cp)\"><rect x=\"268\" y=\"158\" width=\"64\" height=\"64\" fill=\"#e9eef5\"/><rect x=\"260\" y=\"134.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"143.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"152.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"161.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"170.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"179.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"188.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"197.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"206.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"215.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"224.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"233.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/><rect x=\"260\" y=\"242.5\" width=\"80\" height=\"3.2\" fill=\"#333\" transform=\"rotate(-25 300 190)\"/></g><circle cx=\"300\" cy=\"190\" r=\"32\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"318\" y1=\"170\" x2=\"360\" y2=\"145\" stroke=\"currentColor\"/><line x1=\"310\" y1=\"196\" x2=\"360\" y2=\"220\" stroke=\"currentColor\"/><rect x=\"361\" y=\"135\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"372\" y=\"147\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">A</text><rect x=\"361\" y=\"211\" width=\"22\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.4\"/><text x=\"372\" y=\"223\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">B</text></svg></div>",
+   "sources": [
+    "2023-M2 Q2(b)",
+    "2 marks"
+   ]
+  },
+  {
+   "id": "l7-es-8",
+   "type": "essay",
+   "question": "In the iron–carbon diagram, link each of the following to its correct carbon range: (1) Cast iron, (2) Steels, (3) Low plain carbon steels, (4) Medium plain carbon steels, (5) High plain carbon steels.",
+   "answer_html": "<table><tr><th>Material</th><th>Carbon range</th></tr><tr><td>Cast iron</td><td><b>greater than 2.1%</b> (to ≈4.5%)</td></tr><tr><td>Steels</td><td><b>less than 2.1%</b> (0.02–2.1%)</td></tr>\n<tr><td>Low carbon steels</td><td><b>less than 0.2%</b></td></tr><tr><td>Medium carbon steels</td><td><b>0.2% – 0.5%</b></td></tr><tr><td>High carbon steels</td><td><b>greater than 0.5%</b> (up to 2.1%)</td></tr></table>",
+   "sources": [
+    "1435-M2 Q2(B)"
+   ]
+  },
+  {
+   "id": "l7-es-9",
+   "type": "essay",
+   "question": "Draw figures and then explain the difference between a substitutional solid solution and an interstitial solid solution. Give one example of each.",
+   "answer_html": "<table class=\"m\"><tr><th></th><th>Substitutional</th><th>Interstitial</th></tr><tr><td>How</td><td>Solute atoms REPLACE solvent atoms in the lattice</td><td>Small solute atoms fit in the SPACES between solvent atoms</td></tr><tr><td>Condition</td><td>Similar atomic radius (within ~15%) and similar lattice</td><td>Solute much smaller (H, C, N, B)</td></tr><tr><td>Example</td><td>Brass (Zn in Cu), Cu–Ni</td><td>Carbon in iron (steel)</td></tr></table><p class=\"tip\">Drawing: grid of big circles with one circle in a different colour in the grid (substitutional); grid with a small dot between circles (interstitial).</p>",
+   "sources": [
+    "Final 2021 Q1(d)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l7-es-10",
+   "type": "essay",
+   "question": "(a) Completely describe the eutectoid point and its equation for the iron–carbon phase diagram. (b) Mention two key reasons why gray cast iron is one of the most attractive engineering materials. (c) Mention three differences between gray and white cast iron (apart from colour).",
+   "answer_html": "<ul><li><b>(a)</b> At <b>0.77% C and 723°C (727°C)</b> one solid phase changes into two solids: <b>γ (austenite) → α (ferrite) + Fe₃C (cementite)</b>. The structure formed is <b>pearlite</b>.</li><li><b>(b)</b> Good <b>vibration damping</b> and <b>internal lubrication</b> (machinable), both from the graphite flakes; also cheap and easy to cast.</li><li><b>(c)</b> Gray: free graphite flakes, more C and Si, slower cooling, machinable. White: carbon as cementite, less C and Si, rapid cooling, very hard, brittle and wear resistant.</li></ul><p class=\"tip\">Longer answers: Lec 7 Essay #4 and #5.</p>",
+   "sources": [
+    "New Final Q1(iv)"
+   ],
+   "final": true
+  },
+  {
+   "id": "l7-pr-1",
+   "type": "problem",
+   "question": "(i) Find the composition of the liquid and solid phases at point C in the Cu–Ni phase diagram below. (ii) Find the proportion of the solid and liquid phases at point C (aggregate composition 50% Ni).",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 320\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 280.0 L50.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 280.0 L450.0 280.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 280.0 L450.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"283.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"46.0\" y=\"239.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1100</text><text x=\"46.0\" y=\"196.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1200</text><text x=\"46.0\" y=\"153.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1300</text><text x=\"46.0\" y=\"109.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1400</text><text x=\"46.0\" y=\"66.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1500</text><text x=\"46.0\" y=\"23.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1600</text><text x=\"250.0\" y=\"312.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Nickel (wt% Ni)    (0 = Cu, 100 = Ni)</text><text x=\"14\" y=\"150\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 150)\">Temperature (°C)</text><path d=\"M50.0 243.2 L58.0 234.6 L66.0 228.8 L74.0 223.7 L82.0 219.1 L90.0 214.7 L98.0 210.5 L106.0 206.5 L114.0 202.6 L122.0 198.9 L130.0 195.2 L138.0 191.7 L146.0 188.2 L154.0 184.8 L162.0 181.5 L170.0 178.2 L178.0 175.0 L186.0 171.8 L194.0 168.7 L202.0 165.6 L210.0 162.5 L218.0 159.5 L226.0 156.6 L234.0 153.6 L242.0 150.7 L250.0 147.8 L258.0 145.0 L266.0 142.2 L274.0 139.4 L282.0 136.6 L290.0 133.9 L298.0 131.2 L306.0 128.5 L314.0 125.8 L322.0 123.1 L330.0 120.5 L338.0 117.9 L346.0 115.3 L354.0 112.7 L362.0 110.1 L370.0 107.6 L378.0 105.0 L386.0 102.5 L394.0 100.0 L402.0 97.5 L410.0 95.0 L418.0 92.6 L426.0 90.1 L434.0 87.7 L442.0 85.3 L450.0 82.8\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 243.2 L58.0 242.9 L66.0 242.2 L74.0 241.4 L82.0 240.4 L90.0 239.1 L98.0 237.8 L106.0 236.3 L114.0 234.6 L122.0 232.9 L130.0 231.0 L138.0 229.0 L146.0 226.8 L154.0 224.6 L162.0 222.3 L170.0 219.8 L178.0 217.3 L186.0 214.6 L194.0 211.9 L202.0 209.1 L210.0 206.2 L218.0 203.2 L226.0 200.1 L234.0 196.9 L242.0 193.6 L250.0 190.3 L258.0 186.9 L266.0 183.4 L274.0 179.8 L282.0 176.1 L290.0 172.4 L298.0 168.6 L306.0 164.7 L314.0 160.7 L322.0 156.7 L330.0 152.6 L338.0 148.4 L346.0 144.1 L354.0 139.8 L362.0 135.4 L370.0 131.0 L378.0 126.5 L386.0 121.9 L394.0 117.2 L402.0 112.5 L410.0 107.7 L418.0 102.9 L426.0 98.0 L434.0 93.0 L442.0 87.9 L450.0 82.8\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"150.0\" y=\"85.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"370.0\" y=\"215.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α (solid)</text><text x=\"274.0\" y=\"137.0\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"162.0\" y=\"132.7\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\">Liquidus</text><text x=\"338.0\" y=\"189.0\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\">Solidus</text><text x=\"54.0\" y=\"255.2\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">1085°C</text><text x=\"446.0\" y=\"77.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">1455°C</text><circle cx=\"250\" cy=\"165.1755\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"250.0\" y=\"158.2\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">C</text><path d=\"M50.0 165.2 L202.0 165.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"168.2\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">1265</text><path d=\"M202.0 165.2 L306.0 165.2\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/><path d=\"M202.0 165.2 L202.0 280.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"202.0\" y=\"276.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">L: 38%</text><path d=\"M306.0 165.2 L306.0 280.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"306.0\" y=\"276.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">S: 64%</text></svg></div><ul><li>Draw a horizontal tie line through C; it hits the liquidus at L and the solidus at S.</li><li>(i) Liquid: <b>38% Ni – 62% Cu</b>; Solid (α): <b>64% Ni – 36% Cu</b></li><li>(ii) Solid fraction = (C₀ − C_L)/(C_S − C_L) = (50 − 38)/(64 − 38) = 12/26 = <b>46.2%</b></li><li>Liquid fraction = (C_S − C₀)/(C_S − C_L) = 14/26 = <b>53.8%</b> (graded full marks)</li></ul>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 320\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 280.0 L50.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 280.0 L450.0 280.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 280.0 L450.0 20.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"293.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"283.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1000</text><text x=\"46.0\" y=\"239.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1100</text><text x=\"46.0\" y=\"196.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1200</text><text x=\"46.0\" y=\"153.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1300</text><text x=\"46.0\" y=\"109.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1400</text><text x=\"46.0\" y=\"66.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1500</text><text x=\"46.0\" y=\"23.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">1600</text><text x=\"250.0\" y=\"312.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Nickel (wt% Ni)    (0 = Cu, 100 = Ni)</text><text x=\"14\" y=\"150\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 150)\">Temperature (°C)</text><path d=\"M50.0 243.2 L58.0 234.6 L66.0 228.8 L74.0 223.7 L82.0 219.1 L90.0 214.7 L98.0 210.5 L106.0 206.5 L114.0 202.6 L122.0 198.9 L130.0 195.2 L138.0 191.7 L146.0 188.2 L154.0 184.8 L162.0 181.5 L170.0 178.2 L178.0 175.0 L186.0 171.8 L194.0 168.7 L202.0 165.6 L210.0 162.5 L218.0 159.5 L226.0 156.6 L234.0 153.6 L242.0 150.7 L250.0 147.8 L258.0 145.0 L266.0 142.2 L274.0 139.4 L282.0 136.6 L290.0 133.9 L298.0 131.2 L306.0 128.5 L314.0 125.8 L322.0 123.1 L330.0 120.5 L338.0 117.9 L346.0 115.3 L354.0 112.7 L362.0 110.1 L370.0 107.6 L378.0 105.0 L386.0 102.5 L394.0 100.0 L402.0 97.5 L410.0 95.0 L418.0 92.6 L426.0 90.1 L434.0 87.7 L442.0 85.3 L450.0 82.8\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 243.2 L58.0 242.9 L66.0 242.2 L74.0 241.4 L82.0 240.4 L90.0 239.1 L98.0 237.8 L106.0 236.3 L114.0 234.6 L122.0 232.9 L130.0 231.0 L138.0 229.0 L146.0 226.8 L154.0 224.6 L162.0 222.3 L170.0 219.8 L178.0 217.3 L186.0 214.6 L194.0 211.9 L202.0 209.1 L210.0 206.2 L218.0 203.2 L226.0 200.1 L234.0 196.9 L242.0 193.6 L250.0 190.3 L258.0 186.9 L266.0 183.4 L274.0 179.8 L282.0 176.1 L290.0 172.4 L298.0 168.6 L306.0 164.7 L314.0 160.7 L322.0 156.7 L330.0 152.6 L338.0 148.4 L346.0 144.1 L354.0 139.8 L362.0 135.4 L370.0 131.0 L378.0 126.5 L386.0 121.9 L394.0 117.2 L402.0 112.5 L410.0 107.7 L418.0 102.9 L426.0 98.0 L434.0 93.0 L442.0 87.9 L450.0 82.8\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"150.0\" y=\"85.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"370.0\" y=\"215.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α (solid)</text><text x=\"274.0\" y=\"137.0\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"162.0\" y=\"132.7\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\">Liquidus</text><text x=\"338.0\" y=\"189.0\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\">Solidus</text><text x=\"54.0\" y=\"255.2\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">1085°C</text><text x=\"446.0\" y=\"77.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">1455°C</text><circle cx=\"250\" cy=\"165.1755\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"250.0\" y=\"158.2\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">C</text><path d=\"M50.0 165.2 L202.0 165.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"168.2\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">1265</text></svg></div>",
+   "sources": [
+    "2023-M2 Q3",
+    "5 marks"
+   ]
+  },
+  {
+   "id": "l7-pr-2",
+   "type": "problem",
+   "question": "Determine the compositions of the alpha (solid) and liquid phases, and the phase proportions, in the tin–lead system at an aggregate composition of 60% lead (Pb) and a temperature of 230°C.",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text><path d=\"M50.0 112.7 L210.0 112.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"115.7\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">230</text><circle cx=\"210\" cy=\"112.66999999999999\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"215.0\" y=\"107.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\"></text><path d=\"M110.0 112.7 L230.0 112.7\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/><path d=\"M110.0 112.7 L110.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"110.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">15</text><path d=\"M230.0 112.7 L230.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"230.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">45</text></svg></div><ul><li>60% Pb = 40% Sn. At 230°C the point is in the α + L region.</li><li>α (solid): <b>15% Sn – 85% Pb</b>; Liquid: <b>45% Sn – 55% Pb</b></li><li>α fraction = (45 − 40)/(45 − 15) = 5/30 = <b>17%</b>; Liquid fraction = (40 − 15)/30 = 25/30 = <b>83%</b></li><li>Readings from the diagram may differ by a few %: a graded paper read α = 17%, L = 47% → α = 23%, L = 77% and got full marks.</li></ul>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text><path d=\"M50.0 112.7 L210.0 112.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"115.7\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">230</text><circle cx=\"210\" cy=\"112.66999999999999\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"215.0\" y=\"107.7\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\"></text></svg></div>",
+   "sources": [
+    "1438-M2 Q2(d)",
+    "slide example"
+   ]
+  },
+  {
+   "id": "l7-pr-3",
+   "type": "problem",
+   "question": "Determine the composition of lead and tin at point A (35% Sn, 225°C), and calculate the percentage of the liquid and solid phases at point A.",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text><path d=\"M50.0 116.5 L190.0 116.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"119.5\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">225</text><circle cx=\"190\" cy=\"116.525\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"195.0\" y=\"111.5\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">A</text><path d=\"M114.0 116.5 L238.0 116.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/><path d=\"M114.0 116.5 L114.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"114.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">16</text><path d=\"M238.0 116.5 L238.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"238.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">47</text></svg></div><ul><li>Point A: 35% Sn – 65% Pb at 225°C, in the α + L region.</li><li>α (solid): ≈ <b>16% Sn</b>; Liquid: ≈ <b>47% Sn</b></li><li>Liquid fraction = (35 − 16)/(47 − 16) = 19/31 ≈ <b>61%</b>; Solid = 12/31 ≈ <b>39%</b></li><li>The graded paper read L = 51% Sn → liquid = 19/35 = 54.3%, solid 45.7% (full marks). Small reading differences are accepted.</li></ul><p class=\"tip\"><b>New Final</b> asked the same figure plus (iii) names of all phases in the iron–carbon diagram: liquid, δ-ferrite, austenite (γ), ferrite (α), cementite (Fe₃C) (see Lec 7 Essay #6). <b>Final 2020</b> also asked the composition of the liquid at A = the liquidus reading (≈ 47% Sn).</p>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text><path d=\"M50.0 116.5 L190.0 116.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"119.5\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">225</text><circle cx=\"190\" cy=\"116.525\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"195.0\" y=\"111.5\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">A</text></svg></div>",
+   "sources": [
+    "Old-M2 Q1(b)",
+    "5 marks",
+    "Final 2020 Q4(b)",
+    "New Final Q3"
+   ],
+   "final": true
+  },
+  {
+   "id": "l7-pr-4",
+   "type": "problem",
+   "question": "Determine the compositions of the solid and liquid phases in a tin–lead alloy at an aggregate composition of 20% lead (Pb) and a temperature of 200°C. Find also the composition of the solid and liquid phases at an aggregate composition of 40% tin and a temperature of 225°C (and their proportions).",
+   "answer_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text><path d=\"M50.0 135.8 L370.0 135.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">200</text><circle cx=\"370\" cy=\"135.79999999999998\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"375.0\" y=\"130.8\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">1</text><path d=\"M50.0 116.5 L210.0 116.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><text x=\"46.0\" y=\"119.5\" text-anchor=\"end\" fill=\"#c0392b\" font-size=\"8.5\">225</text><circle cx=\"210\" cy=\"116.525\" r=\"3.2\" fill=\"#c0392b\"/><text x=\"215.0\" y=\"111.5\" text-anchor=\"start\" fill=\"#c0392b\" font-size=\"10\" font-weight=\"bold\">2</text><path d=\"M350.0 135.8 L444.0 135.8\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/><path d=\"M350.0 135.8 L350.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"350.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">75</text><path d=\"M444.0 135.8 L444.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"444.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">98.5</text><path d=\"M114.0 116.5 L238.0 116.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/><path d=\"M114.0 116.5 L114.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"114.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">16</text><path d=\"M238.0 116.5 L238.0 290.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"238.0\" y=\"286.0\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"9\" font-weight=\"bold\">47</text></svg></div><ul><li>(1) 20% Pb = 80% Sn at 200°C → β + L region. Liquid ≈ <b>75% Sn</b>, β (solid) ≈ <b>98.5% Sn</b></li><li>Liquid = (98.5 − 80)/(98.5 − 75) = 18.5/23.5 ≈ <b>79%</b>; β = (80 − 75)/23.5 ≈ <b>21%</b></li><li>(2) 40% Sn at 225°C → α + L region. α ≈ <b>16% Sn</b>, Liquid ≈ <b>47% Sn</b></li><li>Liquid = (40 − 16)/(47 − 16) = 24/31 ≈ <b>77%</b>; α = 7/31 ≈ <b>23%</b></li><li>Readings depend on the printed figure. Show the tie line and the lever rule clearly; graded papers with readings a few % different got (almost) full marks.</li></ul>",
+   "figure_html": "<div class=\"qfig\"><svg viewBox=\"0 0 470 330\" width=\"470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,Arial\" font-size=\"10\" fill=\"currentColor\"><defs><marker id=\"ar3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><path d=\"M50.0 290.0 L50.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M50.0 290.0 L450.0 290.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M450.0 290.0 L450.0 20.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"50.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"90.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">10</text><text x=\"130.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">20</text><text x=\"170.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">30</text><text x=\"210.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">40</text><text x=\"250.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"290.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">60</text><text x=\"330.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">70</text><text x=\"370.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">80</text><text x=\"410.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">90</text><text x=\"450.0\" y=\"303.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"293.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">0</text><text x=\"46.0\" y=\"254.4\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">50</text><text x=\"46.0\" y=\"215.9\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">100</text><text x=\"46.0\" y=\"177.3\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">150</text><text x=\"46.0\" y=\"138.8\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">200</text><text x=\"46.0\" y=\"100.2\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">250</text><text x=\"46.0\" y=\"61.7\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">300</text><text x=\"46.0\" y=\"23.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"9\">350</text><text x=\"250.0\" y=\"322.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Tin (wt% Sn)    (0 = Pb, 100 = Sn)</text><text x=\"14\" y=\"160\" font-size=\"10\" fill=\"currentColor\" text-anchor=\"middle\" transform=\"rotate(-90 14 160)\">Temperature (°C)</text><path d=\"M50.0 37.9 L230.0 112.7 L297.6 148.9 L350.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M50.0 37.9 L110.0 112.7 L123.2 148.9 L441.2 148.9 L444.0 135.8 L450.0 111.1\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M123.2 148.9 L90.0 212.9 L58.0 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><path d=\"M441.2 148.9 L446.0 212.9 L448.4 290.0\" fill=\"none\" stroke=\"#1f4e8c\" stroke-width=\"1.8\"/><text x=\"250.0\" y=\"74.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">Liquid (L)</text><text x=\"138.0\" y=\"124.2\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + L</text><text x=\"406.0\" y=\"143.5\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"9\" font-weight=\"bold\">β+L</text><text x=\"70.0\" y=\"182.1\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"10\">α</text><text x=\"270.0\" y=\"212.9\" text-anchor=\"middle\" fill=\"#1f4e8c\" font-size=\"10\" font-weight=\"bold\">α + β</text><text x=\"462.0\" y=\"174.3\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"10\">β</text><circle cx=\"297.6\" cy=\"148.907\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"297.6\" y=\"161.9\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8.5\">61.9%, 183°C</text><text x=\"54.0\" y=\"34.9\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"8.5\">327°C</text><text x=\"446.0\" y=\"107.1\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"8.5\">232°C</text></svg></div>",
+   "sources": [
+    "Old-M2 Q3",
+    "12 marks"
+   ]
+  }
+ ]
+}
