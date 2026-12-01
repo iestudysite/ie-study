@@ -3,10 +3,16 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import CoursePage from './pages/Course'
 import LecturePage from './pages/Lecture'
+import Exam from './pages/Exam'
+import QuestionSet from './pages/QuestionSet'
+import WeakPoints from './pages/WeakPoints'
+import Search from './pages/Search'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return null
 }
 
@@ -17,6 +23,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/c/:courseId" element={<CoursePage />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="/c/:courseId/exam" element={<Exam />} />
+        <Route path="/c/:courseId/weak" element={<WeakPoints />} />
+        <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
         <Route path="/c/:courseId/:lectureId" element={<LecturePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

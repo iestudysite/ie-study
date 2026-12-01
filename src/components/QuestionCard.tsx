@@ -7,14 +7,16 @@ interface Props {
   q: Question
   entry: Entry | undefined
   arabic: boolean
-  onAnswer: (index: number) => void
-  onDone: (done: boolean) => void
-  onReset: () => void
+  onAnswer?: (index: number) => void
+  onDone?: (done: boolean) => void
+  onReset?: () => void
   onSeeNotes?: () => void
+  /** exam results: show the answer, no buttons */
+  readOnly?: boolean
 }
 
 /** Trusted HTML from content files (never user input). */
-function Html({ html, className, as: Tag = 'div', rtl }: { html: string; className?: string; as?: 'div' | 'span'; rtl?: boolean }) {
+export function Html({ html, className, as: Tag = 'div', rtl }: { html: string; className?: string; as?: 'div' | 'span'; rtl?: boolean }) {
   return (
     <Tag
       className={className}
@@ -43,7 +45,9 @@ export function Tags({ q, onSeeNotes }: { q: Question; onSeeNotes?: () => void }
   )
 }
 
-export default function QuestionCard({ q, entry, arabic, onAnswer, onDone, onReset, onSeeNotes }: Props) {
+const noop = () => {}
+
+export default function QuestionCard({ q, entry, arabic, onAnswer = noop, onDone = noop, onReset = noop, onSeeNotes, readOnly }: Props) {
   const choice = q.type === 'tf' || q.type === 'mcq'
   return (
     <article className="qcard">
@@ -52,7 +56,7 @@ export default function QuestionCard({ q, entry, arabic, onAnswer, onDone, onRes
       <Html className="qtext content" html={q.question} />
       {q.figure_html && <Html className="content" html={q.figure_html} />}
       {choice ? (
-        <Choices q={q} entry={entry} arabic={arabic} onAnswer={onAnswer} onReset={onReset} />
+        <Choices q={q} entry={entry} arabic={arabic} onAnswer={onAnswer} onReset={onReset} readOnly={readOnly} />
       ) : (
         <Written q={q} done={entry?.d === 1} onDone={onDone} />
       )}
@@ -60,10 +64,10 @@ export default function QuestionCard({ q, entry, arabic, onAnswer, onDone, onRes
   )
 }
 
-function Choices({ q, entry, arabic, onAnswer, onReset }: Pick<Props, 'q' | 'entry' | 'arabic' | 'onAnswer' | 'onReset'>) {
+function Choices({ q, entry, arabic, onAnswer, onReset, readOnly }: Pick<Props, 'q' | 'entry' | 'arabic' | 'readOnly'> & { onAnswer: (i: number) => void; onReset: () => void }) {
   const picked = entry?.a
-  const answered = picked !== undefined
-  const correct = answered && picked === q.answer
+  const answered = picked !== undefined || !!readOnly
+  const correct = picked !== undefined && picked === q.answer
   return (
     <>
       <div className="options">
@@ -88,10 +92,10 @@ function Choices({ q, entry, arabic, onAnswer, onReset }: Pick<Props, 'q' | 'ent
       </div>
       {answered && (
         <div className={`feedback ${correct ? 'ok' : 'bad'}`} role="status">
-          <b>{correct ? 'Correct.' : 'Not quite.'}</b>{' '}
+          <b>{correct ? 'Correct.' : picked === undefined ? 'Not answered.' : 'Not quite.'}</b>{' '}
           {q.explain_en && <Html as="span" html={q.explain_en} />}
           {arabic && q.explain_ar && <Html className="arabic" rtl html={q.explain_ar} />}
-          <button type="button" className="link-btn" onClick={onReset}>Try again</button>
+          {!readOnly && <button type="button" className="link-btn" onClick={onReset}>Try again</button>}
         </div>
       )}
     </>

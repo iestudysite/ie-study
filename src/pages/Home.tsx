@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { courses, getCourse, splitShort } from '../content'
 import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
 import type { Course } from '../types'
-import { LogoIcon } from '../components/Icons'
+import { LogoIcon, SearchIcon } from '../components/Icons'
 
 const TINTS = [
   { tint: '#E6F4F3', ink: '#0B6E6E' },
@@ -22,6 +22,11 @@ export default function Home() {
         <span className="brand-mark"><LogoIcon /></span>
         <span className="brand-name">IE Study</span>
       </header>
+
+      <Link to="/search" className="search-link">
+        <SearchIcon />
+        <span>Search questions and answers</span>
+      </Link>
 
       {lastCourse && lastLecture && (
         <ContinueCard course={lastCourse} lectureId={lastLecture.id} />
