@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { courses, getCourse, splitShort } from '../content'
 import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
 import type { Course } from '../types'
+import AccountMenu from '../components/AccountMenu'
 import { LogoIcon, SearchIcon } from '../components/Icons'
 
 const TINTS = [
@@ -20,7 +21,8 @@ export default function Home() {
     <main className="page">
       <header className="brand">
         <span className="brand-mark"><LogoIcon /></span>
-        <span className="brand-name">IE Study</span>
+        <span className="brand-name grow">IE Study</span>
+        <AccountMenu />
       </header>
 
       <Link to="/search" className="search-link">

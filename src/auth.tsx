@@ -1,0 +1,86 @@
+// Auth state for the whole app: Supabase session + the user's profiles row.
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { PROFILE_COLS, supabase, type Profile } from './supabase'
+
+interface AuthState {
+  /** false until the stored session (and profile) have been read */
+  ready: boolean
+  session: Session | null
+  profile: Profile | null
+  /** true when the profile needs name, mobile and level */
+  incomplete: boolean
+  refresh: () => Promise<void>
+  signOut: () => Promise<void>
+}
+
+const Ctx = createContext<AuthState | null>(null)
+
+export function isIncomplete(p: Profile | null): boolean {
+  return !p || !p.full_name || !p.phone || !p.level_id
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(!supabase)
+  const [session, setSession] = useState<Session | null>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
+
+  const loadProfile = useCallback(async (s: Session | null) => {
+    if (!supabase || !s) {
+      setProfile(null)
+      return
+    }
+    const { data } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle()
+    setProfile((data as Profile | null) ?? null)
+  }, [])
+
+  useEffect(() => {
+    if (!supabase) return
+    let alive = true
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!alive) return
+      setSession(data.session)
+      await loadProfile(data.session)
+      if (alive) setReady(true)
+    })
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'INITIAL_SESSION') return
+      setSession(s)
+      // token refreshes keep the same user: no need to reload the profile
+      if (event !== 'TOKEN_REFRESHED') {
+        // run outside the auth callback (Supabase advises against awaiting inside it)
+        setTimeout(() => void loadProfile(s), 0)
+      }
+    })
+    return () => {
+      alive = false
+      sub.subscription.unsubscribe()
+    }
+  }, [loadProfile])
+
+  const refresh = useCallback(async () => {
+    if (!supabase) return
+    const { data } = await supabase.auth.getSession()
+    setSession(data.session)
+    await loadProfile(data.session)
+  }, [loadProfile])
+
+  const signOut = useCallback(async () => {
+    if (!supabase) return
+    await supabase.auth.signOut()
+    setSession(null)
+    setProfile(null)
+  }, [])
+
+  return (
+    <Ctx.Provider value={{ ready, session, profile, incomplete: isIncomplete(profile), refresh, signOut }}>
+      {children}
+    </Ctx.Provider>
+  )
+}
+
+export function useAuth(): AuthState {
+  const v = useContext(Ctx)
+  if (!v) throw new Error('useAuth outside AuthProvider')
+  return v
+}
