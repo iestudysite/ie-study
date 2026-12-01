@@ -1,5 +1,10 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { AuthOnly, RequireApproved } from './components/Guard'
+import SignIn from './pages/auth/SignIn'
+import SignUp from './pages/auth/SignUp'
+import Complete from './pages/auth/Complete'
+import Pending from './pages/auth/Pending'
 import Home from './pages/Home'
 import CoursePage from './pages/Course'
 import LecturePage from './pages/Lecture'
@@ -21,14 +26,22 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/c/:courseId" element={<CoursePage />} />
-        <Route path="/search" element={<Search />} />
-        <Route path="/c/:courseId/exam" element={<Exam />} />
-        <Route path="/c/:courseId/weak" element={<WeakPoints />} />
-        <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
-        <Route path="/c/:courseId/:lectureId" element={<LecturePage />} />
-        <Route path="*" element={<NotFound />} />
+        <Route element={<AuthOnly />}>
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/complete" element={<Complete />} />
+          <Route path="/pending" element={<Pending />} />
+        </Route>
+        <Route element={<RequireApproved />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/c/:courseId" element={<CoursePage />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/c/:courseId/exam" element={<Exam />} />
+          <Route path="/c/:courseId/weak" element={<WeakPoints />} />
+          <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
+          <Route path="/c/:courseId/:lectureId" element={<LecturePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </>
   )

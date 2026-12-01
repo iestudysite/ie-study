@@ -79,7 +79,8 @@ begin
     raise exception 'Not allowed';
   end if;
   if auth.uid() = old.id then
-    if new.status <> old.status or new.approved_by is distinct from old.approved_by then
+    if new.status <> old.status or new.approved_by is distinct from old.approved_by
+       or new.approved_at is distinct from old.approved_at then
       raise exception 'Not allowed';
     end if;
     return new;
