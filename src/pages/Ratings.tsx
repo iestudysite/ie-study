@@ -40,7 +40,7 @@ const INSTRUCTORS: Target[] = (() => {
 })()
 
 export default function Ratings() {
-  const { profile: me } = useAuth()
+  const { profile: me, preview } = useAuth()
   const [kind, setKind] = useState<Kind>('instructor')
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(null)
@@ -114,7 +114,7 @@ export default function Ratings() {
                   {my && <span className="rate-mine">You rated</span>}
                 </span>
               </button>
-              {isOpen && <Detail target={t} mine={my ?? null} isAdmin={me?.role === 'admin'} userId={me?.id ?? ''} onChanged={load} />}
+              {isOpen && <Detail target={t} mine={my ?? null} isAdmin={me?.role === 'admin'} preview={preview} userId={me?.id ?? ''} onChanged={load} />}
             </div>
           )
         })}
@@ -124,7 +124,7 @@ export default function Ratings() {
   )
 }
 
-function Detail({ target, mine, isAdmin, userId, onChanged }: { target: Target; mine: Mine | null; isAdmin: boolean; userId: string; onChanged: () => Promise<void> }) {
+function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target: Target; mine: Mine | null; isAdmin: boolean; preview: boolean; userId: string; onChanged: () => Promise<void> }) {
   const [stars, setStars] = useState(mine?.stars ?? 0)
   const [comment, setComment] = useState(mine?.comment ?? '')
   const [busy, setBusy] = useState(false)
@@ -178,9 +178,10 @@ function Detail({ target, mine, isAdmin, userId, onChanged }: { target: Target; 
       <textarea className="input textarea" dir="auto" rows={3} maxLength={MAX_COMMENT} value={comment}
         placeholder="Optional: what should other students know?" onChange={(e) => setComment(e.target.value)} />
       <div className="row-btns">
-        <button className="btn btn-primary" onClick={save} disabled={busy || !stars}>{busy ? 'Saving…' : mine ? 'Update rating' : 'Save rating'}</button>
+        <button className="btn btn-primary" onClick={save} disabled={busy || !stars || preview}>{busy ? 'Saving…' : mine ? 'Update rating' : 'Save rating'}</button>
         {mine && <ConfirmButton className="btn btn-danger" label="Delete my rating" question="Delete your rating?" onConfirm={removeMine} />}
       </div>
+      {preview && <p className="muted small" style={{ margin: 0 }}>Preview: saving a rating is off.</p>}
       {msg && <p className={msg.ok ? 'form-ok' : 'form-error'}>{msg.text}</p>}
 
       <div className="label" style={{ marginTop: 6 }}>What students wrote</div>

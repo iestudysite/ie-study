@@ -625,3 +625,7 @@ select.input { padding: 0 10px; }
 :root[data-theme='dark'] .course-badge { filter: saturate(.9) brightness(.9); }
 :root[data-theme='dark'] .row-link:hover,
 :root[data-theme='dark'] .tool:hover { box-shadow: none; }
+
+/* ---------- preview account ---------- */
+.preview-banner { background: var(--purple-soft); color: var(--purple); font-size: 13px; font-weight: 600; text-align: center; padding: 8px 12px; border-bottom: 1px solid #d8b4fe; }
+.plain-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }

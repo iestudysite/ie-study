@@ -5,7 +5,7 @@ import { useLevels } from '../pages/auth/Complete'
 
 /** Start of a term: ask the student to update (or confirm) their level. No new approval needed. */
 export default function LevelPrompt() {
-  const { profile, refresh } = useAuth()
+  const { profile, refresh, preview } = useAuth()
   const levels = useLevels()
   const [term, setTerm] = useState<string | null>(null)
   const [level, setLevel] = useState('')
@@ -24,7 +24,7 @@ export default function LevelPrompt() {
     if (profile?.level_id) setLevel(String(profile.level_id))
   }, [profile?.level_id])
 
-  if (!supabase || !profile || !term) return null
+  if (!supabase || !profile || !term || preview) return null
   const termStart = new Date(term + 'T00:00:00')
   if (profile.level_updated_at && new Date(profile.level_updated_at) >= termStart) return null
 

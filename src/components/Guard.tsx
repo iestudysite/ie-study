@@ -24,7 +24,7 @@ function NotConfigured() {
 
 /** Every study page: needs a signed-in user with a complete, approved profile. */
 export function RequireApproved() {
-  const { ready, session, profile, incomplete } = useAuth()
+  const { ready, session, profile, incomplete, preview } = useAuth()
   const loc = useLocation()
   if (!supabase) {
     // Local development without .env.local: open, with a banner. Never in a production build.
@@ -41,6 +41,13 @@ export function RequireApproved() {
   if (!session) return <Navigate to="/signin" replace state={{ from: loc.pathname + loc.search }} />
   if (incomplete) return <Navigate to="/complete" replace />
   if (profile?.status !== 'approved') return <Navigate to="/pending" replace />
+  if (preview)
+    return (
+      <>
+        <div className="preview-banner" role="status">Preview mode: you can open every page, but nothing can be changed.</div>
+        <Outlet />
+      </>
+    )
   return <Outlet />
 }
 
@@ -58,8 +65,8 @@ export function AuthOnly() {
 
 /** Rep / admin pages (inside RequireApproved). The database policies are the real check. */
 export function RequireRole({ roles }: { roles: Role[] }) {
-  const { profile } = useAuth()
+  const { profile, preview } = useAuth()
   if (!supabase) return <NotConfigured />
-  if (!profile || !roles.includes(profile.role)) return <Navigate to="/" replace />
+  if (!profile || (!preview && !roles.includes(profile.role))) return <Navigate to="/" replace />
   return <Outlet />
 }
