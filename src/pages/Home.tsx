@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import { courses, getCourse, splitShort } from '../content'
 import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
 import type { Course } from '../types'
+import { byCode, countdown, examStart, readSaved, SAVED_ID, type Pick } from '../schedule'
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
-import { LogoIcon, SearchIcon } from '../components/Icons'
+import { CalendarIcon, ChevronIcon, LogoIcon, SearchIcon } from '../components/Icons'
 
 const TINTS = [
   { tint: '#E6F4F3', ink: '#0B6E6E' },
@@ -17,6 +18,9 @@ export default function Home() {
   const last = loadLast()
   const lastCourse = last ? getCourse(last.course) : undefined
   const lastLecture = lastCourse?.lectureData[last!.lecture]
+
+  const saved = readSaved(useProgress(SAVED_ID) as Record<string, unknown>)
+  const scheduleMeta = saved ? nextExamText(saved.picks) : "Build a clash-free timetable from this term's sections"
 
   return (
     <main className="page home">
@@ -31,6 +35,15 @@ export default function Home() {
       <Link to="/search" className="search-link">
         <SearchIcon />
         <span>Search questions and answers</span>
+      </Link>
+
+      <Link to="/schedule" className="card row-link">
+        <span className="course-badge" style={{ background: '#EEF2FF', color: '#4338CA' }}><CalendarIcon /></span>
+        <span className="grow">
+          <span className="row-title">{saved ? 'My schedule' : 'Schedule builder'}</span>
+          <span className="row-meta">{scheduleMeta}</span>
+        </span>
+        <ChevronIcon />
       </Link>
 
       {lastCourse && lastLecture && (
@@ -105,4 +118,14 @@ function CourseRow({ course, colors }: { course: Course; colors: { tint: string;
       </span>
     </Link>
   )
+}
+
+function nextExamText(picks: Record<string, Pick>): string {
+  const now = Date.now()
+  const next = Object.keys(picks)
+    .map((c) => byCode.get(c)!)
+    .map((c) => ({ code: c.code, at: c.exam ? examStart(c.exam) : null }))
+    .filter((x): x is { code: string; at: number } => x.at !== null && x.at > now)
+    .sort((a, b) => a.at - b.at)[0]
+  return next ? `Next final: ${next.code} in ${countdown(next.at - now)}` : 'Your saved timetable and final exams'
 }

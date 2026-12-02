@@ -18,6 +18,10 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
 - `content/<course>/img/` – figures referenced from question HTML as `img/<file>`.
 - `supabase/schema.sql` – tables, RLS policies, triggers. Apply in Supabase SQL editor.
 - `src/` – app code (create in session 1).
+- `src/data/schedule-*.json` – term sections for the schedule builder, copied from Edugate's guest
+  "offered courses" page (IEDN, Riyadh male). Refresh each term. `src/data/instructor-emails.json`
+  maps Edugate instructor names to emails from the IE department staff page.
+  A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
 
 ## Rules
 - Never commit secrets. `.env.local` holds `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
