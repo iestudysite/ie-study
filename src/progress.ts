@@ -119,6 +119,11 @@ export function useProgressVersion(): number {
 
 export const getProgress = read
 
+/** Replace a whole progress object and save it (used for the saved timetable). */
+export function setCourseData(courseId: string, data: CourseProgress) {
+  write(courseId, data)
+}
+
 export function setEntry(courseId: string, qid: string, entry: Entry | null) {
   const next = { ...read(courseId) }
   if (entry) next[qid] = entry
