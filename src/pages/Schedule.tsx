@@ -144,7 +144,7 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
     <main className="page sched">
       {saved
         ? <button className="back-link dark link-plain" onClick={onDone}><BackIcon size={18} />My schedule</button>
-        : <Link to="/" className="back-link dark"><BackIcon size={18} />My courses</Link>}
+        : <Link to="/" className="back-link dark"><BackIcon size={18} />Home</Link>}
       <div>
         <h1 className="h1">{saved ? 'Edit my schedule' : 'Build my schedule'}</h1>
         <p className="muted small sched-sub">{term} · Riyadh (male) · sections from Edugate, {extracted}</p>
@@ -488,7 +488,7 @@ function MySchedule({ picks, savedAt, onEdit }: { picks: Record<string, Pick>; s
 
   return (
     <main className="page sched">
-      <Link to="/" className="back-link dark"><BackIcon size={18} />My courses</Link>
+      <Link to="/" className="back-link dark"><BackIcon size={18} />Home</Link>
       <div className="sched-title">
         <div className="grow">
           <h1 className="h1">My schedule</h1>

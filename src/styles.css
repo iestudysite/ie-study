@@ -494,3 +494,5 @@ select.input { padding: 0 10px; }
 .cal-del:hover { background: var(--bad-soft); color: var(--bad); }
 .cal-toast { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 420px; background: var(--ink); color: #fff; padding: 10px 10px 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px #0f172a40; z-index: 20; }
 .cal-toast button { border: 0; background: none; color: #5eead4; font-weight: 700; font-size: 14px; padding: 8px 10px; }
+.stat-link { text-decoration: none; color: inherit; }
+.stat-link:hover { border-color: var(--line-2); }

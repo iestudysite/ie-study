@@ -5,15 +5,8 @@ import type { Course } from '../types'
 import { byCode, countdown, examStart, readSaved, SAVED_ID, type Pick } from '../schedule'
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
-import { CalendarIcon, ChevronIcon, LogoIcon, SearchIcon, TasksIcon } from '../components/Icons'
+import { BookIcon, CalendarIcon, ChevronIcon, LogoIcon, SearchIcon, TasksIcon } from '../components/Icons'
 import { CAL_ID, examItems, readTasks, taskItems } from '../calendar'
-
-const TINTS = [
-  { tint: '#E6F4F3', ink: '#0B6E6E' },
-  { tint: '#EEF2FF', ink: '#4338CA' },
-  { tint: '#FFF7ED', ink: '#B45309' },
-  { tint: '#FDF2F8', ink: '#BE185D' },
-]
 
 export default function Home() {
   const last = loadLast()
@@ -43,6 +36,12 @@ export default function Home() {
         <span>Search questions and answers</span>
       </Link>
 
+      {lastCourse && lastLecture && (
+        <ContinueCard course={lastCourse} lectureId={lastLecture.id} />
+      )}
+
+      <CoursesTile />
+
       <Link to="/schedule" className="card row-link">
         <span className="course-badge" style={{ background: '#EEF2FF', color: '#4338CA' }}><CalendarIcon /></span>
         <span className="grow">
@@ -63,19 +62,6 @@ export default function Home() {
         <ChevronIcon />
       </Link>
 
-      {lastCourse && lastLecture && (
-        <ContinueCard course={lastCourse} lectureId={lastLecture.id} />
-      )}
-
-      <OverallStats />
-
-      <h2 className="h2">My courses</h2>
-      <div className="stack cards-grid">
-        {courses.map((c, i) => (
-          <CourseRow key={c.id} course={c} colors={TINTS[i % TINTS.length]} />
-        ))}
-        {courses.length === 0 && <p className="muted">No courses yet.</p>}
-      </div>
     </main>
   )
 }
@@ -99,40 +85,22 @@ function ContinueCard({ course, lectureId }: { course: Course; lectureId: string
   )
 }
 
-function OverallStats() {
+function CoursesTile() {
   useProgressVersion()
-  let answered = 0, checked = 0, correct = 0, wrong = 0
+  let answered = 0, total = 0
   for (const c of courses) {
     const s = statsFor(countedQuestions(c), getProgress(c.id))
     answered += s.answered
-    checked += s.checked
-    correct += s.correct
-    wrong += s.wrong
+    total += s.total
   }
   return (
-    <div className="stats">
-      <div className="stat"><b>{answered}</b><span>answered</span></div>
-      <div className="stat"><b className="teal">{checked ? `${pct(correct, checked)}%` : '–'}</b><span>accuracy</span></div>
-      <div className="stat"><b className="amber">{wrong}</b><span>to review</span></div>
-    </div>
-  )
-}
-
-function CourseRow({ course, colors }: { course: Course; colors: { tint: string; ink: string } }) {
-  const p = useProgress(course.id)
-  const qs = countedQuestions(course)
-  const s = statsFor(qs, p)
-  const lectures = course.lectures.filter((l) => l.group !== 'extra').length
-  return (
-    <Link to={`/c/${course.id}`} className="card row-link">
-      <span className="course-badge" style={{ background: colors.tint, color: colors.ink }}>
-        {course.code.replace(/\s+/g, '')}
-      </span>
+    <Link to="/courses" className="card row-link">
+      <span className="course-badge" style={{ background: '#E6F4F3', color: '#0B6E6E' }}><BookIcon /></span>
       <span className="grow">
-        <span className="row-title">{course.title}</span>
-        <span className="row-meta">{lectures} lectures · {qs.length} questions</span>
-        <span className="bar"><span style={{ width: `${pct(s.answered, s.total)}%`, background: colors.ink }} /></span>
+        <span className="row-title">My courses</span>
+        <span className="row-meta">{courses.length} course{courses.length === 1 ? '' : 's'} · {pct(answered, total)}% of questions answered</span>
       </span>
+      <ChevronIcon />
     </Link>
   )
 }

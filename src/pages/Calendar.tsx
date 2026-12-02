@@ -101,7 +101,7 @@ export default function Calendar() {
 
   return (
     <main className="page cal">
-      <Link to="/" className="back-link dark"><BackIcon size={18} />My courses</Link>
+      <Link to="/" className="back-link dark"><BackIcon size={18} />Home</Link>
       <div className="sched-title">
         <div className="grow">
           <h1 className="h1">Calendar</h1>

@@ -25,7 +25,7 @@ export default function CoursePage() {
   return (
     <main className="page flush">
       <header className="course-head">
-        <Link to="/" className="back-link"><BackIcon size={18} />My courses</Link>
+        <Link to="/courses" className="back-link"><BackIcon size={18} />My courses</Link>
         <div className="course-code">{course.code}</div>
         <h1 className="course-title">{course.title}</h1>
         <div className="pills">
@@ -36,6 +36,12 @@ export default function CoursePage() {
       </header>
 
       <div className="pad">
+        <div className="stats course-stats">
+          <div className="stat"><b>{s.answered}</b><span>answered</span></div>
+          <div className="stat"><b className="teal">{s.checked ? `${pct(s.correct, s.checked)}%` : '–'}</b><span>accuracy</span></div>
+          <Link to={`/c/${course.id}/set/mistakes`} className="stat stat-link"><b className="amber">{s.wrong}</b><span>to review</span></Link>
+        </div>
+
         <nav className="tools" aria-label="Study tools">
           <Link to={`/c/${course.id}/exam${current ? `?g=${current.id}` : ''}`} className="tool tool-main">
             <b>Exam mode</b><span>Timed T/F + MCQ</span>
