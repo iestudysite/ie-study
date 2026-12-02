@@ -15,6 +15,7 @@ import QuestionSet from './pages/QuestionSet'
 import WeakPoints from './pages/WeakPoints'
 import Search from './pages/Search'
 import Schedule from './pages/Schedule'
+import Calendar from './pages/Calendar'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/c/:courseId" element={<CoursePage />} />
           <Route path="/search" element={<Search />} />
           <Route path="/schedule" element={<Schedule />} />
+          <Route path="/calendar" element={<Calendar />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />

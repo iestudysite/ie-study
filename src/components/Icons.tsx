@@ -39,3 +39,10 @@ export const CalendarIcon = () => (
     <path d="M3 10h18M8 3v4M16 3v4" />
   </svg>
 )
+
+export const TasksIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" {...base}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4M8.5 15.5l2 2 4-4" />
+  </svg>
+)
