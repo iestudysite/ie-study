@@ -1,12 +1,1 @@
-# SPA routes. Listed one by one (not /*) so a missing /assets/* file is a real 404 and never
-# index.html: /assets/* is cached as immutable, and a cached HTML page in place of the CSS
-# left the site unstyled after a deploy. Add new top-level routes here.
-/signin /index.html 200
-/signup /index.html 200
-/complete /index.html 200
-/pending /index.html 200
-/search /index.html 200
-/schedule /index.html 200
-/rep /index.html 200
-/admin /index.html 200
-/c/* /index.html 200
+/* /index.html 200
