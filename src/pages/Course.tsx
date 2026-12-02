@@ -68,7 +68,7 @@ export default function CoursePage() {
           ))}
         </div>
 
-        <div className="stack">
+        <div className="stack cards-grid">
           {course.lectures
             .filter((l) => l.group === current?.id)
             .map((l) => <LectureRow key={l.id} course={course} lecture={l} />)}
@@ -78,7 +78,7 @@ export default function CoursePage() {
           <section className="extra">
             <h2 className="h2">{extra.name}</h2>
             {extra.note && <p className="note">{extra.note}</p>}
-            <div className="stack">
+            <div className="stack cards-grid">
               {course.lectures
                 .filter((l) => l.group === EXTRA_GROUP)
                 .map((l) => <LectureRow key={l.id} course={course} lecture={l} />)}

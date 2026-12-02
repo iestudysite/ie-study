@@ -44,7 +44,7 @@ export default function QuestionSet() {
   const back = setKind === 'topic' ? `/c/${course.id}/weak` : `/c/${course.id}`
 
   return (
-    <main className="page flush">
+    <main className="page flush reading">
       <header className="lec-head">
         <div className="lec-bar">
           <Link to={back} className="icon-btn" aria-label="Back"><BackIcon size={22} /></Link>

@@ -62,7 +62,7 @@ function Setup({ course, onStart }: { course: Course; onStart: (r: Run) => void 
   }
 
   return (
-    <main className="page">
+    <main className="page reading">
       <Link to={`/c/${course.id}`} className="back-link dark"><BackIcon size={18} />{course.code}</Link>
       <h1 className="h1">Exam mode</h1>
       <p className="muted small">
@@ -159,7 +159,7 @@ function Running({ course, run, setRun }: { course: Course; run: Run; setRun: (r
   const lec = course.lectureData[item.lectureId]
 
   return (
-    <main className="page flush">
+    <main className="page flush reading">
       <header className="lec-head">
         <div className="lec-bar">
           <div className="grow">
@@ -252,7 +252,7 @@ function Results({ course, run, onAgain }: { course: Course; run: Run; onAgain: 
     .filter((x) => show === 'all' || x.a !== x.it.q.answer)
 
   return (
-    <main className="page">
+    <main className="page reading">
       <Link to={`/c/${course.id}`} className="back-link dark"><BackIcon size={18} />{course.code}</Link>
       <div className="score card">
         <span className="score-num">{pct(correct, total)}%</span>
