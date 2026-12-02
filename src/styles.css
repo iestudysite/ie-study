@@ -329,7 +329,7 @@ select.input { padding: 0 10px; }
 }
 
 /* ---------- schedule builder ---------- */
-.sched-sub { margin: 4px 0 0; }
+.sched-sub { margin: 4px 0 0; line-height: 1.4; }
 .sched-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .sched-stats .stat b { font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bad-text { color: var(--bad); }

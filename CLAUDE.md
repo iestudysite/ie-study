@@ -24,6 +24,8 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
 
 ## Rules
+- New top-level route? Add it to `public/_redirects` too (SPA routes are listed one by one on
+  purpose; see the comment there).
 - Never commit secrets. `.env.local` holds `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
   and is git-ignored. The `service_role` key and DB password are never used in this repo.
 - Every table has RLS enabled. Security lives in policies, not in the UI.
