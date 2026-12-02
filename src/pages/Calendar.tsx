@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BackIcon, ChevronIcon } from '../components/Icons'
+import { BackIcon, ChevronIcon, TrashIcon } from '../components/Icons'
 import { useProgress } from '../progress'
 import { byCode, countdown, examTime, readSaved, SAVED_ID } from '../schedule'
 import {
@@ -22,7 +22,26 @@ export default function Calendar() {
   const today = todayKey()
 
   // examItems reads the saved schedule; `saved` above re-renders this page when it changes.
-  const items = [...examItems(), ...taskItems(tasks)].sort((a, b) => a.at - b.at)
+  const [only, setOnly] = useState<CalItem['kind'][]>(loadFilter)
+  const setFilter = (next: CalItem['kind'][]) => {
+    setOnly(next)
+    try {
+      localStorage.setItem(FILTER_KEY, JSON.stringify(next))
+    } catch {
+      /* ignore */
+    }
+  }
+  const toggleKind = (k: CalItem['kind']) => setFilter(only.includes(k) ? only.filter((x) => x !== k) : [...only, k])
+  const [undo, setUndo] = useState<Task | null>(null)
+  useEffect(() => {
+    if (!undo) return
+    const t = window.setTimeout(() => setUndo(null), 6000)
+    return () => window.clearTimeout(t)
+  }, [undo])
+
+  const items = [...examItems(), ...taskItems(tasks)]
+    .filter((it) => !only.length || only.includes(it.kind))
+    .sort((a, b) => a.at - b.at)
   const byDay = new Map<string, CalItem[]>()
   for (const it of items) byDay.set(it.date, [...(byDay.get(it.date) ?? []), it])
 
@@ -35,7 +54,7 @@ export default function Calendar() {
 
   useEffect(() => {
     if (draft) document.getElementById('cal-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, [draft === null])
+  }, [draft === null, draft?.id])
 
   const shift = (n: number) => setMonth(({ y, m }) => ({ y: y + Math.floor((m + n) / 12), m: (((m + n) % 12) + 12) % 12 }))
   const goToday = () => {
@@ -67,8 +86,14 @@ export default function Calendar() {
     pick(t.date)
   }
   const remove = (id: string) => {
+    const gone = tasks.find((x) => x.id === id)
     saveTasks(tasks.filter((x) => x.id !== id))
-    setDraft(null)
+    if (draft?.id === id) setDraft(null)
+    if (gone) setUndo(gone)
+  }
+  const restore = () => {
+    if (undo) saveTasks([...tasks.filter((x) => x.id !== undo.id), undo])
+    setUndo(null)
   }
   const toggle = (t: Task) => saveTasks(tasks.map((x) => (x.id === t.id ? cleanTask({ ...x, done: x.done ? undefined : 1 }) : x)))
   const edit = (t: Task) => setDraft({ id: t.id, title: t.title, date: t.date, time: t.time ?? '', course: t.course ?? '', kind: t.kind, done: t.done })
@@ -91,6 +116,14 @@ export default function Calendar() {
         </div>
       )}
 
+      <div className="cal-filter" role="group" aria-label="Show">
+        <button className={`chip${only.length ? '' : ' on'}`} onClick={() => setFilter([])} aria-pressed={!only.length}>All</button>
+        {FILTERS.map((f) => (
+          <button key={f.id} className={`chip k-${f.id}${only.includes(f.id) ? ' on' : ''}`} onClick={() => toggleKind(f.id)} aria-pressed={only.includes(f.id)}>
+            <i className={`dot k-${f.id}`} />{f.label}
+          </button>
+        ))}
+      </div>
       <div className="cal-main">
         <section className="card cal-month" aria-label="Month">
           <div className="cal-head">
@@ -121,13 +154,6 @@ export default function Calendar() {
               )
             })}
           </div>
-          <div className="cal-legend">
-            <span><i className="dot k-exam" />Final exam</span>
-            <span><i className="dot k-assignment" />Assignment</span>
-            <span><i className="dot k-quiz" />Quiz</span>
-            <span><i className="dot k-project" />Project</span>
-            <span><i className="dot k-other" />Other</span>
-          </div>
         </section>
 
         <div className="cal-side">
@@ -147,23 +173,47 @@ export default function Calendar() {
               <h2 className="h2 grow">{parseKey(sel).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
               {!draft && <button className="chip" onClick={() => add(sel)}>+ Add on this day</button>}
             </div>
-            {dayItems.length === 0 && <p className="muted small">Nothing on this day.</p>}
-            {dayItems.map((it) => <Item key={it.key} it={it} now={now} onToggle={toggle} onEdit={edit} />)}
+            {dayItems.length === 0 && <p className="muted small">{only.length ? 'Nothing of the chosen types on this day.' : 'Nothing on this day.'}</p>}
+            {dayItems.map((it) => <Item key={it.key} it={it} now={now} onToggle={toggle} onEdit={edit} onDelete={remove} />)}
           </section>
 
           <section className="stack">
             <h2 className="h2">Coming up</h2>
-            {upcoming.length === 0 && <p className="muted small">Nothing coming up. Add a task with the button above.</p>}
-            {upcoming.map((it) => <Item key={it.key} it={it} now={now} onToggle={toggle} onEdit={edit} onOpen={() => pick(it.date)} showDate />)}
+            {upcoming.length === 0 && <p className="muted small">{only.length ? 'Nothing of the chosen types coming up.' : 'Nothing coming up. Add a task with the button above.'}</p>}
+            {upcoming.map((it) => <Item key={it.key} it={it} now={now} onToggle={toggle} onEdit={edit} onDelete={remove} onOpen={() => pick(it.date)} showDate />)}
           </section>
         </div>
       </div>
+
+      {undo && (
+        <div className="cal-toast" role="status">
+          <span className="grow">Task deleted</span>
+          <button onClick={restore}>Undo</button>
+        </div>
+      )}
     </main>
   )
 }
 
-function Item({ it, now, onToggle, onEdit, onOpen, showDate }: {
-  it: CalItem; now: number; onToggle: (t: Task) => void; onEdit: (t: Task) => void; onOpen?: () => void; showDate?: boolean
+const FILTER_KEY = 'ie-calendar-filter'
+const FILTERS: { id: CalItem['kind']; label: string }[] = [
+  { id: 'exam', label: 'Final exams' },
+  { id: 'assignment', label: 'Assignments' },
+  { id: 'quiz', label: 'Quizzes' },
+  { id: 'project', label: 'Projects' },
+  { id: 'other', label: 'Other' },
+]
+function loadFilter(): CalItem['kind'][] {
+  try {
+    const v = JSON.parse(localStorage.getItem(FILTER_KEY) ?? '[]')
+    return Array.isArray(v) ? v.filter((k) => FILTERS.some((f) => f.id === k)) : []
+  } catch {
+    return []
+  }
+}
+
+function Item({ it, now, onToggle, onEdit, onDelete, onOpen, showDate }: {
+  it: CalItem; now: number; onToggle: (t: Task) => void; onEdit: (t: Task) => void; onDelete: (id: string) => void; onOpen?: () => void; showDate?: boolean
 }) {
   const ms = it.at - now
   const course = it.course ? byCode.get(it.course) : undefined
@@ -189,6 +239,11 @@ function Item({ it, now, onToggle, onEdit, onOpen, showDate }: {
       </button>
       {!it.task?.done && (
         <span className={`cal-left ${ms <= 0 ? 'muted' : ms < 3 * 86400000 ? 'amber' : 'teal'}`}>{ms <= 0 ? 'past' : countdown(ms)}</span>
+      )}
+      {it.task && (
+        <button className="cal-del" onClick={() => onDelete(it.task!.id)} aria-label={`Delete ${it.task.title}`} title="Delete">
+          <TrashIcon />
+        </button>
       )}
     </div>
   )
