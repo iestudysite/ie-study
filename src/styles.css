@@ -401,3 +401,26 @@ select.input { padding: 0 10px; }
 .sched-title { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .sched-val { color: var(--ink); font-size: 14px; }
 .sched-table td .small { font-size: 12px; }
+.sched-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.sched-steps li { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); padding: 4px 10px 4px 4px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.sched-steps li span { width: 22px; height: 22px; border-radius: 11px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.sched-steps li.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+.sched-steps li.on span { background: var(--accent); color: #fff; }
+.link-plain { background: none; border: 0; padding: 0; cursor: pointer; }
+.lvl { font-size: 11px; font-weight: 700; color: var(--purple); background: var(--purple-soft); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.pick { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; min-height: 56px; }
+.pick input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.pick.on { border-color: var(--accent); background: var(--accent-soft); }
+.pick .grow { display: flex; flex-direction: column; gap: 2px; }
+.pick-top { display: flex; align-items: center; gap: 8px; }
+.pick .ar-name { text-align: left; }
+.sched-save.bottom { position: sticky; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+.chip-static { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.combo-grid .combo { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; }
+.mini-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.mini-col { display: flex; flex-direction: column; gap: 2px; }
+.mini-dh { font-size: 11px; color: var(--muted); text-align: center; }
+.mini-body { position: relative; background: var(--soft); border-radius: 6px; }
+.mini-blk { position: absolute; left: 2px; right: 2px; border-radius: 3px; }

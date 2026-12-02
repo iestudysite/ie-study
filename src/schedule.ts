@@ -12,7 +12,8 @@ export interface SchedCourse {
   name: string
   hours: number
   exam: { date: string; day: number; time: string } | null
-  set: 'level5' | 'plan' | 'islamic'
+  /** Level in the IE study plan (4–10), or an elective group. */
+  level: number | 'ie-elective' | 'uni-elective'
   groups: Group[]
 }
 export interface Slot { d: number; s: number; e: number }
@@ -25,11 +26,17 @@ export const extracted = data.extracted
 export const schedCourses = data.courses
 export const byCode = new Map(schedCourses.map((c) => [c.code, c]))
 
-export const SETS: { id: SchedCourse['set']; label: string }[] = [
-  { id: 'level5', label: 'Level 5' },
-  { id: 'plan', label: 'IE plan' },
-  { id: 'islamic', label: 'Islamic studies & Quran' },
-]
+export const levelLabel = (l: SchedCourse['level']) =>
+  l === 'ie-elective' ? 'IE elective' : l === 'uni-elective' ? 'University elective' : `Level ${l}`
+export const shortLevel = (l: SchedCourse['level']) =>
+  l === 'ie-elective' ? 'IE elec.' : l === 'uni-elective' ? 'Uni elec.' : `L${l}`
+/** Courses grouped by plan level, in plan order. */
+export const LEVELS: { level: SchedCourse['level']; courses: SchedCourse[] }[] = []
+for (const c of schedCourses) {
+  const last = LEVELS[LEVELS.length - 1]
+  if (last && last.level === c.level) last.courses.push(c)
+  else LEVELS.push({ level: c.level, courses: [c] })
+}
 
 export const DAYS = ['', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu']
 export const COLORS = ['#0B6E6E', '#4338CA', '#B45309', '#BE185D', '#15803D', '#6B21A8', '#0369A1', '#A16207', '#475569', '#C2410C']
@@ -126,17 +133,26 @@ export interface Filters { start: number; end: number; off: number[]; sort: 'gap
 
 export interface Combo { picks: Pick[]; slots: Slot[]; m: Metrics; tba: boolean }
 
-export const MAX_COMBOS = 3000
+export const MAX_COMBOS = 20000
 
 /** All clash-free schedules for the given courses that meet the filters, best first. */
 export function combos(cs: SchedCourse[], f: Filters): Combo[] {
   const S = f.start * 60
   const E = f.end * 60 + 10
-  const opts = cs.map((c) =>
-    optionsOf(c).filter(
-      (o) => (!f.open || !o.closed) && o.slots.every((x) => x.s >= S && x.e <= E && !f.off.includes(x.d)),
-    ),
-  )
+  // Sections with the same times are the same for clashes: keep one per time pattern
+  // (open sections first) so the search covers real choices, not copies.
+  const opts = cs.map((c) => {
+    const seen = new Set<string>()
+    return optionsOf(c)
+      .filter((o) => (!f.open || !o.closed) && o.slots.every((x) => x.s >= S && x.e <= E && !f.off.includes(x.d)))
+      .sort((a, b) => Number(a.closed) - Number(b.closed))
+      .filter((o) => {
+        const k = o.slots.map((x) => `${x.d}.${x.s}.${x.e}`).sort().join()
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+  })
   const out: Combo[] = []
   const cur: (typeof opts)[number] = []
   const acc: Slot[] = []
