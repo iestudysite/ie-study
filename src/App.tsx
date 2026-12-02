@@ -16,6 +16,7 @@ import WeakPoints from './pages/WeakPoints'
 import Search from './pages/Search'
 import Schedule from './pages/Schedule'
 import Calendar from './pages/Calendar'
+import Courses from './pages/Courses'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/search" element={<Search />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/calendar" element={<Calendar />} />
+          <Route path="/courses" element={<Courses />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
@@ -64,7 +66,7 @@ export function NotFound() {
     <main className="page narrow">
       <h1 className="h1">Page not found</h1>
       <p className="muted">This page does not exist.</p>
-      <Link to="/" className="btn btn-primary">Go to my courses</Link>
+      <Link to="/" className="btn btn-primary">Go to home</Link>
     </main>
   )
 }

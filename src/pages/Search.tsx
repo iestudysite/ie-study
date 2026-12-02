@@ -13,7 +13,7 @@ export default function Search() {
 
   return (
     <main className="page reading">
-      <Link to="/" className="back-link dark"><BackIcon size={18} />My courses</Link>
+      <Link to="/" className="back-link dark"><BackIcon size={18} />Home</Link>
       <h1 className="h1">Search</h1>
       <input
         className="input"
