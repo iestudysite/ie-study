@@ -16,18 +16,21 @@ interface Comment { id: string; stars: number; comment: string; created_on: stri
 
 const MAX_COMMENT = 500
 
-// courses of the study plan (elective slots left out)
-const COURSES: Target[] = ALL_PLAN.filter((c) => !c.slot).map((c) => ({
-  kind: 'course',
-  id: c.code,
-  title: c.code,
-  sub: c.title,
-}))
+// courses of level 5 and above in the study plan (elective slots left out), plus this term's IE electives
+const COURSES: Target[] = [
+  ...ALL_PLAN.filter((c) => !c.slot && c.level >= 5).map((c) => ({ kind: 'course' as const, id: c.code, title: c.code, sub: c.title })),
+  ...schedCourses
+    .filter((c) => c.level === 'ie-elective')
+    .map((c) => ({ kind: 'course' as const, id: c.code, title: c.code, sub: `IE elective · ${c.name}`, })),
+]
 
-// instructors teaching IE-plan sections this term (names as written on Edugate)
+/** Only courses of level 5 and above (and IE electives) are rateable. */
+const rateable = (l: (typeof schedCourses)[number]['level']) => l === 'ie-elective' || (typeof l === 'number' && l >= 5)
+
+// instructors teaching level 5+ sections this term (names as written on Edugate)
 const INSTRUCTORS: Target[] = (() => {
   const m = new Map<string, Set<string>>()
-  for (const c of schedCourses)
+  for (const c of schedCourses.filter((x) => rateable(x.level)))
     for (const g of c.groups)
       for (const s of [g.lecture, ...g.tutorials, ...g.labs])
         if (s.instructor) m.set(s.instructor, (m.get(s.instructor) ?? new Set()).add(c.code))
