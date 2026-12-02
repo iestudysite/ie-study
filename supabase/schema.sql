@@ -132,3 +132,5 @@ insert into public.levels (id, name) values (5, 'Level 5'), (6, 'Level 6'), (7, 
 -- After your own first sign-up, make yourself admin in the SQL editor:
 --   update public.profiles set role = 'admin', status = 'approved' where email = '<your email>';
 -- (the guard trigger allows this because the SQL editor has no signed-in user)
+
+-- Announcements and ratings: run supabase/upgrade-announcements-ratings.sql after this file.

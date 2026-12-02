@@ -13,6 +13,14 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap"
     />
     <title>IE Study</title>
+    <script>
+      // apply the saved theme before the first paint (see src/theme.ts)
+      try {
+        var t = localStorage.getItem('ie-study:theme')
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

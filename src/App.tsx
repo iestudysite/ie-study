@@ -17,6 +17,11 @@ import Search from './pages/Search'
 import Schedule from './pages/Schedule'
 import Calendar from './pages/Calendar'
 import Courses from './pages/Courses'
+import Gpa from './pages/Gpa'
+import Plan from './pages/Plan'
+import Announcements from './pages/Announcements'
+import Ratings from './pages/Ratings'
+import Settings from './pages/Settings'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -44,6 +49,11 @@ export default function App() {
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/gpa" element={<Gpa />} />
+          <Route path="/plan" element={<Plan />} />
+          <Route path="/news" element={<Announcements />} />
+          <Route path="/ratings" element={<Ratings />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
@@ -57,6 +67,10 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      <footer className="site-footer">
+        <div>Notes and ideas: <a href="tel:0550675103" dir="ltr">0550675103</a></div>
+        <div>Made by <b>ENG Saleh Alrashoud</b></div>
+      </footer>
     </>
   )
 }
