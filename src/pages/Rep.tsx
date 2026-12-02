@@ -76,14 +76,16 @@ export default function Rep() {
         <h2 className="h2">Waiting for approval</h2>
         {rows === null && <p className="muted">Loading…</p>}
         {rows !== null && pending.length === 0 && <div className="empty">Nobody is waiting. New sign-ups show up here.</div>}
-        {pending.map((p) => (
-          <PersonCard key={p.id} p={p}>
-            <div className="row-btns">
-              <button className="btn btn-primary grow" disabled={busy === p.id} onClick={() => decide(p, 'approved')}>Approve</button>
-              <button className="btn btn-outline grow" disabled={busy === p.id} onClick={() => decide(p, 'rejected')}>Reject</button>
-            </div>
-          </PersonCard>
-        ))}
+        <div className="stack cards-grid">
+          {pending.map((p) => (
+            <PersonCard key={p.id} p={p}>
+              <div className="row-btns">
+                <button className="btn btn-primary grow" disabled={busy === p.id} onClick={() => decide(p, 'approved')}>Approve</button>
+                <button className="btn btn-outline grow" disabled={busy === p.id} onClick={() => decide(p, 'rejected')}>Reject</button>
+              </div>
+            </PersonCard>
+          ))}
+        </div>
 
         <div className="admin-note">
           Approve only students you know from your level. The site admin can close any account at any time.
@@ -94,17 +96,19 @@ export default function Rep() {
           <button className={tab === 'rejected' ? 'on' : ''} aria-pressed={tab === 'rejected'} onClick={() => setTab('rejected')}>Rejected ({rejected.length})</button>
         </div>
         {others.length === 0 && <p className="muted small center">None.</p>}
-        {others.map((p) => (
-          <PersonCard key={p.id} p={p} compact>
-            <button
-              className="btn-small"
-              disabled={busy === p.id}
-              onClick={() => decide(p, p.status === 'approved' ? 'rejected' : 'approved')}
-            >
-              {p.status === 'approved' ? 'Remove approval' : 'Approve'}
-            </button>
-          </PersonCard>
-        ))}
+        <div className="stack cards-grid">
+          {others.map((p) => (
+            <PersonCard key={p.id} p={p} compact>
+              <button
+                className="btn-small"
+                disabled={busy === p.id}
+                onClick={() => decide(p, p.status === 'approved' ? 'rejected' : 'approved')}
+              >
+                {p.status === 'approved' ? 'Remove approval' : 'Approve'}
+              </button>
+            </PersonCard>
+          ))}
+        </div>
       </div>
     </main>
   )

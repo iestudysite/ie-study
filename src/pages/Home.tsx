@@ -19,7 +19,7 @@ export default function Home() {
   const lastLecture = lastCourse?.lectureData[last!.lecture]
 
   return (
-    <main className="page">
+    <main className="page home">
       <header className="brand">
         <span className="brand-mark"><LogoIcon /></span>
         <span className="brand-name grow">IE Study</span>
@@ -40,7 +40,7 @@ export default function Home() {
       <OverallStats />
 
       <h2 className="h2">My courses</h2>
-      <div className="stack">
+      <div className="stack cards-grid">
         {courses.map((c, i) => (
           <CourseRow key={c.id} course={c} colors={TINTS[i % TINTS.length]} />
         ))}

@@ -46,14 +46,14 @@ export default function WeakPoints() {
         Your accuracy on True/False and MCQ by topic, weakest first. Tap a topic to practise it.
       </p>
       {tried.length ? (
-        <div className="stack">{tried.map(row)}</div>
+        <div className="stack cards-grid">{tried.map(row)}</div>
       ) : (
         <div className="empty">Answer some True/False or MCQ questions and your weak topics show up here.</div>
       )}
       {untried.length > 0 && (
         <>
           <h2 className="h2">Not tried yet</h2>
-          <div className="stack">{untried.map(row)}</div>
+          <div className="stack cards-grid">{untried.map(row)}</div>
         </>
       )}
     </main>

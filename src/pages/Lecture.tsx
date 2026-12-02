@@ -54,7 +54,7 @@ export default function LecturePage() {
   }
 
   return (
-    <main className="page flush">
+    <main className="page flush reading">
       <header className="lec-head">
         <div className="lec-bar">
           <Link to={`/c/${course.id}?g=${lec.group}`} className="icon-btn" aria-label={`Back to ${course.code}`}>

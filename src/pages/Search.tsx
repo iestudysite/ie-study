@@ -12,7 +12,7 @@ export default function Search() {
   const hits = search(deferred)
 
   return (
-    <main className="page">
+    <main className="page reading">
       <Link to="/" className="back-link dark"><BackIcon size={18} />My courses</Link>
       <h1 className="h1">Search</h1>
       <input

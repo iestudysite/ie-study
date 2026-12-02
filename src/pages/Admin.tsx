@@ -103,20 +103,22 @@ export default function Admin() {
 
         {rows === null && <p className="muted">Loading…</p>}
         {rows !== null && list.length === 0 && <div className="empty">No accounts here.</div>}
-        {list.map((p) => (
-          <PersonCard key={p.id} p={p}>
-            <div className="person-meta">
-              <span className={`pill pill-${p.status}`}>{STATUS_LABELS[p.status]}</span>
-              <span className="pill">{levelName(p.level_id)}</span>
-              {p.role !== 'student' && <span className="pill pill-role">{ROLE_LABELS[p.role]}{p.role === 'rep' && p.rep_level_id ? ` · ${levelName(p.rep_level_id)}` : ''}</span>}
-            </div>
-            {p.id === me?.id ? (
-              <p className="muted small">This is you. Another admin can change your account.</p>
-            ) : (
-              <AccountEditor p={p} levels={levels} onSave={(patch) => update(p.id, patch)} />
-            )}
-          </PersonCard>
-        ))}
+        <div className="stack cards-grid">
+          {list.map((p) => (
+            <PersonCard key={p.id} p={p}>
+              <div className="person-meta">
+                <span className={`pill pill-${p.status}`}>{STATUS_LABELS[p.status]}</span>
+                <span className="pill">{levelName(p.level_id)}</span>
+                {p.role !== 'student' && <span className="pill pill-role">{ROLE_LABELS[p.role]}{p.role === 'rep' && p.rep_level_id ? ` · ${levelName(p.rep_level_id)}` : ''}</span>}
+              </div>
+              {p.id === me?.id ? (
+                <p className="muted small">This is you. Another admin can change your account.</p>
+              ) : (
+                <AccountEditor p={p} levels={levels} onSave={(patch) => update(p.id, patch)} />
+              )}
+            </PersonCard>
+          ))}
+        </div>
 
         <section className="card form">
           <h2 className="h2">New term</h2>
