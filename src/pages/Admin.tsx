@@ -20,7 +20,7 @@ type Filter = Status | 'all' | 'reps'
 
 /** Admin: every account (role, rep level, status), levels and the term start date. */
 export default function Admin() {
-  const { profile: me } = useAuth()
+  const { profile: me, preview } = useAuth()
   const [rows, setRows] = useState<Profile[] | null>(null)
   const [levels, setLevels] = useState<Level[]>([])
   const [term, setTerm] = useState('')
@@ -32,7 +32,9 @@ export default function Admin() {
   const load = useCallback(async () => {
     if (!supabase) return
     const [p, l, s] = await Promise.all([
-      supabase.from('profiles').select(PROFILE_COLS).order('created_at', { ascending: false }),
+      preview
+        ? supabase.rpc('preview_profiles')
+        : supabase.from('profiles').select(PROFILE_COLS).order('created_at', { ascending: false }),
       supabase.from('levels').select('id, name').order('id'),
       supabase.from('settings').select('term_started_at').maybeSingle(),
     ])
@@ -41,7 +43,7 @@ export default function Admin() {
     setRows((p.data as Profile[] | null) ?? [])
     setLevels((l.data as Level[] | null) ?? [])
     setTerm((s.data as { term_started_at: string | null } | null)?.term_started_at ?? '')
-  }, [])
+  }, [preview])
 
   useEffect(() => {
     void load()
@@ -91,6 +93,7 @@ export default function Admin() {
       <div className="pad">
         {error && <p className="form-error" role="alert">{error}</p>}
         {notice && <p className="form-ok" role="status">{notice}</p>}
+        {preview && <p className="admin-note">Preview: emails, mobiles and surnames are hidden, and the buttons do nothing.</p>}
 
         <div className="chips wrap" role="tablist" aria-label="Filter accounts">
           {(['pending', 'approved', 'rejected', 'blocked', 'reps', 'all'] as Filter[]).map((f) => (
@@ -114,7 +117,9 @@ export default function Admin() {
               {p.id === me?.id ? (
                 <p className="muted small">This is you. Another admin can change your account.</p>
               ) : (
-                <AccountEditor p={p} levels={levels} onSave={(patch) => update(p.id, patch)} />
+                <fieldset className="plain-fieldset" disabled={preview}>
+                  <AccountEditor p={p} levels={levels} onSave={(patch) => update(p.id, patch)} />
+                </fieldset>
               )}
             </PersonCard>
           ))}
@@ -126,13 +131,17 @@ export default function Admin() {
             At the start of a term, set its first day. Students who have not updated their level since then are asked to
             do it when they open the site (no new approval needed).
           </p>
+          <fieldset className="plain-fieldset" disabled={preview}>
           <form className="row-btns" onSubmit={saveTerm}>
             <input className="input grow" type="date" aria-label="Term start date" value={term} onChange={(e) => setTerm(e.target.value)} />
             <button className="btn btn-primary">Save</button>
           </form>
+          </fieldset>
         </section>
 
-        <LevelsEditor levels={levels} onChanged={load} onError={setError} />
+        <fieldset className="plain-fieldset" disabled={preview}>
+          <LevelsEditor levels={levels} onChanged={load} onError={setError} />
+        </fieldset>
       </div>
     </main>
   )

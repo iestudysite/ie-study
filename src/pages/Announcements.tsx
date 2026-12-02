@@ -9,14 +9,14 @@ import ConfirmButton from '../components/Confirm'
 
 /** Level announcements: students read; their level rep (and admins) post and delete. */
 export default function Announcements() {
-  const { profile: me } = useAuth()
+  const { profile: me, preview } = useAuth()
   const levels = useLevels()
   const [rows, setRows] = useState<Announcement[] | null>(null)
   const [error, setError] = useState('')
 
   const isAdmin = me?.role === 'admin'
   const repLevel = me?.role === 'rep' ? me.rep_level_id : null
-  const canPost = isAdmin || !!repLevel
+  const canPost = isAdmin || !!repLevel || preview
   const levelName = (id: number | null) => (id === null ? 'All levels' : levels.find((l) => l.id === id)?.name ?? `Level ${id}`)
 
   const load = useCallback(async () => {
@@ -50,7 +50,7 @@ export default function Announcements() {
         </p>
       </div>
 
-      {canPost && <Compose isAdmin={isAdmin} repLevel={repLevel ?? null} levels={levels} levelName={levelName} onPosted={load} />}
+      {canPost && <Compose isAdmin={isAdmin || preview} preview={preview} repLevel={repLevel ?? null} levels={levels} levelName={levelName} onPosted={load} />}
 
       {error && <p className="form-error" role="alert">{error}</p>}
       {rows === null && !error && <p className="muted">Loading…</p>}
@@ -83,12 +83,14 @@ export default function Announcements() {
 
 function Compose({
   isAdmin,
+  preview,
   repLevel,
   levels,
   levelName,
   onPosted,
 }: {
   isAdmin: boolean
+  preview: boolean
   repLevel: number | null
   levels: { id: number; name: string }[]
   levelName: (id: number | null) => string
@@ -138,7 +140,8 @@ function Compose({
       <textarea id="ab" className="input textarea" dir="auto" value={body} maxLength={MAX_BODY} rows={4}
         onChange={(e) => setBody(e.target.value)} />
       {msg && <p className={msg.ok ? 'form-ok' : 'form-error'}>{msg.text}</p>}
-      <button className="btn btn-primary" onClick={post} disabled={busy || !title.trim()}>{busy ? 'Posting…' : 'Post'}</button>
+      {preview && <p className="muted small" style={{ margin: 0 }}>Preview: reps see this form; posting is off.</p>}
+      <button className="btn btn-primary" onClick={post} disabled={busy || !title.trim() || preview}>{busy ? 'Posting…' : 'Post'}</button>
     </section>
   )
 }

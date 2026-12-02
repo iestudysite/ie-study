@@ -11,6 +11,8 @@ interface AuthState {
   profile: Profile | null
   /** true when the profile needs name, mobile and level */
   incomplete: boolean
+  /** Read-only preview account: sees everything, changes nothing (enforced in the database). */
+  preview: boolean
   refresh: () => Promise<void>
   signOut: () => Promise<void>
 }
@@ -25,13 +27,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!supabase)
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
+  const [preview, setPreview] = useState(false)
 
   const loadProfile = useCallback(async (s: Session | null) => {
     if (!supabase || !s) {
       setProfile(null)
+      setPreview(false)
       return
     }
-    const { data } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle()
+    const [{ data }, pv] = await Promise.all([
+      supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle(),
+      supabase.rpc('is_preview'),
+    ])
+    setPreview(pv.data === true) // false when the preview SQL step was not run
     setProfile((data as Profile | null) ?? null)
   }, [])
 
@@ -72,17 +80,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut()
     setSession(null)
     setProfile(null)
+    setPreview(false)
   }, [])
 
   // progress sync runs only for approved accounts (the progress table policy requires it)
-  const syncId = profile?.status === 'approved' ? profile.id : null
+  // the preview account keeps its answers on its own device only (the database refuses its writes)
+  const syncId = profile?.status === 'approved' && !preview ? profile.id : null
   useEffect(() => {
     if (syncId) startSync(syncId)
     else void stopSync()
   }, [syncId])
 
   return (
-    <Ctx.Provider value={{ ready, session, profile, incomplete: isIncomplete(profile), refresh, signOut }}>
+    <Ctx.Provider value={{ ready, session, profile, incomplete: isIncomplete(profile), preview, refresh, signOut }}>
       {children}
     </Ctx.Provider>
   )

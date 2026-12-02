@@ -7,18 +7,25 @@ import { BackIcon } from '../components/Icons'
 
 /** Level representative: approve or reject students of their own level. RLS limits the rows. */
 export default function Rep() {
-  const { profile: me } = useAuth()
+  const { profile: me, preview } = useAuth()
   const levels = useLevels()
   const [rows, setRows] = useState<Profile[] | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [tab, setTab] = useState<'approved' | 'rejected'>('approved')
 
-  const levelId = me?.rep_level_id
+  const [previewLevel, setPreviewLevel] = useState<number | null>(null)
+  const levelId = preview ? (previewLevel ?? me?.level_id ?? null) : me?.rep_level_id
   const levelName = levels.find((l) => l.id === levelId)?.name ?? (levelId ? `Level ${levelId}` : '')
 
   const load = useCallback(async () => {
     if (!supabase || !levelId) return
+    if (preview) {
+      const { data, error } = await supabase.rpc('preview_profiles')
+      if (error) setError(friendlyError(error.message))
+      setRows(((data as Profile[] | null) ?? []).filter((r) => r.level_id === levelId && r.id !== me?.id).reverse())
+      return
+    }
     const { data, error } = await supabase
       .from('profiles')
       .select(PROFILE_COLS)
@@ -27,7 +34,7 @@ export default function Rep() {
       .order('created_at', { ascending: true })
     if (error) setError(friendlyError(error.message))
     setRows((data as Profile[] | null) ?? [])
-  }, [levelId, me?.id])
+  }, [levelId, me?.id, preview])
 
   useEffect(() => {
     void load()
@@ -73,6 +80,14 @@ export default function Rep() {
 
       <div className="pad">
         {error && <p className="form-error" role="alert">{error}</p>}
+        {preview && (
+          <div className="admin-note stack">
+            <span>Preview: this is what a level rep sees. Emails, mobiles and surnames are hidden, and the buttons do nothing.</span>
+            <select className="input" aria-label="Level to look at" value={levelId ?? ''} onChange={(e) => setPreviewLevel(Number(e.target.value))}>
+              {levels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+            </select>
+          </div>
+        )}
         <h2 className="h2">Waiting for approval</h2>
         {rows === null && <p className="muted">Loading…</p>}
         {rows !== null && pending.length === 0 && <div className="empty">Nobody is waiting. New sign-ups show up here.</div>}
@@ -80,8 +95,8 @@ export default function Rep() {
           {pending.map((p) => (
             <PersonCard key={p.id} p={p}>
               <div className="row-btns">
-                <button className="btn btn-primary grow" disabled={busy === p.id} onClick={() => decide(p, 'approved')}>Approve</button>
-                <button className="btn btn-outline grow" disabled={busy === p.id} onClick={() => decide(p, 'rejected')}>Reject</button>
+                <button className="btn btn-primary grow" disabled={busy === p.id || preview} onClick={() => decide(p, 'approved')}>Approve</button>
+                <button className="btn btn-outline grow" disabled={busy === p.id || preview} onClick={() => decide(p, 'rejected')}>Reject</button>
               </div>
             </PersonCard>
           ))}
@@ -101,7 +116,7 @@ export default function Rep() {
             <PersonCard key={p.id} p={p} compact>
               <button
                 className="btn-small"
-                disabled={busy === p.id}
+                disabled={busy === p.id || preview}
                 onClick={() => decide(p, p.status === 'approved' ? 'rejected' : 'approved')}
               >
                 {p.status === 'approved' ? 'Remove approval' : 'Approve'}
