@@ -71,6 +71,17 @@ export function replaceCourse(courseId: string, data: CourseProgress) {
   notify()
 }
 
+/** Forget a course locally without saving (the server row is deleted by sync.ts). */
+export function dropCourse(courseId: string) {
+  cache.set(courseId, {})
+  try {
+    localStorage.removeItem(KEY(courseId))
+  } catch {
+    /* ignore */
+  }
+  notify()
+}
+
 /** Course ids that have progress in the current local scope (or under another prefix). */
 export function localCourses(pfx = prefix): string[] {
   const out: string[] = []

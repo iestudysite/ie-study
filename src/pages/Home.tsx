@@ -5,7 +5,11 @@ import type { Course } from '../types'
 import { byCode, countdown, examStart, readSaved, SAVED_ID, type Pick } from '../schedule'
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
-import { BookIcon, CalendarIcon, ChevronIcon, LogoIcon, SearchIcon, TasksIcon } from '../components/Icons'
+import { BookIcon, CalcIcon, CalendarIcon, ChevronIcon, GearIcon, LogoIcon, MapIcon, MegaphoneIcon, SearchIcon, StarIcon, TasksIcon } from '../components/Icons'
+import { useAuth } from '../auth'
+import { useLatest } from '../announce'
+import { readDone, doneHours, PLAN_ID, PLAN_TOTAL } from '../plan'
+import { GPA_ID, readGpa, termGpa, fmtGpa } from '../gpa'
 import { CAL_ID, examItems, readTasks, taskItems } from '../calendar'
 
 export default function Home() {
@@ -21,15 +25,22 @@ export default function Home() {
     .filter((x) => x.at > now && !x.task?.done)
     .sort((a, b) => a.at - b.at)[0]
 
+  const planHours = doneHours(readDone(useProgress(PLAN_ID) as Record<string, unknown>))
+  const gpa = termGpa(readGpa(useProgress(GPA_ID) as Record<string, unknown>).courses).gpa
+  const gpaMeta = gpa === null ? 'Term and cumulative GPA, and what you need in the final' : `Expected this term: ${fmtGpa(gpa)} / 5`
+
   return (
     <main className="page home">
       <header className="brand">
         <span className="brand-mark"><LogoIcon /></span>
         <span className="brand-name grow">IE Study</span>
         <AccountMenu />
+        <Link to="/settings" className="gear" aria-label="Settings"><GearIcon /></Link>
       </header>
 
       <LevelPrompt />
+
+      <NewsTile />
 
       <Link to="/search" className="search-link">
         <SearchIcon />
@@ -62,7 +73,50 @@ export default function Home() {
         <ChevronIcon />
       </Link>
 
+      <h2 className="h2">Tools</h2>
+      <div className="stack cards-grid">
+        <Link to="/gpa" className="card row-link">
+          <span className="course-badge" style={{ background: '#ECFDF5', color: '#047857' }}><CalcIcon /></span>
+          <span className="grow">
+            <span className="row-title">GPA calculator</span>
+            <span className="row-meta">{gpaMeta}</span>
+          </span>
+          <ChevronIcon />
+        </Link>
+        <Link to="/plan" className="card row-link">
+          <span className="course-badge" style={{ background: '#FFF7ED', color: '#B45309' }}><MapIcon /></span>
+          <span className="grow">
+            <span className="row-title">Study plan</span>
+            <span className="row-meta">{planHours ? `${planHours} of ${PLAN_TOTAL} hours done` : 'Tick what you passed, see what is left'}</span>
+          </span>
+          <ChevronIcon />
+        </Link>
+        <Link to="/ratings" className="card row-link">
+          <span className="course-badge" style={{ background: '#FEF9C3', color: '#A16207' }}><StarIcon /></span>
+          <span className="grow">
+            <span className="row-title">Rate instructors and courses</span>
+            <span className="row-meta">Anonymous ratings from students</span>
+          </span>
+          <ChevronIcon />
+        </Link>
+      </div>
     </main>
+  )
+}
+
+function NewsTile() {
+  const { profile } = useAuth()
+  const { latest, fresh } = useLatest(profile?.id)
+  const canPost = profile?.role === 'admin' || profile?.role === 'rep'
+  return (
+    <Link to="/news" className="card row-link">
+      <span className="course-badge" style={{ background: '#FDF2F8', color: '#BE185D' }}><MegaphoneIcon /></span>
+      <span className="grow">
+        <span className="row-title">Announcements{fresh > 0 && <span className="home-badge">{fresh} new</span>}</span>
+        <span className="row-meta" dir="auto">{latest ? latest.title : canPost ? 'Post news for your level' : 'News from your level rep'}</span>
+      </span>
+      <ChevronIcon />
+    </Link>
   )
 }
 

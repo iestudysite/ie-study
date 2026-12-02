@@ -9,6 +9,7 @@ import {
   LOCAL_PREFIX,
   getProgress,
   localCourses,
+  dropCourse,
   readRaw,
   replaceCourse,
   setScope,
@@ -124,6 +125,26 @@ async function pull(mergeDeviceProgress: boolean) {
   saveDirtyList()
   if (dirty.size) await flush()
   else setState('saved')
+}
+
+/**
+ * Delete saved data rows for good (account and this device), e.g. "Delete my GPA data".
+ * Returns an error message, or null when done.
+ */
+export async function deleteRows(courseIds: string[]): Promise<string | null> {
+  for (const c of courseIds) {
+    dirty.delete(c)
+    dropCourse(c)
+  }
+  if (userId) saveDirtyList()
+  if (!supabase || !userId) return null
+  const { error } = await supabase.from('progress').delete().eq('user_id', userId).in('course_id', courseIds)
+  if (error) {
+    // could not reach the server: save the empty value instead, so the old data cannot come back
+    for (const c of courseIds) markDirty(c)
+    return 'Deleted on this device. It will be removed from your account when you are back online.'
+  }
+  return null
 }
 
 function onVisibility() {

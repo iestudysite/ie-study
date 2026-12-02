@@ -24,6 +24,11 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
 - `/calendar` (`src/calendar.ts`) shows final exams of the saved schedule plus the student's own
   tasks, stored as the `progress` row with `course_id = 'calendar'` (`{ t: Task[] }`).
+- `/gpa` (`src/gpa.ts`, row `course_id = 'gpa'`), `/plan` (`src/plan.ts`, IE plan 1440 H with
+  prerequisites, row `course_id = 'plan'`), `/settings` (theme on device only, resets delete rows).
+- `/news` (table `announcements`) and `/ratings` (table `ratings`, read by others only through
+  `rating_summary()` / `rating_comments()` so writers stay anonymous). SQL:
+  `supabase/upgrade-announcements-ratings.sql`.
 
 ## Rules
 - Do not set a long `immutable` cache on `/assets/*` in `public/_headers`: the SPA fallback can
