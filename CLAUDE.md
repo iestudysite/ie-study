@@ -22,6 +22,8 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   "offered courses" page (IEDN, Riyadh male). Refresh each term. `src/data/instructor-emails.json`
   maps Edugate instructor names to emails from the IE department staff page.
   A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
+- `/calendar` (`src/calendar.ts`) shows final exams of the saved schedule plus the student's own
+  tasks, stored as the `progress` row with `course_id = 'calendar'` (`{ t: Task[] }`).
 
 ## Rules
 - Do not set a long `immutable` cache on `/assets/*` in `public/_headers`: the SPA fallback can

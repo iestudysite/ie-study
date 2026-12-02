@@ -5,7 +5,8 @@ import type { Course } from '../types'
 import { byCode, countdown, examStart, readSaved, SAVED_ID, type Pick } from '../schedule'
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
-import { CalendarIcon, ChevronIcon, LogoIcon, SearchIcon } from '../components/Icons'
+import { CalendarIcon, ChevronIcon, LogoIcon, SearchIcon, TasksIcon } from '../components/Icons'
+import { CAL_ID, examItems, readTasks, taskItems } from '../calendar'
 
 const TINTS = [
   { tint: '#E6F4F3', ink: '#0B6E6E' },
@@ -21,6 +22,11 @@ export default function Home() {
 
   const saved = readSaved(useProgress(SAVED_ID) as Record<string, unknown>)
   const scheduleMeta = saved ? nextExamText(saved.picks) : "Build a clash-free timetable from this term's sections"
+  const tasks = readTasks(useProgress(CAL_ID) as Record<string, unknown>)
+  const now = Date.now()
+  const nextItem = [...examItems(), ...taskItems(tasks)]
+    .filter((x) => x.at > now && !x.task?.done)
+    .sort((a, b) => a.at - b.at)[0]
 
   return (
     <main className="page home">
@@ -42,6 +48,17 @@ export default function Home() {
         <span className="grow">
           <span className="row-title">{saved ? 'My schedule' : 'Schedule builder'}</span>
           <span className="row-meta">{scheduleMeta}</span>
+        </span>
+        <ChevronIcon />
+      </Link>
+
+      <Link to="/calendar" className="card row-link">
+        <span className="course-badge" style={{ background: '#F3E8FF', color: '#6B21A8' }}><TasksIcon /></span>
+        <span className="grow">
+          <span className="row-title">Calendar</span>
+          <span className="row-meta">
+            {nextItem ? `Next: ${nextItem.title} in ${countdown(nextItem.at - now)}` : 'Your exams plus your own assignments and quizzes'}
+          </span>
         </span>
         <ChevronIcon />
       </Link>
