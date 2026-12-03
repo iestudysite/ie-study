@@ -1,5 +1,6 @@
 // Supabase client. Uses only the public anon key; all security is in RLS policies.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { authStorage } from './authStorage'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -8,7 +9,7 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 export const supabase: SupabaseClient | null =
   url && key
     ? createClient(url, key, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: authStorage },
       })
     : null
 

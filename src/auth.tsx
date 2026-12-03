@@ -35,10 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setPreview(false)
       return
     }
-    const [{ data }, pv] = await Promise.all([
-      supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle(),
-      supabase.rpc('is_preview'),
-    ])
+    // a network blip must not look like "no profile" (that sends the student to /complete)
+    let res = await supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle()
+    for (let i = 0; res.error && i < 3; i++) {
+      await new Promise((r) => setTimeout(r, 1000 * (i + 1)))
+      res = await supabase.from('profiles').select(PROFILE_COLS).eq('id', s.user.id).maybeSingle()
+    }
+    const data = res.data
+    const pv = await supabase.rpc('is_preview')
     setPreview(pv.data === true) // false when the preview SQL step was not run
     setProfile((data as Profile | null) ?? null)
   }, [])
