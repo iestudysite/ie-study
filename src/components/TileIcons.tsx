@@ -114,3 +114,23 @@ export const GroupsTileIcon = () => (
     </g>
   </Svg>
 )
+
+/** Lightning bolt between two quiz cards: head-to-head challenges. */
+export const ChallengeTileIcon = () => (
+  <Svg>
+    <path d="M17 3L9 17h6l-3 12 11-16h-7l4-10z" {...soft} />
+    <g {...line}>
+      <rect x="2.5" y="8" width="9" height="13" rx="2" transform="rotate(-10 7 14.5)" />
+      <rect x="20.5" y="8" width="9" height="13" rx="2" transform="rotate(10 25 14.5)" />
+      <path d="M17.5 4L11 16h5.5L14 27l8-13h-5.5l3-10z" />
+    </g>
+  </Svg>
+)
+
+/** Bell for the notifications button. */
+export const BellIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...line} strokeWidth={2}>
+    <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" />
+    <path d="M10 20.5a2 2 0 0 0 4 0" />
+  </svg>
+)

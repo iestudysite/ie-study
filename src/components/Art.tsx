@@ -74,3 +74,21 @@ export function ExamArt() {
     </svg>
   )
 }
+
+/** Challenges hero: two speech-bubble shields facing off with a lightning bolt between them. */
+export function ChallengeArt() {
+  return (
+    <svg className="ch-art" viewBox="0 0 120 96" aria-hidden="true">
+      <circle cx="60" cy="48" r="40" fill="#e2b65a" opacity=".14" />
+      <g className="ch-art-l">
+        <path d="M14 26h34a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H30l-10 9v-9h-6a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#1f3d70" stroke="#f3dca6" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M22 42l5 5 9-10" fill="none" stroke="#f3dca6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <g className="ch-art-r">
+        <path d="M106 26H72a6 6 0 0 0-6 6v20a6 6 0 0 0 6 6h18l10 9v-9h6a6 6 0 0 0 6-6V32a6 6 0 0 0-6-6z" fill="#e2b65a" stroke="#13254b" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M82 37v10M82 52v.5M92 37v10M92 52v.5" stroke="#13254b" strokeWidth="3" strokeLinecap="round" />
+      </g>
+      <path className="ch-art-bolt" d="M63 10L52 44h9l-5 30 16-38h-10l6-26z" fill="#f3dca6" stroke="#13254b" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+  )
+}

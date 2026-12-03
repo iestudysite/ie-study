@@ -7,7 +7,7 @@ import { byCode, countdown, examStart, examTime, readSaved, SAVED_ID, type Pick 
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
 import { GearIcon, LogoIcon, SearchIcon } from '../components/Icons'
-import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon, GroupsTileIcon } from '../components/TileIcons'
+import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon, GroupsTileIcon, ChallengeTileIcon, BellIcon } from '../components/TileIcons'
 import { ExamArt, HeroArt } from '../components/Art'
 import { useAuth } from '../auth'
 import { useLatest } from '../announce'
@@ -16,6 +16,7 @@ import { GPA_ID, readGpa, termGpa, fmtGpa } from '../gpa'
 import { CAL_ID, examItems, readTasks, taskItems } from '../calendar'
 import { useCountUp } from '../countUp'
 import { useGroupInbox } from '../groups'
+import { inboxCount, useChallengeStore } from '../challenge'
 
 /** Re-renders every `ms` so countdowns stay current. */
 function useNow(ms = 30000): number {
@@ -42,6 +43,8 @@ export default function Home() {
   const planHours = doneHours(readDone(useProgress(PLAN_ID) as Record<string, unknown>))
   const { profile } = useAuth()
   const inbox = useGroupInbox(profile?.id)
+  const chStore = useChallengeStore()
+  const chInbox = inboxCount(chStore.list, profile?.id ?? '', now)
   const gpa = termGpa(readGpa(useProgress(GPA_ID) as Record<string, unknown>).courses).gpa
 
   const tiles: TileProps[] = [
@@ -75,6 +78,11 @@ export default function Home() {
       meta: inbox ? `${inbox} waiting for your answer` : 'Find teammates',
       badge: inbox || undefined,
     },
+    {
+      to: '/challenge', tone: 'coral', icon: <ChallengeTileIcon />, title: 'Challenge',
+      meta: chInbox ? `${chInbox} waiting for you` : '1 v 1 quiz with a classmate',
+      badge: chInbox || undefined,
+    },
   ]
 
   return (
@@ -85,6 +93,10 @@ export default function Home() {
           <span className="brand-mark"><LogoIcon /></span>
           <span className="brand-name grow">IE Study</span>
           <AccountMenu />
+          <Link to="/challenge" className={`gear bell${chInbox ? ' has' : ''}`} aria-label={chInbox ? `Challenges: ${chInbox} waiting` : 'Challenges'}>
+            <BellIcon />
+            {chInbox > 0 && <span className="bell-badge">{chInbox}</span>}
+          </Link>
           <Link to="/settings" className="gear" aria-label="Settings"><GearIcon /></Link>
         </header>
 
@@ -251,7 +263,7 @@ function NextExam({ picks, now }: { picks: Record<string, Pick> | undefined; now
 
 interface TileProps {
   to: string
-  tone: 'navy' | 'sand' | 'sky' | 'green' | 'rose' | 'amber' | 'violet'
+  tone: 'navy' | 'sand' | 'sky' | 'green' | 'rose' | 'amber' | 'violet' | 'coral'
   icon: ReactNode
   title: string
   meta: string

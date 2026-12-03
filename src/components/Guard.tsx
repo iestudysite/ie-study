@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { supabase, type Role } from '../supabase'
 import HelpBot from './HelpBot'
+import ChallengeHub from './ChallengeHub'
 
 export function Loading() {
   return (
@@ -49,12 +50,14 @@ export function RequireApproved() {
         <div className="preview-banner" role="status">Preview mode: you can open every page, but nothing can be changed.</div>
         <Outlet />
         <HelpBot />
+        <ChallengeHub />
       </>
     )
   return (
     <>
       <Outlet />
       <HelpBot />
+      <ChallengeHub />
     </>
   )
 }
