@@ -1184,3 +1184,20 @@ body.bot-lock { overflow: hidden; }
 .score-pick input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); cursor: pointer; }
 .score-pick-val { font-size: 14px; color: var(--ink-2); }
 .score-pick-val b { font-family: var(--font-head); font-size: 22px; color: var(--ink); }
+
+/* ---------- study week badge, next lecture, footer ---------- */
+.week-badge { margin-top: 12px; display: flex; flex-direction: column; gap: 3px; background: #ffffff14; border: 1px solid #ffffff1c; border-radius: 14px; padding: 10px 14px; }
+.week-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #c4cee2; }
+.week-big { font-family: var(--font-head); font-size: 24px; line-height: 1.1; letter-spacing: .02em; color: var(--sand-2); }
+.week-big small { font-size: 15px; color: #c4cee2; font-weight: 600; letter-spacing: 0; }
+.week-sub { font-size: 12.5px; color: #d3dbeb; }
+.week-badge .hero-bar { margin-top: 6px; }
+.hero-today b { color: #fff; }
+.hw-col.next:not(.today) .hw-dh { color: var(--sand-2); }
+.hw-blk.is-next { box-shadow: 0 0 0 2px var(--sand-2), 0 0 10px #e2b65a99; z-index: 1; }
+
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.founded-label { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.founded-name { font-family: var(--font-head); font-size: 15px; color: var(--ink); font-weight: 700; }
+.wa-link { margin-top: 6px; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #25d366; color: #fff !important; box-shadow: 0 6px 14px -6px #25d366aa; transition: transform .2s; }
+.wa-link:hover { transform: translateY(-2px) scale(1.06); }
