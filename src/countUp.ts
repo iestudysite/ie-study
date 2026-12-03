@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { motionOn } from './motion'
 
-const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reduced = () => !motionOn()
 
 /** Animates a number from its previous value (0 at first) up to `target`. */
 export function useCountUp(target: number, ms = 900): number {

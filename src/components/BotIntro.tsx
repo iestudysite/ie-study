@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motionOn } from '../motion'
 
 const KEY = 'ie-study:bot-intro'
 const LINES = [
@@ -11,14 +12,14 @@ const LINES = [
 /** Length of the whole intro, must match the bot-tour animation in styles.css. */
 export const INTRO_MS = 20000
 
-/** Should the intro play? Once per browser session, never with reduced motion. */
+/** Should the intro play? Once per browser session, unless animations are off in Settings. */
 export function introWanted(): boolean {
   try {
     if (sessionStorage.getItem(KEY)) return false
   } catch {
     return false
   }
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  return motionOn()
 }
 
 export function markIntroSeen() {
