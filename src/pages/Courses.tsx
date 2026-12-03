@@ -5,10 +5,10 @@ import type { Course } from '../types'
 import { BackIcon } from '../components/Icons'
 
 const TINTS = [
-  { tint: '#E6F4F3', ink: '#0B6E6E' },
-  { tint: '#EEF2FF', ink: '#4338CA' },
-  { tint: '#FFF7ED', ink: '#B45309' },
-  { tint: '#FDF2F8', ink: '#BE185D' },
+  { tint: '#E5ECF7', ink: '#1B3A6B' },
+  { tint: '#FBEFD2', ink: '#8A6413' },
+  { tint: '#E2F1FA', ink: '#1D6FA3' },
+  { tint: '#FBE8EE', ink: '#A3405F' },
 ]
 
 export default function Courses() {

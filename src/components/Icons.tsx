@@ -15,7 +15,7 @@ export const BackIcon = ({ size = 20 }: { size?: number }) => (
 
 export const LogoIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" {...base} stroke="#fff">
-    <path d="M2 9l10-5 10 5-10 5z" />
+    <path d="M2 9l10-5 10 5-10 5z" fill="#e2b65a" stroke="#e2b65a" />
     <path d="M6 11v5c3 2 9 2 12 0v-5" />
   </svg>
 )

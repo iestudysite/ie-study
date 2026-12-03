@@ -8,6 +8,7 @@ import { GPA_ID } from '../gpa'
 import { PLAN_ID } from '../plan'
 import { deleteRows } from '../sync'
 import { setTheme, useTheme, type ThemePref } from '../theme'
+import { setMotion, useMotion } from '../motion'
 import { BackIcon } from '../components/Icons'
 import ConfirmButton from '../components/Confirm'
 
@@ -22,6 +23,7 @@ const THEMES: { id: ThemePref; label: string }[] = [
 
 export default function Settings() {
   const theme = useTheme()
+  const motion = useMotion()
   useProgressVersion()
   const [msg, setMsg] = useState('')
 
@@ -87,6 +89,10 @@ export default function Settings() {
               {t.label}
             </button>
           ))}
+        </div>
+        <div className="seg small" role="radiogroup" aria-label="Animations">
+          <button role="radio" aria-checked={motion} className={motion ? 'on' : ''} onClick={() => setMotion(true)}>Animations on</button>
+          <button role="radio" aria-checked={!motion} className={!motion ? 'on' : ''} onClick={() => setMotion(false)}>Animations off</button>
         </div>
       </section>
 
