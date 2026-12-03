@@ -412,12 +412,20 @@ function NewGroup({ preview, mine, start, taken, run, onDone }: {
   const [title, setTitle] = useState('')
   const [desc, setDesc] = useState('')
   const [size, setSize] = useState(4)
+  const [chat, setChat] = useState('')
   const [busy, setBusy] = useState(false)
   const blocked = taken.has(course)
 
   const create = async () => {
     setBusy(true)
-    const ok = await run(() => supabase!.from('project_groups').insert({ course, title: title.trim(), description: desc.trim(), size }))
+    let id = ''
+    let ok = await run(async () => {
+      const r = await supabase!.from('project_groups').insert({ course, title: title.trim(), description: desc.trim(), size }).select('id').single()
+      id = (r.data as { id: string } | null)?.id ?? ''
+      return r
+    })
+    // the chat link lives in its own table (members only), saved right after the group exists
+    if (ok && id && chat.trim()) ok = await run(() => supabase!.from('project_group_links').upsert({ group_id: id, link: chat.trim() }))
     setBusy(false)
     onDone(ok)
   }
@@ -439,6 +447,9 @@ function NewGroup({ preview, mine, start, taken, run, onDone }: {
         placeholder="Your section, the idea, what kind of teammates you need" onChange={(e) => setDesc(e.target.value)} />
       <span className="label">Group size (members including you)</span>
       <SizePicker value={size} min={2} onChange={setSize} />
+      <label className="label" htmlFor="gl">Group chat link <span className="muted">(optional, only members see it)</span></label>
+      <input id="gl" className="input" dir="ltr" value={chat} maxLength={300} placeholder="https://chat.whatsapp.com/…"
+        onChange={(e) => setChat(e.target.value)} />
       <button className="btn btn-primary" disabled={preview || busy || !course || blocked || !title.trim()} onClick={() => void create()}>
         {busy ? 'Creating…' : 'Create group'}
       </button>
