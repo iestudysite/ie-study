@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { answer, GREETING, SUGGESTIONS, type BotReply } from '../bot'
+import BotIntro, { introWanted } from './BotIntro'
 
 interface Msg extends BotReply { id: number; from: 'me' | 'bot' }
 
@@ -9,6 +10,12 @@ let nextId = 1
 /** Floating help button; opens a chat panel that slides in from the right. Free, runs in the browser. */
 export default function HelpBot() {
   const [open, setOpen] = useState(false)
+  const [intro, setIntro] = useState(introWanted)
+  const [arrived, setArrived] = useState(false)
+  const endIntro = useCallback(() => {
+    setIntro(false)
+    setArrived(true)
+  }, [])
   const [msgs, setMsgs] = useState<Msg[]>(() => [{ id: nextId++, from: 'bot', text: GREETING, chips: SUGGESTIONS }])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
@@ -64,7 +71,7 @@ export default function HelpBot() {
     <>
       <button
         type="button"
-        className={`bot-fab${raised ? ' raised' : ''}${open ? ' hidden' : ''}`}
+        className={`bot-fab${raised ? ' raised' : ''}${open || intro ? ' hidden' : ''}${arrived ? ' arrive' : ''}`}
         onClick={() => setOpen(true)}
         aria-label="المساعد"
         aria-expanded={open}
@@ -74,6 +81,8 @@ export default function HelpBot() {
         <BotIcon />
         <span className="bot-fab-label">مساعد</span>
       </button>
+
+      {intro && !open && <BotIntro onDone={endIntro} onOpen={() => { endIntro(); setOpen(true) }} />}
 
       <div className={open ? 'bot-backdrop show' : 'bot-backdrop'} onClick={() => setOpen(false)} aria-hidden="true" />
 

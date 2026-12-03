@@ -934,3 +934,56 @@ body.bot-lock { overflow: hidden; }
 .grp-bar .input { min-width: 0; }
 .grp-bar .btn { flex: none; }
 .chip:disabled { opacity: .35; }
+/* ---------- help bot: motion intro (once per session, ~20 s, then it becomes the button) ---------- */
+@keyframes bot-tour {
+  0% { transform: translate(140px, -46vh) scale(.55) rotate(12deg); opacity: 0; }
+  6% { transform: translate(-24vw, -52vh) scale(1) rotate(-4deg); opacity: 1; }
+  20% { transform: translate(-50vw, -38vh) scale(1) rotate(3deg); }
+  36% { transform: translate(-32vw, -62vh) scale(1.05) rotate(-3deg); }
+  52% { transform: translate(-58vw, -50vh) scale(1) rotate(2deg); }
+  68% { transform: translate(-40vw, -34vh) scale(1) rotate(-2deg); }
+  84% { transform: translate(-14vw, -44vh) scale(1) rotate(0); opacity: 1; }
+  96% { transform: translate(0, 0) scale(.42) rotate(0); opacity: 1; }
+  100% { transform: translate(0, 0) scale(.42); opacity: 0; }
+}
+@keyframes bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bot-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
+@keyframes bot-blink-eye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes bot-flame { 0%, 100% { transform: scaleY(1); opacity: .9; } 50% { transform: scaleY(.6); opacity: .6; } }
+@keyframes bot-bulb { 0%, 100% { fill: #e2b65a; } 50% { fill: #fff3cf; } }
+@keyframes bot-say { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes bot-arrive { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes bot-pulse-line { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+
+.bot-intro { position: fixed; inset: 0; z-index: 65; pointer-events: none; transition: opacity .35s; }
+.bot-intro.leaving { opacity: 0; }
+.bot-tour { position: absolute; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform-origin: 100% 100%; animation: bot-tour 20s cubic-bezier(.45, 0, .3, 1) both; }
+.bot-hero { pointer-events: auto; position: relative; display: block; border: 0; background: none; padding: 0; animation: bot-bob 2.2s ease-in-out infinite; }
+.robot { width: 112px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 18px #0f1d3a40); }
+.robot-shadow { fill: #0f1d3a; opacity: .18; }
+.robot-flame { fill: #e2b65a; transform-origin: 60px 112px; animation: bot-flame .25s ease-in-out infinite; }
+.robot-bulb { animation: bot-bulb 1.2s ease-in-out infinite; }
+.robot-arm.left { transform-origin: 26px 74px; animation: bot-wave .9s ease-in-out infinite; }
+.robot-eyes { transform-origin: 60px 48px; animation: bot-blink-eye 3.6s infinite; }
+.robot-pulse { stroke-dasharray: 60; animation: bot-pulse-line 1.4s linear infinite; }
+.bot-say {
+  position: absolute; bottom: calc(100% + 8px); left: 0; width: max-content; max-width: 220px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--sand); border-radius: 16px 16px 16px 4px;
+  padding: 8px 12px; font-family: var(--font-ar); font-size: 14px; font-weight: 600; line-height: 1.5; text-align: right;
+  box-shadow: var(--shadow-lift); animation: bot-say .35s cubic-bezier(.3, 1.4, .5, 1) both;
+}
+.bot-skip {
+  pointer-events: auto; position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); border-radius: 999px;
+  padding: 6px 16px; font-family: var(--font-ar); font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+}
+.bot-skip:hover { border-color: var(--sand); color: var(--ink); }
+.bot-fab.arrive { animation: bot-arrive .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+:root[data-theme='dark'] .robot-shadow { fill: #000; opacity: .35; }
+@media (max-width: 480px) {
+  .robot { width: 96px; }
+  .bot-say { max-width: 190px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-intro { display: none; }
+}
