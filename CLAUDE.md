@@ -22,6 +22,8 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   "offered courses" page (IEDN, Riyadh male). Refresh each term. `src/data/instructor-emails.json`
   maps Edugate instructor names to emails from the IE department staff page.
   A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
+- `src/term.ts`: KSU term dates (start, Eid breaks, finals) for the study-week badge on home; refresh
+  with the schedule data each term (source dar.ksu.edu.sa/en/current).
 - `/calendar` (`src/calendar.ts`) shows final exams of the saved schedule plus the student's own
   tasks, stored as the `progress` row with `course_id = 'calendar'` (`{ t: Task[] }`).
 - `/gpa` (`src/gpa.ts`, row `course_id = 'gpa'`), `/plan` (`src/plan.ts`, IE plan 1440 H with
@@ -72,5 +74,5 @@ Fonts: Plus Jakarta Sans (text), Outfit (headings), Readex Pro (Arabic). Thmanya
 its licence forbids hosting the files, so it is not used. Help bot plays a ~23 s motion intro once per browser session (head close-up, then a tour) (`src/components/BotIntro.tsx`).
 Animations ignore the OS reduced-motion flag (Windows sets it when "Animation effects" is off) and
 are switched off in Settings instead (`src/motion.ts`, `:root[data-motion=off]` rules in CSS).
-Home: news ticker, search in the header, greeting hero with the saved week timetable (grows on hover),
+Home: news ticker, search in the header, greeting hero with the saved week timetable, next lecture and study week (grows on hover),
 "Coming up" card with the nearest three exams/tasks, square tiles two per row (`src/pages/Home.tsx`, illustrations in `src/components/Art.tsx`).

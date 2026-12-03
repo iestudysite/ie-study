@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { courses, getCourse, splitShort } from '../content'
-import { countedQuestions, getProgress, loadLast, useProgressVersion, pct, statsFor, useProgress } from '../progress'
+import { loadLast, pct, statsFor, useProgress } from '../progress'
 import type { Course } from '../types'
 import { byCode, COLORS, DAYS, examTime, fmt, piecesOf, readSaved, SAVED_ID, slotsOf, type Pick } from '../schedule'
 import AccountMenu from '../components/AccountMenu'
@@ -15,6 +15,7 @@ import { readDone, doneHours, PLAN_ID, PLAN_TOTAL } from '../plan'
 import { GPA_ID, readGpa, termGpa, fmtGpa } from '../gpa'
 import { CAL_ID, examItems, fmtTime, KINDS, readTasks, taskItems, type CalItem } from '../calendar'
 import { useCountUp } from '../countUp'
+import { studyWeek, TERM, TOTAL_WEEKS } from '../term'
 import { useGroupInbox } from '../groups'
 import { inboxCount, useChallengeStore } from '../challenge'
 
@@ -107,7 +108,7 @@ export default function Home() {
 
         <div className="home-grid">
           <div className="home-main">
-            <Hero planHours={planHours} picks={saved?.picks} now={now} />
+            <Hero picks={saved?.picks} now={now} />
             <ComingUp items={upcoming} hasSchedule={!!saved} now={now} />
             {lastCourse && lastLecture && <ContinueCard course={lastCourse} lectureId={lastLecture.id} />}
           </div>
@@ -168,20 +169,9 @@ function greeting(): string {
   return 'Good evening'
 }
 
-function Hero({ planHours, picks, now }: { planHours: number; picks: Record<string, Pick> | undefined; now: number }) {
+function Hero({ picks, now }: { picks: Record<string, Pick> | undefined; now: number }) {
   const { profile } = useAuth()
-  useProgressVersion()
-  let answered = 0, correct = 0, checked = 0
-  for (const c of courses) {
-    const s = statsFor(countedQuestions(c), getProgress(c.id))
-    answered += s.answered
-    correct += s.correct
-    checked += s.checked
-  }
   const first = (profile?.full_name ?? '').trim().split(/\s+/)[0]
-  const nAnswered = useCountUp(answered)
-  const nAcc = useCountUp(pct(correct, checked))
-  const nHours = useCountUp(planHours)
 
   return (
     <section className="hero" tabIndex={0}>
@@ -189,20 +179,67 @@ function Hero({ planHours, picks, now }: { planHours: number; picks: Record<stri
         <span className="hero-kicker">{greeting()}{first ? ',' : ''}</span>
         <h1 className="hero-name">{first || 'IE student'}</h1>
         <HeroWeek picks={picks} now={now} />
-        <div className="hero-stats">
-          <div><b>{nAnswered}</b><span>answered</span></div>
-          <div><b>{checked ? `${nAcc}%` : '–'}</b><span>correct</span></div>
-          <div><b>{nHours}</b><span>plan hours</span></div>
-        </div>
+        <WeekBadge now={now} />
       </div>
       <HeroArt />
     </section>
   )
 }
 
+const DATE = (t: number) => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Riyadh' })
+
+/** Week of the term, or YET TO START before classes begin. */
+function WeekBadge({ now }: { now: number }) {
+  const w = studyWeek(now)
+  const nWeek = useCountUp(w.state === 'week' ? w.week : 0)
+  let big: ReactNode, sub: string
+  if (w.state === 'before') {
+    big = 'YET TO START'
+    sub = `Classes begin ${DATE(TERM.start)} · in ${w.days} day${w.days === 1 ? '' : 's'}`
+  } else if (w.state === 'week') {
+    big = <>Week {nWeek}<small> / {TOTAL_WEEKS}</small></>
+    sub = `${TOTAL_WEEKS - w.week} teaching week${TOTAL_WEEKS - w.week === 1 ? '' : 's'} left before the finals`
+  } else if (w.state === 'break') {
+    big = 'ON BREAK'
+    sub = `${w.name} · classes resume ${DATE(w.back)}`
+  } else if (w.state === 'finals') {
+    big = 'FINALS'
+    sub = 'Final exams period. Good luck!'
+  } else {
+    big = 'TERM OVER'
+    sub = 'See you next term'
+  }
+  return (
+    <div className="week-badge">
+      <span className="week-label">Study week</span>
+      <b className="week-big">{big}</b>
+      <span className="week-sub">{sub}</span>
+      {w.state === 'week' && <span className="hero-bar"><span style={{ width: `${(w.week / TOTAL_WEEKS) * 100}%` }} /></span>}
+    </div>
+  )
+}
+
 interface Block { code: string; kind: 'lec' | 'tut' | 'lab'; d: number; s: number; e: number; color: string }
 
-/** The saved timetable as a small week grid, with today's classes spelled out. */
+/** Next class from the saved timetable: day/time from now (or from the first day of term). */
+function nextClass(blocks: Block[], now: number): { b: Block; at: number } | null {
+  if (!blocks.length) return null
+  const from = Math.max(now, TERM.start)
+  // Riyadh wall clock
+  const r = new Date(from + 3 * 3600000)
+  const dayStart = from - (r.getUTCHours() * 60 + r.getUTCMinutes()) * 60000 - r.getUTCSeconds() * 1000
+  const mins = r.getUTCHours() * 60 + r.getUTCMinutes()
+  for (let i = 0; i < 8; i++) {
+    const d = ((r.getUTCDay() + i) % 7) + 1 // 1 = Sunday
+    const at0 = dayStart + i * 86400000
+    if (TERM.breaks.some((x) => at0 >= x.from && at0 < x.to)) continue
+    const todays = blocks.filter((b) => b.d === d && (i > 0 || b.s > mins)).sort((a, b) => a.s - b.s)
+    if (todays.length) return { b: todays[0], at: at0 + todays[0].s * 60000 }
+  }
+  return null
+}
+
+/** The saved timetable as a small week grid, with the next lecture spelled out. */
 function HeroWeek({ picks, now }: { picks: Record<string, Pick> | undefined; now: number }) {
   if (!picks || !Object.keys(picks).length) {
     return (
@@ -221,28 +258,30 @@ function HeroWeek({ picks, now }: { picks: Record<string, Pick> | undefined; now
   const date = new Date(now)
   const today = date.getDay() + 1 // 1 = Sunday … 5 = Thursday
   const mins = date.getHours() * 60 + date.getMinutes()
-  const todays = blocks.filter((b) => b.d === today && b.e > mins).sort((a, b) => a.s - b.s)
+  const next = nextClass(blocks, now)
   const START = Math.min(8 * 60, ...blocks.map((b) => b.s))
   const END = Math.max(16 * 60, ...blocks.map((b) => b.e))
   const span = END - START
-  const kindLabel = { lec: '', tut: ' tut', lab: ' lab' }
+  const kindLabel = { lec: 'Lecture', tut: 'Tutorial', lab: 'Lab' }
+  const inDays = next ? Math.floor((next.at - now) / 86400000) : 0
+  const when = next
+    ? inDays >= 7 || now < TERM.start
+      ? `${DATE(next.at)}, ${fmt(next.b.s)}`
+      : `${new Date(next.at).toDateString() === date.toDateString() ? 'Today' : DAYS[next.b.d]} ${fmt(next.b.s)}`
+    : ''
 
   return (
     <Link to="/schedule" className="hero-week" aria-label="My schedule">
       <span className="hero-today">
-        {today >= 1 && today <= 5
-          ? todays.length
-            ? <>Today: {todays.map((b) => `${b.code}${kindLabel[b.kind]} ${fmt(b.s)}`).join(' · ')}</>
-            : 'No more classes today'
-          : 'Weekend, no classes today'}
+        {next ? <>Next {kindLabel[next.b.kind].toLowerCase()}: <b>{next.b.code}</b> · {when}</> : 'No classes with set times'}
       </span>
       <span className="hw-grid">
         {[1, 2, 3, 4, 5].map((d) => (
-          <span key={d} className={`hw-col${d === today ? ' today' : ''}`}>
+          <span key={d} className={`hw-col${d === today ? ' today' : ''}${next && d === next.b.d ? ' next' : ''}`}>
             <span className="hw-dh">{DAYS[d]}</span>
             <span className="hw-body">
               {blocks.filter((b) => b.d === d).map((b, i) => (
-                <span key={i} className="hw-blk" title={`${b.code}${kindLabel[b.kind]} ${fmt(b.s)}–${fmt(b.e)}`}
+                <span key={i} className={`hw-blk${next && b === next.b ? ' is-next' : ''}`} title={`${b.code} ${kindLabel[b.kind]} ${fmt(b.s)}–${fmt(b.e)}`}
                   style={{ top: `${((b.s - START) / span) * 100}%`, height: `${((b.e - b.s) / span) * 100}%`, background: b.color }}>
                   <span>{b.code.replace(/\s+/g, ' ')}</span>
                 </span>
