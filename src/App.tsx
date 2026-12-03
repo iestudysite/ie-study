@@ -23,6 +23,8 @@ import Announcements from './pages/Announcements'
 import Ratings from './pages/Ratings'
 import Settings from './pages/Settings'
 import Groups from './pages/Groups'
+import Challenges, { NewChallenge } from './pages/Challenges'
+import ChallengePlay from './pages/ChallengePlay'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -56,6 +58,9 @@ export default function App() {
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/groups" element={<Groups />} />
+          <Route path="/challenge" element={<Challenges />} />
+          <Route path="/challenge/new" element={<NewChallenge />} />
+          <Route path="/challenge/:id" element={<ChallengePlay />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />

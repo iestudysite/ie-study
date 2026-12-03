@@ -32,6 +32,12 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
 - `/groups` (`src/pages/Groups.tsx`, `src/groups.ts`): course project groups. Owner opens a group, others
   send join requests; students post "looking for a group" and owners invite them. One group per student
   per course. Accepting goes through `accept_group_request()`. SQL: `supabase/upgrade-project-groups.sql`.
+- `/challenge` (`src/pages/Challenges.tsx`, `src/pages/ChallengePlay.tsx`, store `src/challenge.ts`): 1 v 1
+  quiz challenges. The inviter picks course/part/count/seconds/window; both answer the same T/F + MCQ
+  questions before `play_by`; more correct wins, then the faster run. All writes go through RPCs
+  (`create_challenge`, `answer_challenge`, `start_challenge`, `save_challenge`); the answer key and picks
+  are in tables with no client access (`challenge_review()` reveals picks after you play). New invites and
+  results arrive live via Supabase Realtime (toast + home bell). SQL: `supabase/upgrade-challenges.sql`.
 - Help bot (`src/components/HelpBot.tsx`, logic `src/bot.ts`): free, runs in the browser, no AI API.
   Answers in Arabic from `src/data/bot-faq.json` (edit to add Q&A) plus live data: exam dates,
   instructors, prerequisites, question-bank search. Shown on every approved page.
