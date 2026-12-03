@@ -29,6 +29,9 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
 - `/news` (table `announcements`) and `/ratings` (table `ratings`, read by others only through
   `rating_summary()` / `rating_comments()` so writers stay anonymous). SQL:
   `supabase/upgrade-announcements-ratings.sql`.
+- Help bot (`src/components/HelpBot.tsx`, logic `src/bot.ts`): free, runs in the browser, no AI API.
+  Answers in Arabic from `src/data/bot-faq.json` (edit to add Q&A) plus live data: exam dates,
+  instructors, prerequisites, question-bank search. Shown on every approved page.
 - Preview account (`supabase/preview-account.sql`): the email in `settings.preview_email` signs in
   with a password, opens every page incl. Admin/Requests (masked data via `preview_profiles()`),
   and every write is refused by the `*_no_preview` triggers. Client flag: `useAuth().preview`.

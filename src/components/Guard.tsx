@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { supabase, type Role } from '../supabase'
+import HelpBot from './HelpBot'
 
 export function Loading() {
   return (
@@ -33,6 +34,7 @@ export function RequireApproved() {
         <>
           <div className="dev-banner">Dev mode: Supabase not configured, sign-in skipped.</div>
           <Outlet />
+          <HelpBot />
         </>
       )
     return <NotConfigured />
@@ -46,9 +48,15 @@ export function RequireApproved() {
       <>
         <div className="preview-banner" role="status">Preview mode: you can open every page, but nothing can be changed.</div>
         <Outlet />
+        <HelpBot />
       </>
     )
-  return <Outlet />
+  return (
+    <>
+      <Outlet />
+      <HelpBot />
+    </>
+  )
 }
 
 /** Auth pages: need Supabase; hide them from users who are already through. */
