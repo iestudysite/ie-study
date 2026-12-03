@@ -67,7 +67,7 @@ Colours (redesign 2026-12-03): navy #13254B / #1B3A6B and sandy yellow #D9A93F a
 ground #F7F2E6; dark mode is navy ground with sand as the accent (tokens at the top of `src/styles.css`,
 use `--on-accent` for text on accent). Purple #6B21A8 tag for Final questions, amber #B45309 warnings.
 Fonts: Plus Jakarta Sans (text), Outfit (headings), Readex Pro (Arabic). Thmanyah's font was wanted but
-its licence forbids hosting the files, so it is not used. Help bot plays a ~20 s motion intro once per browser session (`src/components/BotIntro.tsx`).
+its licence forbids hosting the files, so it is not used. Help bot plays a ~23 s motion intro once per browser session (head close-up, then a tour) (`src/components/BotIntro.tsx`).
 Animations ignore the OS reduced-motion flag (Windows sets it when "Animation effects" is off) and
 are switched off in Settings instead (`src/motion.ts`, `:root[data-motion=off]` rules in CSS).
 Home: news ticker, greeting hero, next-final

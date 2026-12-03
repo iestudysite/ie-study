@@ -10,7 +10,9 @@ const LINES = [
   'تلقاني هنا تحت يمين، اضغطني بأي وقت',
 ]
 /** Length of the whole intro, must match the bot-tour animation in styles.css. */
-export const INTRO_MS = 20000
+export const INTRO_MS = 23000
+/** The opening close-up of the robot's head; speech bubbles start after it. */
+const CLOSEUP_MS = 4400
 
 /** Should the intro play? Once per browser session, unless animations are off in Settings. */
 export function introWanted(): boolean {
@@ -31,21 +33,29 @@ export function markIntroSeen() {
 }
 
 /**
- * Motion intro: a robot flies in, tours the screen with speech bubbles, then shrinks into the
+ * Motion intro: the robot's head starts in a big close-up, pulls back into the page, tours the screen with speech bubbles, then shrinks into the
  * bottom-right help button. Only the robot and the skip button take clicks; the page stays usable.
  */
 export default function BotIntro({ onDone, onOpen }: { onDone: () => void; onOpen: () => void }) {
-  const [line, setLine] = useState(0)
+  const [line, setLine] = useState(-1)
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
     markIntroSeen()
-    const step = (INTRO_MS - 4000) / LINES.length
-    const t = window.setInterval(() => setLine((l) => (l < 0 ? l : Math.min(LINES.length - 1, l + 1))), step)
+    const step = (INTRO_MS - CLOSEUP_MS - 4000) / LINES.length
+    let t: number | undefined
+    const first = window.setTimeout(() => {
+      setLine(0)
+      t = window.setInterval(() => setLine((l) => (l < 0 ? l : Math.min(LINES.length - 1, l + 1))), step)
+    }, CLOSEUP_MS)
     const end = window.setTimeout(onDone, INTRO_MS)
     // hide the bubble before the robot shrinks into the button
-    const quiet = window.setTimeout(() => setLine(-1), INTRO_MS - 3600)
+    const quiet = window.setTimeout(() => {
+      window.clearInterval(t)
+      setLine(-1)
+    }, INTRO_MS - 3600)
     return () => {
+      window.clearTimeout(first)
       window.clearTimeout(quiet)
       window.clearInterval(t)
       window.clearTimeout(end)

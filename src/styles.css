@@ -930,18 +930,25 @@ body.bot-lock { overflow: hidden; }
 .grp-bar .input { min-width: 0; }
 .grp-bar .btn { flex: none; }
 .chip:disabled { opacity: .35; }
-/* ---------- help bot: motion intro (once per session, ~20 s, then it becomes the button) ---------- */
+/* ---------- help bot: motion intro (once per session, ~23 s, then it becomes the button) ---------- */
 @keyframes bot-tour {
-  0% { transform: translate(140px, -46vh) scale(.55) rotate(12deg); opacity: 0; }
-  6% { transform: translate(-24vw, -52vh) scale(1) rotate(-4deg); opacity: 1; }
-  20% { transform: translate(-50vw, -38vh) scale(1) rotate(3deg); }
-  36% { transform: translate(-32vw, -62vh) scale(1.05) rotate(-3deg); }
-  52% { transform: translate(-58vw, -50vh) scale(1) rotate(2deg); }
-  68% { transform: translate(-40vw, -34vh) scale(1) rotate(-2deg); }
-  84% { transform: translate(-14vw, -44vh) scale(1) rotate(0); opacity: 1; }
-  96% { transform: translate(0, 0) scale(.42) rotate(0); opacity: 1; }
+  /* close-up: the head almost touches the screen, peeks up from the bottom and looks around */
+  0% { transform: translate(var(--cx), calc(var(--cy) + 38vh)) scale(var(--cs)) rotate(0); opacity: 1; }
+  5% { transform: translate(var(--cx), var(--cy)) scale(var(--cs)) rotate(0); }
+  9% { transform: translate(var(--cx), var(--cy)) scale(var(--cs)) rotate(-3deg); }
+  12% { transform: translate(var(--cx), var(--cy)) scale(var(--cs)) rotate(3deg); }
+  14% { transform: translate(var(--cx), calc(var(--cy) + 2vh)) scale(calc(var(--cs) * 1.06)) rotate(0); }
+  /* pulls back into the page, then the tour */
+  19% { transform: translate(-24vw, -52vh) scale(1) rotate(-4deg); opacity: 1; }
+  31% { transform: translate(-50vw, -38vh) scale(1) rotate(3deg); }
+  45% { transform: translate(-32vw, -62vh) scale(1.05) rotate(-3deg); }
+  59% { transform: translate(-58vw, -50vh) scale(1) rotate(2deg); }
+  72% { transform: translate(-40vw, -34vh) scale(1) rotate(-2deg); }
+  86% { transform: translate(-14vw, -44vh) scale(1) rotate(0); opacity: 1; }
+  97% { transform: translate(0, 0) scale(.42) rotate(0); opacity: 1; }
   100% { transform: translate(0, 0) scale(.42); opacity: 0; }
 }
+@keyframes bot-vignette { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes bot-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
 @keyframes bot-blink-eye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
@@ -953,9 +960,18 @@ body.bot-lock { overflow: hidden; }
 
 .bot-intro { position: fixed; inset: 0; z-index: 65; pointer-events: none; transition: opacity .35s; }
 .bot-intro.leaving { opacity: 0; }
-.bot-tour { position: absolute; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform-origin: 100% 100%; animation: bot-tour 20s cubic-bezier(.45, 0, .3, 1) both; }
+.bot-tour {
+  --rw: 112px;
+  --cs: 8;
+  /* offsets that put the robot's head (scaled --cs times) in the middle of the screen */
+  --cx: calc(-50vw + 12px + var(--rw) * var(--cs) * .5);
+  --cy: calc(-50vh + 10px + var(--rw) * var(--cs) * .758);
+  position: absolute; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform-origin: 100% 100%;
+  animation: bot-tour 23s cubic-bezier(.45, 0, .3, 1) both;
+}
+.bot-intro::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 30%, #0a142999 100%); animation: bot-vignette 4.4s ease-out both; }
 .bot-hero { pointer-events: auto; position: relative; display: block; border: 0; background: none; padding: 0; animation: bot-bob 2.2s ease-in-out infinite; }
-.robot { width: 112px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 18px #0f1d3a40); }
+.robot { width: var(--rw, 112px); height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 18px #0f1d3a40); }
 .robot-shadow { fill: #0f1d3a; opacity: .18; }
 .robot-flame { fill: #e2b65a; transform-origin: 60px 112px; animation: bot-flame .25s ease-in-out infinite; }
 .robot-bulb { animation: bot-bulb 1.2s ease-in-out infinite; }
@@ -977,7 +993,7 @@ body.bot-lock { overflow: hidden; }
 .bot-fab.arrive { animation: bot-arrive .5s cubic-bezier(.3, 1.4, .5, 1) both; }
 :root[data-theme='dark'] .robot-shadow { fill: #000; opacity: .35; }
 @media (max-width: 480px) {
-  .robot { width: 96px; }
+  .bot-tour { --rw: 96px; --cs: 5; }
   .bot-say { max-width: 190px; font-size: 13px; }
 }
 :root[data-motion='off'] .bot-intro { display: none; }
