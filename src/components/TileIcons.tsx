@@ -98,3 +98,19 @@ export const NewsIcon = () => (
     <path d="M17 9a4 4 0 0 1 0 6M8 14l1 5h2" />
   </svg>
 )
+
+/** Three people around a shared task: project groups. */
+export const GroupsTileIcon = () => (
+  <Svg>
+    <circle cx="16" cy="11" r="5" {...soft} />
+    <g {...line}>
+      <circle cx="16" cy="10" r="3.6" />
+      <path d="M9.5 22.5a6.5 6.5 0 0 1 13 0" />
+      <circle cx="7" cy="13" r="2.6" />
+      <path d="M2.5 22a4.6 4.6 0 0 1 6-4.3" />
+      <circle cx="25" cy="13" r="2.6" />
+      <path d="M29.5 22a4.6 4.6 0 0 0-6-4.3" />
+      <path d="M8 27h16" />
+    </g>
+  </Svg>
+)
