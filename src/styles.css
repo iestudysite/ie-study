@@ -750,10 +750,8 @@ body.bot-lock { overflow: hidden; }
   .bot-frame::after { display: none; }
   .bot-inner { margin: 3px; border-radius: 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bot-frame, .bot-frame::after, .bot-fab-ring, .bot-msg, .bot-chip, .bot-typing span { animation: none; }
-  .bot-panel, .bot-panel.open { transition: none; }
-}
+:root[data-motion='off'] .bot-frame, :root[data-motion='off'] .bot-frame::after, :root[data-motion='off'] .bot-fab-ring, :root[data-motion='off'] .bot-msg, :root[data-motion='off'] .bot-chip, :root[data-motion='off'] .bot-typing span { animation: none; }
+:root[data-motion='off'] .bot-panel, :root[data-motion='off'] .bot-panel.open { transition: none; }
 :root[data-theme='dark'] .bot-msg.bot .bot-bubble { background: var(--soft); }
 :root[data-theme='dark'] .bot-link { color: var(--sand-2); }
 :root[data-theme='dark'] .bot-link:hover { color: var(--on-accent); }
@@ -902,11 +900,9 @@ body.bot-lock { overflow: hidden; }
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 66'%3E%3Crect x='6' y='10' width='52' height='48' rx='6' fill='%23e2b65a' fill-opacity='.18' stroke='%235b7bb5' stroke-width='2'/%3E%3Cpath d='M16 24h32M16 33h24M16 42h28' stroke='%235b7bb5' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M24 4h16v10H24z' fill='%23e2b65a'/%3E%3Cg transform='translate(66 44)'%3E%3Ccircle r='13' fill='none' stroke='%23d9a93f' stroke-width='5' stroke-dasharray='4.2 3'/%3E%3Ccircle r='8' fill='%23d9a93f'/%3E%3Ccircle r='3' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page > *, .home-main > *, .pad > *, .tile, .gear-spin, .hero-line, .exam-hand, .ticker-move { animation: none !important; }
-  .ticker-track.moving { overflow-x: auto; }
-  .tile, .row-link, .continue, .next-exam { transition: none; }
-}
+:root[data-motion='off'] .page > *, :root[data-motion='off'] .home-main > *, :root[data-motion='off'] .pad > *, :root[data-motion='off'] .tile, :root[data-motion='off'] .gear-spin, :root[data-motion='off'] .hero-line, :root[data-motion='off'] .exam-hand, :root[data-motion='off'] .ticker-move { animation: none !important; }
+:root[data-motion='off'] .ticker-track.moving { overflow-x: auto; }
+:root[data-motion='off'] .tile, :root[data-motion='off'] .row-link, :root[data-motion='off'] .continue, :root[data-motion='off'] .next-exam { transition: none; }
 
 /* ---------- help bot: motion intro (once per session, ~20 s, then it becomes the button) ---------- */
 @keyframes bot-tour {
@@ -958,6 +954,4 @@ body.bot-lock { overflow: hidden; }
   .robot { width: 96px; }
   .bot-say { max-width: 190px; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bot-intro { display: none; }
-}
+:root[data-motion='off'] .bot-intro { display: none; }

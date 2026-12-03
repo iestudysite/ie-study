@@ -59,5 +59,7 @@ ground #F7F2E6; dark mode is navy ground with sand as the accent (tokens at the 
 use `--on-accent` for text on accent). Purple #6B21A8 tag for Final questions, amber #B45309 warnings.
 Fonts: Plus Jakarta Sans (text), Outfit (headings), Readex Pro (Arabic). Thmanyah's font was wanted but
 its licence forbids hosting the files, so it is not used. Help bot plays a ~20 s motion intro once per browser session (`src/components/BotIntro.tsx`).
+Animations ignore the OS reduced-motion flag (Windows sets it when "Animation effects" is off) and
+are switched off in Settings instead (`src/motion.ts`, `:root[data-motion=off]` rules in CSS).
 Home: news ticker, greeting hero, next-final
 card, square tiles two per row (`src/pages/Home.tsx`, illustrations in `src/components/Art.tsx`).
