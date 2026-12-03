@@ -236,7 +236,7 @@ export default function Groups() {
                 ) : myGroup ? (
                   <span className="muted small">Your {s.course} group is full or closed.</span>
                 ) : (
-                  <span className="muted small">Open a {s.course} group to invite them.</span>
+                  <span className="muted small">Open a group for {s.course} to invite them.</span>
                 )}
               </article>
             )
