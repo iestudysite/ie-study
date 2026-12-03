@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useProgress } from '../progress'
 import {
@@ -16,11 +16,14 @@ import {
 import { deleteRows } from '../sync'
 import { BackIcon } from '../components/Icons'
 import ConfirmButton from '../components/Confirm'
+import GradPlanner from '../components/GradPlanner'
+import { readSaved } from '../planner'
 
-type View = 'all' | 'open' | 'left'
+type View = 'all' | 'open' | 'left' | 'path'
 
 export default function Plan() {
-  const done = readDone(useProgress(PLAN_ID) as Record<string, unknown>)
+  const row = useProgress(PLAN_ID) as Record<string, unknown>
+  const done = useMemo(() => readDone(row), [row])
   const hours = doneHours(done)
   const [view, setView] = useState<View>('all')
 
@@ -61,11 +64,21 @@ export default function Plan() {
         <button className={view === 'open' ? 'on' : ''} onClick={() => setView('open')}>Can take now</button>
         <button className={view === 'left' ? 'on' : ''} onClick={() => setView('left')}>Remaining</button>
       </div>
+      <button className={`gp-cta no-print${view === 'path' ? ' on' : ''}`} onClick={() => setView(view === 'path' ? 'all' : 'path')}>
+        <span className="gp-cta-icon" aria-hidden="true">✦</span>
+        <span className="grow">
+          <b>Plan my way to graduation</b>
+          <span className="small">Remaining courses term by term, fastest order, your limits</span>
+        </span>
+        <span aria-hidden="true">{view === 'path' ? '×' : '→'}</span>
+      </button>
+
+      {view === 'path' && <GradPlanner done={done} saved={readSaved(row)} />}
 
       {view === 'open' && openNow.length === 0 && <div className="empty">Nothing is open right now. Tick the courses you passed first.</div>}
       {view === 'left' && left.length === 0 && <div className="empty">You finished the whole plan. Congratulations!</div>}
 
-      {PLAN.map((lvl) => {
+      {view !== 'path' && PLAN.map((lvl) => {
         const shown = lvl.courses.filter((c) =>
           view === 'all' ? true : view === 'open' ? states.get(c.code)!.state === 'open' : !done.has(c.code),
         )

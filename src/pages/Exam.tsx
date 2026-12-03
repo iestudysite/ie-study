@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { trackExam } from '../analytics'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { EXTRA_GROUP, getCourse, splitShort } from '../content'
 import { loadArabic, pct, setEntry } from '../progress'
@@ -58,6 +59,7 @@ function Setup({ course, onStart }: { course: Course; onStart: (r: Run) => void 
 
   const start = () => {
     const items = pickExam(pool, n)
+    trackExam(course.id)
     onStart({ items, answers: items.map(() => undefined), seconds: perQ * items.length, startedAt: Date.now() })
   }
 

@@ -7,7 +7,7 @@ import { byCode, COLORS, DAYS, examTime, fmt, piecesOf, readSaved, SAVED_ID, slo
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
 import { GearIcon, LogoIcon, SearchIcon } from '../components/Icons'
-import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon, GroupsTileIcon, ChallengeTileIcon, BellIcon } from '../components/TileIcons'
+import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon, GroupsTileIcon, ChallengeTileIcon, BellIcon, DriveTileIcon, DashTileIcon } from '../components/TileIcons'
 import { ExamArt, HeroArt } from '../components/Art'
 import { useAuth } from '../auth'
 import { useLatest } from '../announce'
@@ -86,6 +86,13 @@ export default function Home() {
       meta: chInbox ? `${chInbox} waiting for you` : '1 v 1 quiz with a classmate',
       badge: chInbox || undefined,
     },
+    {
+      to: '/drive', tone: 'sky', icon: <DriveTileIcon />, title: 'Drive',
+      meta: 'IE shared files · coming soon',
+    },
+    ...(profile?.role === 'admin'
+      ? [{ to: '/admin/stats', tone: 'navy' as const, icon: <DashTileIcon />, title: 'Dashboard', meta: 'Visits, time, quizzes (admin)' }]
+      : []),
   ]
 
   return (

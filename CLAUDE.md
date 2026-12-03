@@ -27,7 +27,9 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
 - `/calendar` (`src/calendar.ts`) shows final exams of the saved schedule plus the student's own
   tasks, stored as the `progress` row with `course_id = 'calendar'` (`{ t: Task[] }`).
 - `/gpa` (`src/gpa.ts`, row `course_id = 'gpa'`), `/plan` (`src/plan.ts`, IE plan 1440 H with
-  prerequisites, row `course_id = 'plan'`), `/settings` (theme on device only, resets delete rows).
+  prerequisites, row `course_id = 'plan'`; "Plan my way to graduation" = `src/planner.ts` +
+  `src/components/GradPlanner.tsx`, options/pins saved in the same row as `g`; summer terms hold only
+  MATH/GE courses (no IE course runs in summer), max 20 h/term, 8 h in summer), `/settings` (theme on device only, resets delete rows).
 - `/news` (table `announcements`) and `/ratings` (table `ratings`, read by others only through
   `rating_summary()` / `rating_comments()` so writers stay anonymous). SQL:
   `supabase/upgrade-announcements-ratings.sql`, then `supabase/upgrade-ratings-100.sql` (scores 10–100;
@@ -42,6 +44,11 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   (`create_challenge`, `answer_challenge`, `start_challenge`, `save_challenge`); the answer key and picks
   are in tables with no client access (`challenge_review()` reveals picks after you play). New invites and
   results arrive live via Supabase Realtime (toast + home bell). SQL: `supabase/upgrade-challenges.sql`.
+- Analytics + `/admin/stats` (`src/analytics.ts`, `src/pages/AdminStats.tsx`): free, in Supabase table
+  `page_views` written only via `track_view()`/`track_time()`, read only via `admin_stats()` (admins).
+  SQL: `supabase/upgrade-analytics.sql`.
+- `/drive` (`src/pages/Drive.tsx`): "coming soon" until the IE Drive folder owner agrees; later embeds a
+  public shared folder.
 - Help bot (`src/components/HelpBot.tsx`, logic `src/bot.ts`): free, runs in the browser, no AI API.
   Answers in Arabic from `src/data/bot-faq.json` (edit to add Q&A) plus live data: exam dates,
   instructors, prerequisites, question-bank search. Shown on every approved page.
