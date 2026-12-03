@@ -29,6 +29,9 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
 - `/news` (table `announcements`) and `/ratings` (table `ratings`, read by others only through
   `rating_summary()` / `rating_comments()` so writers stay anonymous). SQL:
   `supabase/upgrade-announcements-ratings.sql`.
+- `/groups` (`src/pages/Groups.tsx`, `src/groups.ts`): course project groups. Owner opens a group, others
+  send join requests; students post "looking for a group" and owners invite them. One group per student
+  per course. Accepting goes through `accept_group_request()`. SQL: `supabase/upgrade-project-groups.sql`.
 - Help bot (`src/components/HelpBot.tsx`, logic `src/bot.ts`): free, runs in the browser, no AI API.
   Answers in Arabic from `src/data/bot-faq.json` (edit to add Q&A) plus live data: exam dates,
   instructors, prerequisites, question-bank search. Shown on every approved page.

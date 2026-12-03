@@ -7,7 +7,7 @@ import { byCode, countdown, examStart, examTime, readSaved, SAVED_ID, type Pick 
 import AccountMenu from '../components/AccountMenu'
 import LevelPrompt from '../components/LevelPrompt'
 import { GearIcon, LogoIcon, SearchIcon } from '../components/Icons'
-import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon } from '../components/TileIcons'
+import { CalendarTileIcon, CoursesTileIcon, GpaTileIcon, NewsIcon, PlanTileIcon, RatingsTileIcon, ScheduleTileIcon, GroupsTileIcon } from '../components/TileIcons'
 import { ExamArt, HeroArt } from '../components/Art'
 import { useAuth } from '../auth'
 import { useLatest } from '../announce'
@@ -15,6 +15,7 @@ import { readDone, doneHours, PLAN_ID, PLAN_TOTAL } from '../plan'
 import { GPA_ID, readGpa, termGpa, fmtGpa } from '../gpa'
 import { CAL_ID, examItems, readTasks, taskItems } from '../calendar'
 import { useCountUp } from '../countUp'
+import { useGroupInbox } from '../groups'
 
 /** Re-renders every `ms` so countdowns stay current. */
 function useNow(ms = 30000): number {
@@ -39,6 +40,8 @@ export default function Home() {
     .sort((a, b) => a.at - b.at)[0]
 
   const planHours = doneHours(readDone(useProgress(PLAN_ID) as Record<string, unknown>))
+  const { profile } = useAuth()
+  const inbox = useGroupInbox(profile?.id)
   const gpa = termGpa(readGpa(useProgress(GPA_ID) as Record<string, unknown>).courses).gpa
 
   const tiles: TileProps[] = [
@@ -66,6 +69,11 @@ export default function Home() {
     {
       to: '/ratings', tone: 'amber', icon: <RatingsTileIcon />, title: 'Ratings',
       meta: 'Instructors and courses',
+    },
+    {
+      to: '/groups', tone: 'violet', icon: <GroupsTileIcon />, title: 'Project groups',
+      meta: inbox ? `${inbox} waiting for your answer` : 'Find teammates',
+      badge: inbox || undefined,
     },
   ]
 
@@ -243,18 +251,20 @@ function NextExam({ picks, now }: { picks: Record<string, Pick> | undefined; now
 
 interface TileProps {
   to: string
-  tone: 'navy' | 'sand' | 'sky' | 'green' | 'rose' | 'amber'
+  tone: 'navy' | 'sand' | 'sky' | 'green' | 'rose' | 'amber' | 'violet'
   icon: ReactNode
   title: string
   meta: string
   progress?: number
+  badge?: number
   index?: number
 }
 
-function Tile({ to, tone, icon, title, meta, progress, index = 0 }: TileProps) {
+function Tile({ to, tone, icon, title, meta, progress, badge, index = 0 }: TileProps) {
   return (
     <Link to={to} className={`tile tone-${tone}`} style={{ '--i': index } as CSSProperties}>
       <span className="tile-icon">{icon}</span>
+      {badge !== undefined && <span className="tile-badge">{badge}</span>}
       <span className="tile-text">
         <span className="tile-title">{title}</span>
         <span className="tile-meta" dir="auto">{meta}</span>

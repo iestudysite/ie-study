@@ -22,6 +22,7 @@ import Plan from './pages/Plan'
 import Announcements from './pages/Announcements'
 import Ratings from './pages/Ratings'
 import Settings from './pages/Settings'
+import Groups from './pages/Groups'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/news" element={<Announcements />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/groups" element={<Groups />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
