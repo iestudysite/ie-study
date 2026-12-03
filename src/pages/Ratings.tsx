@@ -16,21 +16,26 @@ interface Comment { id: string; stars: number; comment: string; created_on: stri
 
 const MAX_COMMENT = 500
 
-// courses of level 5 and above in the study plan (elective slots left out), plus this term's IE electives
+/** Scores are out of 100. Ratings saved before the change were 1–5 stars, so those count as ×20. */
+const score = (v: number) => Math.round(v <= 5 ? v * 20 : v)
+
+const isIE = (code: string) => /^IE\s/.test(code)
+
+// IE courses of level 5 and above in the study plan (elective slots left out), plus this term's IE electives
 const COURSES: Target[] = [
-  ...ALL_PLAN.filter((c) => !c.slot && c.level >= 5).map((c) => ({ kind: 'course' as const, id: c.code, title: c.code, sub: c.title })),
+  ...ALL_PLAN.filter((c) => !c.slot && c.level >= 5 && isIE(c.code)).map((c) => ({ kind: 'course' as const, id: c.code, title: c.code, sub: c.title })),
   ...schedCourses
     .filter((c) => c.level === 'ie-elective')
     .map((c) => ({ kind: 'course' as const, id: c.code, title: c.code, sub: `IE elective · ${c.name}`, })),
 ]
 
-/** Only courses of level 5 and above (and IE electives) are rateable. */
-const rateable = (l: (typeof schedCourses)[number]['level']) => l === 'ie-elective' || (typeof l === 'number' && l >= 5)
+/** Only IE courses of level 5 and above (and IE electives) are rateable. */
+const rateable = (c: (typeof schedCourses)[number]) => isIE(c.code) && (c.level === 'ie-elective' || (typeof c.level === 'number' && c.level >= 5))
 
-// instructors teaching level 5+ sections this term (names as written on Edugate)
+// instructors teaching level 5+ IE sections this term (names as written on Edugate)
 const INSTRUCTORS: Target[] = (() => {
   const m = new Map<string, Set<string>>()
-  for (const c of schedCourses.filter((x) => rateable(x.level)))
+  for (const c of schedCourses.filter(rateable))
     for (const g of c.groups)
       for (const s of [g.lecture, ...g.tutorials, ...g.labs])
         if (s.instructor) m.set(s.instructor, (m.get(s.instructor) ?? new Set()).add(c.code))
@@ -110,7 +115,7 @@ export default function Ratings() {
                   <span className="row-meta">{t.sub}</span>
                 </span>
                 <span className="rate-score">
-                  {s ? <><Stars value={Math.round(s.avg_stars)} /><span className="small">{Number(s.avg_stars).toFixed(1)} · {s.n}</span></> : <span className="muted small">No ratings</span>}
+                  {s ? <><Score value={score(Number(s.avg_stars))} /><span className="small muted">{s.n} rating{s.n === 1 ? '' : 's'}</span></> : <span className="muted small">No ratings</span>}
                   {my && <span className="rate-mine">You rated</span>}
                 </span>
               </button>
@@ -125,7 +130,7 @@ export default function Ratings() {
 }
 
 function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target: Target; mine: Mine | null; isAdmin: boolean; preview: boolean; userId: string; onChanged: () => Promise<void> }) {
-  const [stars, setStars] = useState(mine?.stars ?? 0)
+  const [stars, setStars] = useState(mine ? score(mine.stars) : 0)
   const [comment, setComment] = useState(mine?.comment ?? '')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
@@ -149,7 +154,8 @@ function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target:
       .from('ratings')
       .upsert({ user_id: userId, kind: target.kind, target: target.id, stars, comment: comment.trim() }, { onConflict: 'user_id,kind,target' })
     setBusy(false)
-    if (error) return setMsg({ ok: false, text: friendlyError(error.message) })
+    if (error)
+      return setMsg({ ok: false, text: /check/i.test(error.message) ? 'Scores out of 100 need one database step first. Ask the site admin.' : friendlyError(error.message) })
     setMsg({ ok: true, text: 'Saved. Thank you!' })
     await Promise.all([onChanged(), loadComments()])
   }
@@ -174,7 +180,7 @@ function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target:
   return (
     <div className="rate-body">
       <div className="label">{mine ? 'Your rating' : 'Your rating (anonymous)'}</div>
-      <StarPicker value={stars} onChange={setStars} />
+      <ScorePicker value={stars} onChange={setStars} />
       <textarea className="input textarea" dir="auto" rows={3} maxLength={MAX_COMMENT} value={comment}
         placeholder="Optional: what should other students know?" onChange={(e) => setComment(e.target.value)} />
       <div className="row-btns">
@@ -190,7 +196,7 @@ function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target:
       {comments?.map((c) => (
         <div key={c.id} className="rate-comment">
           <div className="ann-top">
-            <Stars value={c.stars} />
+            <Score value={score(c.stars)} />
             <span className="muted small">{c.mine ? 'You · ' : 'Student · '}{c.created_on}</span>
           </div>
           <p className="ann-body" dir="auto">{c.comment}</p>
@@ -201,23 +207,24 @@ function Detail({ target, mine, isAdmin, preview, userId, onChanged }: { target:
   )
 }
 
-function Stars({ value }: { value: number }) {
+function Score({ value }: { value: number }) {
+  const tone = value >= 80 ? 'hi' : value >= 60 ? 'mid' : 'lo'
   return (
-    <span className="stars" aria-label={`${value} of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= value ? 'on' : ''}>★</span>)}
+    <span className={`score100 ${tone}`} aria-label={`${value} out of 100`}>
+      <b>{value}</b><span>/100</span>
     </span>
   )
 }
 
-const STAR_WORDS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
-function StarPicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+const WORDS: [number, string][] = [[90, 'Excellent'], [80, 'Very good'], [65, 'Good'], [50, 'Fair'], [0, 'Poor']]
+function ScorePicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  const shown = value || 70
   return (
-    <div className="star-pick" role="radiogroup" aria-label="Stars">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <button key={i} type="button" role="radio" aria-checked={value === i} aria-label={`${i} star${i > 1 ? 's' : ''}`}
-          className={i <= value ? 'on' : ''} onClick={() => onChange(i)}>★</button>
-      ))}
-      <span className="muted small">{STAR_WORDS[value]}</span>
+    <div className="score-pick">
+      <input type="range" min={10} max={100} step={1} value={shown} aria-label="Score out of 100"
+        onChange={(e) => onChange(+e.target.value)} onClick={() => !value && onChange(shown)}
+        style={{ '--p': `${((shown - 10) / 90) * 100}%` } as React.CSSProperties} className={value ? '' : 'unset'} />
+      <span className="score-pick-val">{value ? <><b>{value}</b>/100 · {WORDS.find(([m]) => value >= m)![1]}</> : <span className="muted small">Slide to pick a score out of 100</span>}</span>
     </div>
   )
 }

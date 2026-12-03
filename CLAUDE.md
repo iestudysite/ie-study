@@ -28,7 +28,9 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   prerequisites, row `course_id = 'plan'`), `/settings` (theme on device only, resets delete rows).
 - `/news` (table `announcements`) and `/ratings` (table `ratings`, read by others only through
   `rating_summary()` / `rating_comments()` so writers stay anonymous). SQL:
-  `supabase/upgrade-announcements-ratings.sql`.
+  `supabase/upgrade-announcements-ratings.sql`, then `supabase/upgrade-ratings-100.sql` (scores 10–100;
+  the `stars` column keeps its name, values ≤5 are old star ratings shown ×20). Only IE courses and
+  instructors of IE sections are rateable.
 - `/groups` (`src/pages/Groups.tsx`, `src/groups.ts`): course project groups. Owner opens a group, others
   send join requests; students post "looking for a group" and owners invite them. One group per student
   per course. Accepting goes through `accept_group_request()`. SQL: `supabase/upgrade-project-groups.sql`.
@@ -70,5 +72,5 @@ Fonts: Plus Jakarta Sans (text), Outfit (headings), Readex Pro (Arabic). Thmanya
 its licence forbids hosting the files, so it is not used. Help bot plays a ~23 s motion intro once per browser session (head close-up, then a tour) (`src/components/BotIntro.tsx`).
 Animations ignore the OS reduced-motion flag (Windows sets it when "Animation effects" is off) and
 are switched off in Settings instead (`src/motion.ts`, `:root[data-motion=off]` rules in CSS).
-Home: news ticker, greeting hero, next-final
-card, square tiles two per row (`src/pages/Home.tsx`, illustrations in `src/components/Art.tsx`).
+Home: news ticker, search in the header, greeting hero with the saved week timetable (grows on hover),
+"Coming up" card with the nearest three exams/tasks, square tiles two per row (`src/pages/Home.tsx`, illustrations in `src/components/Art.tsx`).
