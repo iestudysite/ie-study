@@ -19,7 +19,7 @@ export function applyTheme() {
   const pref = getTheme()
   const dark = pref === 'dark' || (pref === 'system' && !!media?.matches)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1220' : '#0B6E6E')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a1429' : '#13254B')
 }
 
 export function setTheme(t: ThemePref) {

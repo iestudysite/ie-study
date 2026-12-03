@@ -39,7 +39,7 @@ for (const c of schedCourses) {
 }
 
 export const DAYS = ['', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu']
-export const COLORS = ['#0B6E6E', '#4338CA', '#B45309', '#BE185D', '#15803D', '#6B21A8', '#0369A1', '#A16207', '#475569', '#C2410C']
+export const COLORS = ['#1B3A6B', '#4338CA', '#B45309', '#BE185D', '#15803D', '#6B21A8', '#0369A1', '#A16207', '#475569', '#C2410C']
 
 const mins = (t: string) => {
   const [h, m] = t.split(':').map(Number)

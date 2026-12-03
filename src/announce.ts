@@ -39,8 +39,8 @@ export function markSeen(uid: string, iso: string) {
 }
 
 /** Newest announcement for the home tile, and how many are new since the last visit. */
-export function useLatest(uid: string | undefined): { latest: Announcement | null; fresh: number } {
-  const [state, setState] = useState<{ latest: Announcement | null; fresh: number }>({ latest: null, fresh: 0 })
+export function useLatest(uid: string | undefined): { latest: Announcement | null; fresh: number; rows: Announcement[] | null } {
+  const [state, setState] = useState<{ latest: Announcement | null; fresh: number; rows: Announcement[] | null }>({ latest: null, fresh: 0, rows: null })
   useEffect(() => {
     if (!supabase || !uid) return
     let alive = true
@@ -53,7 +53,7 @@ export function useLatest(uid: string | undefined): { latest: Announcement | nul
         if (!alive) return
         const rows = (data as Announcement[] | null) ?? []
         const seen = lastSeen(uid)
-        setState({ latest: rows[0] ?? null, fresh: rows.filter((r) => r.created_at > seen && r.author_id !== uid).length })
+        setState({ rows, latest: rows[0] ?? null, fresh: rows.filter((r) => r.created_at > seen && r.author_id !== uid).length })
       })
     return () => {
       alive = false
