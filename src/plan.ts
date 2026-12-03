@@ -1,7 +1,7 @@
 // IE study plan (Bachelor of Science in Industrial Engineering, KSU, plan 1440 H / 2018, 165 credit hours).
 // Source: engineering.ksu.edu.sa/sites/engineering.ksu.edu.sa/files/imce_images/ie_bsc_plan_0.pdf
-// A student's ticks are saved as the progress row course_id = "plan": { d: string[] }.
-import { setCourseData, type CourseProgress } from './progress'
+// A student's ticks are saved as the progress row course_id = "plan": { d: string[], g?: planner options }.
+import { getProgress, setCourseData, type CourseProgress } from './progress'
 
 export interface PlanCourse {
   code: string
@@ -154,7 +154,12 @@ export function readDone(p: Record<string, unknown>): Set<string> {
 }
 
 export function saveDone(done: Set<string>) {
-  setCourseData(PLAN_ID, { d: [...done] } as unknown as CourseProgress)
+  setCourseData(PLAN_ID, { ...getProgress(PLAN_ID), d: [...done] } as unknown as CourseProgress)
+}
+
+/** Save the graduation planner's options and pinned terms (kept next to the ticks). */
+export function savePlanner(g: unknown) {
+  setCourseData(PLAN_ID, { ...getProgress(PLAN_ID), g } as unknown as CourseProgress)
 }
 
 export function doneHours(done: Set<string>): number {

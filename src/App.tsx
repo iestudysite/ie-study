@@ -25,12 +25,16 @@ import Settings from './pages/Settings'
 import Groups from './pages/Groups'
 import Challenges, { NewChallenge } from './pages/Challenges'
 import ChallengePlay from './pages/ChallengePlay'
+import AdminStats from './pages/AdminStats'
+import Drive from './pages/Drive'
+import { usePageTracking } from './analytics'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  usePageTracking()
   return null
 }
 
@@ -61,6 +65,7 @@ export default function App() {
           <Route path="/challenge" element={<Challenges />} />
           <Route path="/challenge/new" element={<NewChallenge />} />
           <Route path="/challenge/:id" element={<ChallengePlay />} />
+          <Route path="/drive" element={<Drive />} />
           <Route path="/c/:courseId/exam" element={<Exam />} />
           <Route path="/c/:courseId/weak" element={<WeakPoints />} />
           <Route path="/c/:courseId/set/:kind" element={<QuestionSet />} />
@@ -70,6 +75,7 @@ export default function App() {
           </Route>
           <Route element={<RequireRole roles={['admin']} />}>
             <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/stats" element={<AdminStats />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>

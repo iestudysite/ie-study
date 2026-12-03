@@ -134,3 +134,25 @@ export const BellIcon = () => (
     <path d="M10 20.5a2 2 0 0 0 4 0" />
   </svg>
 )
+
+/** Folder with a cloud (Drive). */
+export const DriveTileIcon = () => (
+  <Svg>
+    <path d="M4 9a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" {...soft} />
+    <g {...line}>
+      <path d="M4 9a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M12.5 21.5h7.5a2.5 2.5 0 0 0 .3-5 3.6 3.6 0 0 0-6.9-.8 2.9 2.9 0 0 0-.9 5.8z" />
+    </g>
+  </Svg>
+)
+
+/** Bar chart (admin dashboard). */
+export const DashTileIcon = () => (
+  <Svg>
+    <rect x="5" y="5" width="22" height="22" rx="4" {...soft} />
+    <g {...line}>
+      <path d="M5 27h22" />
+      <path d="M9 23v-6M14 23V10M19 23v-9M24 23V7" />
+    </g>
+  </Svg>
+)
