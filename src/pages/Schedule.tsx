@@ -833,7 +833,7 @@ function PickAlerts({ chosen, picks, savedAt }: { chosen: SchedCourse[]; picks: 
   for (const p of mine) {
     const name = `${p.c.code} ${KIND[p.kind].toLowerCase()} ${p.sec.section}`
     if (p.sec.gone) lines.push(`${name} is no longer listed on Edugate.`)
-    else if (!p.sec.open) lines.push(`${name} is now closed on Edugate.`)
+    else if (!p.sec.open) lines.push(`${name} is now closed (full) on Edugate.`)
   }
   const last = new Map(changed.map((x) => [x.section + x.kind, x]))
   for (const x of last.values()) {

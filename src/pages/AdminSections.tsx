@@ -166,7 +166,7 @@ export default function AdminSections() {
               </details>
             ))}
             <div className="row" style={{ display: 'flex', gap: 8 }}>
-              <button className="btn btn-primary" disabled={saving || preview || stopped} onClick={() => void save()}>
+              <button className="btn btn-primary" disabled={saving || preview || stopped || result.seen === 0} onClick={() => void save()}>
                 {saving ? 'Saving…' : result.changes.length ? 'Save for all students' : 'Save (marks the time as updated)'}
               </button>
               <button className="btn btn-outline" onClick={() => setRun({ state: 'idle' })}>Discard</button>
