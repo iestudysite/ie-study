@@ -40,3 +40,6 @@ export function studyWeek(now: number): StudyWeek {
   for (const w of WEEKS) if (now >= w) week++
   return { state: 'week', week }
 }
+
+/** Section updates from Edugate stop when week 2 of the term starts (also enforced in save_sections()). */
+export const SECTIONS_UNTIL = day('2027-01-17')

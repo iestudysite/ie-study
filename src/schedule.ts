@@ -4,7 +4,14 @@ import emails from './data/instructor-emails.json'
 /** Section data copied from KSU Edugate ("offered courses", guest page). Refresh each term. */
 
 export interface TimeBlock { days: string; start: string; end: string }
-export interface Section { section: string; open: boolean; instructor: string | null; times: TimeBlock[] }
+export interface Section {
+  section: string
+  open: boolean
+  instructor: string | null
+  times: TimeBlock[]
+  /** No longer listed on Edugate (kept so saved picks keep their place). */
+  gone?: boolean
+}
 export interface Group { lecture: Section; tutorials: Section[]; labs: Section[] }
 export interface SchedCourse {
   code: string
