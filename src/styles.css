@@ -1292,3 +1292,33 @@ body.bot-lock { overflow: hidden; }
 .drive-soon-icon svg { width: 40px; height: 40px; }
 .drive-soon-ar { font-family: var(--font-ar); font-size: 22px; font-weight: 600; color: var(--sand-ink); margin: 0; }
 :root[data-theme='dark'] .drive-soon-icon { background: #12304a; color: #7cc3ec; }
+
+/* ---------- schedule: pins, hidden courses, block details ---------- */
+.sched-row.lockable { grid-template-columns: 64px minmax(0, 1fr) 36px; }
+.sched-row .input:disabled { opacity: 1; background: var(--accent-soft); border-color: var(--accent-line); color: var(--ink); }
+.icon-tog { width: 34px; height: 34px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+.icon-tog:hover { border-color: var(--line-2); color: var(--ink); }
+.icon-tog.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.sched-card.is-hidden { opacity: .7; border-style: dashed; }
+.sched-card.is-hidden .btn-small { display: inline-flex; align-items: center; gap: 6px; }
+.btn-small.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; gap: 6px; }
+.chip-static.off { opacity: .75; border-style: dashed; }
+.chip-static.pinned { border-color: var(--accent); }
+.chip-x { background: none; border: 0; padding: 0 0 0 4px; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
+.pin-note { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--ink-2); }
+.pin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.pin-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.pin-chip:hover { border-color: var(--accent); color: var(--accent); }
+.pin-chip .sw { width: 8px; height: 8px; }
+.sched-toast.ok { background: var(--accent); color: var(--on-accent); }
+.blk { cursor: pointer; transition: filter .15s, box-shadow .15s; }
+.blk:hover, .blk.tipped, .blk:focus-visible { filter: brightness(1.12); box-shadow: 0 0 0 2px var(--card), 0 0 0 4px currentColor; z-index: 2; outline: none; }
+.blk-tip { position: fixed; z-index: 40; width: min(290px, calc(100vw - 16px)); background: var(--card); color: var(--ink); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 10px 34px #0f172a33; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; animation: tip-in .14s ease-out; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+:root[data-motion=off] .blk-tip { animation: none; }
+.blk-tip-head { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid; }
+.blk-tip-x { background: none; border: 0; font-size: 20px; line-height: 1; color: var(--muted); padding: 0 2px; }
+.blk-tip-inst { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; }
+.blk-tip-score { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.blk-tip-score .score100 b { font-size: 17px; }
+@media (max-width: 699px) { .wide-only { display: none; } }

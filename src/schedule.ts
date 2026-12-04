@@ -85,6 +85,8 @@ export function piecesOf(c: SchedCourse, p: Pick | undefined) {
   return out
 }
 
+export const PART = { lec: 0, tut: 1, lab: 2 } as const
+
 export const overlaps = (a: Slot[], b: Slot[]) => a.some((x) => b.some((y) => x.d === y.d && x.s < y.e && y.s < x.e))
 
 /** Every lecture/tutorial/lab combination of a course. */
@@ -131,20 +133,35 @@ export function metrics(sl: Slot[]): Metrics {
 
 export interface Filters { start: number; end: number; off: number[]; sort: 'gaps' | 'days' | 'late' | 'early'; open: boolean }
 
+/** Which parts of a course are pinned: lecture, tutorial, lab. Pinning a tutorial or lab pins its lecture too. */
+export type Lock = [boolean, boolean, boolean]
+export interface Pinned { pick: Pick; lock: Lock }
+
+/** Does a course option keep the pinned parts? */
+export const keepsPins = (p: Pick, pin: Pinned | undefined) =>
+  !pin || ((!pin.lock[0] || p[0] === pin.pick[0]) && (!pin.lock[1] || p[1] === pin.pick[1]) && (!pin.lock[2] || p[2] === pin.pick[2]))
+
 export interface Combo { picks: Pick[]; slots: Slot[]; m: Metrics; tba: boolean }
 
 export const MAX_COMBOS = 20000
 
 /** All clash-free schedules for the given courses that meet the filters, best first. */
-export function combos(cs: SchedCourse[], f: Filters): Combo[] {
+export function combos(cs: SchedCourse[], f: Filters, pins: (Pinned | undefined)[] = []): Combo[] {
   const S = f.start * 60
   const E = f.end * 60 + 10
+  const fits = (sl: Slot[]) => sl.every((x) => x.s >= S && x.e <= E && !f.off.includes(x.d))
   // Sections with the same times are the same for clashes: keep one per time pattern
   // (open sections first) so the search covers real choices, not copies.
-  const opts = cs.map((c) => {
+  // Pinned parts are kept as they are; the filters only judge the parts left free.
+  const opts = cs.map((c, ci) => {
     const seen = new Set<string>()
+    const pin = pins[ci]
     return optionsOf(c)
-      .filter((o) => (!f.open || !o.closed) && o.slots.every((x) => x.s >= S && x.e <= E && !f.off.includes(x.d)))
+      .filter((o) => keepsPins(o.pick, pin))
+      .filter((o) => {
+        const free = piecesOf(c, o.pick).filter((x) => !pin?.lock[PART[x.kind]])
+        return (!f.open || free.every((x) => x.sec.open)) && fits(free.flatMap((x) => slotsOf(x.sec)))
+      })
       .sort((a, b) => Number(a.closed) - Number(b.closed))
       .filter((o) => {
         const k = o.slots.map((x) => `${x.d}.${x.s}.${x.e}`).sort().join()
