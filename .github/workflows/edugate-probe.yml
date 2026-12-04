@@ -1,0 +1,19 @@
+name: edugate-probe
+on:
+  push:
+    branches: [claude/project-thread-de4530]
+    paths: [.github/workflows/edugate-probe.yml, scripts/**]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch guest page
+        run: |
+          mkdir out
+          curl -sS -m 40 -c out/jar -D out/headers.txt -o out/index.html -w '%{http_code} %{size_download}\n' \
+            -A 'Mozilla/5.0 (IE-Study schedule sync; once per hour)' \
+            https://edugate.ksu.edu.sa/ksu/ui/guest/timetable/index/scheduleTreeCoursesIndex.faces || true
+          head -40 out/headers.txt || true
+          grep -io 'captcha\|login' out/index.html | sort | uniq -c || true
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: out }
