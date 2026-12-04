@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { friendlyError, supabase } from '../supabase'
 import { setupMissing } from '../announce'
@@ -16,8 +16,7 @@ interface Comment { id: string; stars: number; comment: string; created_on: stri
 
 const MAX_COMMENT = 500
 
-/** Scores are out of 100. Ratings saved before the change were 1–5 stars, so those count as ×20. */
-const score = (v: number) => Math.round(v <= 5 ? v * 20 : v)
+import { score } from '../ratings'
 
 const isIE = (code: string) => /^IE\s/.test(code)
 
@@ -46,8 +45,9 @@ const INSTRUCTORS: Target[] = (() => {
 
 export default function Ratings() {
   const { profile: me, preview } = useAuth()
-  const [kind, setKind] = useState<Kind>('instructor')
-  const [q, setQ] = useState('')
+  const [params] = useSearchParams()
+  const [kind, setKind] = useState<Kind>(params.get('kind') === 'course' ? 'course' : 'instructor')
+  const [q, setQ] = useState(params.get('q') ?? '')
   const [open, setOpen] = useState<string | null>(null)
   const [sum, setSum] = useState<Map<string, Summary>>(new Map())
   const [mine, setMine] = useState<Map<string, Mine>>(new Map())

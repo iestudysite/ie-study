@@ -1,31 +1,57 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { BackIcon } from '../components/Icons'
 import {
-  byCode, COLORS, combos, DAYS, describe, extracted, fmt, MAX_COMBOS, metrics, overlaps,
+  byCode, COLORS, combos, DAYS, describe, extracted, fmt, MAX_COMBOS, metrics, overlaps, optionsOf, keepsPins,
   piecesOf, LEVELS, levelLabel, shortLevel, slotsOf, term, readSaved, SAVED_ID, emailOf, examStart, examTime, countdown,
-  type Filters, type Pick, type SchedCourse, type Section, type Slot,
+  type Filters, type Lock, type Pick, type Pinned, type SchedCourse, type Section, type Slot,
 } from '../schedule'
+import { useRatingSummary } from '../ratings'
+import ConfirmButton from '../components/Confirm'
 import { setCourseData, useProgress, type CourseProgress } from '../progress'
 
 const LS = 'ie-schedule-v1'
 const KIND = { lec: 'Lecture', tut: 'Tutorial', lab: 'Lab' } as const
 
-interface Saved { codes: string[]; sel: Record<string, Pick>; f: Filters }
+interface Saved {
+  codes: string[]
+  sel: Record<string, Pick>
+  f: Filters
+  /** Courses set aside for now: left out of the week, hours, clashes and the schedule list. */
+  hidden: string[]
+  /** Pinned parts per course. */
+  locks: Record<string, Lock>
+}
 
 function load(): Saved {
-  const empty: Saved = { codes: [], sel: {}, f: { start: 8, end: 20, off: [], sort: 'gaps', open: true } }
+  const empty: Saved = { codes: [], sel: {}, f: { start: 8, end: 20, off: [], sort: 'gaps', open: true }, hidden: [], locks: {} }
   try {
     const s = JSON.parse(localStorage.getItem(LS) ?? 'null') as Saved | null
     if (!s) return empty
     const codes = s.codes.filter((c) => byCode.has(c))
-    return { codes, sel: s.sel ?? {}, f: { ...empty.f, ...s.f } }
+    const keep = <T,>(o: Record<string, T> | undefined) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => codes.includes(k)))
+    return { codes, sel: s.sel ?? {}, f: { ...empty.f, ...s.f }, hidden: (s.hidden ?? []).filter((c) => codes.includes(c)), locks: keep(s.locks) }
   } catch {
     return empty
   }
 }
 
-type Busy = Slot & { code: string; ci: number; kind: 'lec' | 'tut' | 'lab'; sec: string }
+type Busy = Slot & { code: string; ci: number; kind: 'lec' | 'tut' | 'lab'; sec: string; x?: Section }
+const NO_LOCK: Lock = [false, false, false]
+const LockIcon = ({ on }: { on: boolean }) => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    {on ? <path d="M8 11V7a4 4 0 0 1 8 0v4" /> : <path d="M8 11V7a4 4 0 0 1 7.5-2" />}
+  </svg>
+)
+const EyeIcon = ({ off }: { off?: boolean }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    {off && <path d="M3 3l18 18" />}
+  </svg>
+)
 
 export default function Schedule() {
   const saved = readSaved(useProgress(SAVED_ID) as Record<string, unknown>)
@@ -42,11 +68,11 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
   const [state, setState] = useState<Saved>(() => {
     const s = load()
     // editing a saved schedule starts from the saved sections
-    return saved ? { ...s, codes: Object.keys(saved), sel: { ...saved } } : s
+    return saved ? { ...s, codes: Object.keys(saved), sel: { ...saved }, hidden: [], locks: {} } : s
   })
-  const { codes, sel, f } = state
+  const { codes, sel, f, hidden, locks } = state
   const [step, setStep] = useState<Step>(saved ? 'edit' : 'pick')
-  const [toast, setToast] = useState('')
+  const [toast, setToast] = useState<{ text: string; ok: boolean } | null>(null)
   const [shown, setShown] = useState(12)
   const timer = useRef<number>(undefined)
 
@@ -55,19 +81,24 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
   }, [state])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
 
-  const say = (m: string) => {
-    setToast(m)
+  const say = (text: string, ok = false) => {
+    setToast({ text, ok })
     window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setToast(''), 4000)
+    timer.current = window.setTimeout(() => setToast(null), 4500)
   }
 
   const chosen = codes.map((c) => byCode.get(c)!)
+  const active = chosen.filter((c) => !hidden.includes(c.code))
   const colorOf = (code: string) => COLORS[codes.indexOf(code) % COLORS.length]
+  const lockOf = (code: string): Lock => locks[code] ?? NO_LOCK
+  const pinOf = (code: string): Pinned | undefined =>
+    locks[code]?.some(Boolean) && sel[code] ? { pick: sel[code], lock: locks[code] } : undefined
+  const pinCount = active.reduce((n, c) => n + lockOf(c.code).filter(Boolean).length * Number(!!sel[c.code]), 0)
 
   const busy = (except?: string, s = sel): Busy[] =>
-    chosen.flatMap((c, ci) =>
+    active.flatMap((c) =>
       c.code === except ? [] : piecesOf(c, s[c.code]).flatMap((p) =>
-        slotsOf(p.sec).map((z) => ({ ...z, code: c.code, ci, kind: p.kind, sec: p.sec.section }))),
+        slotsOf(p.sec).map((z) => ({ ...z, code: c.code, ci: codes.indexOf(c.code), kind: p.kind, sec: p.sec.section, x: p.sec }))),
     )
 
   const clashWith = (slots: Slot[], except: string) => {
@@ -80,7 +111,9 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
       if (s.codes.includes(code)) {
         const sel2 = { ...s.sel }
         delete sel2[code]
-        return { ...s, codes: s.codes.filter((c) => c !== code), sel: sel2 }
+        const locks2 = { ...s.locks }
+        delete locks2[code]
+        return { ...s, codes: s.codes.filter((c) => c !== code), sel: sel2, locks: locks2, hidden: s.hidden.filter((c) => c !== code) }
       }
       return { ...s, codes: [...s.codes, code] }
     })
@@ -108,23 +141,83 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
     setState((s) => ({ ...s, sel: { ...s.sel, [c.code]: p } }))
   }
 
+  /** Pin or unpin one part. Pinning a tutorial or lab pins its lecture; unpinning the lecture frees all. */
+  function togglePart(code: string, i: 0 | 1 | 2) {
+    setState((s) => {
+      const l: Lock = [...(s.locks[code] ?? NO_LOCK)] as Lock
+      if (i === 0) { if (l[0]) { l[0] = l[1] = l[2] = false } else l[0] = true }
+      else { l[i] = !l[i]; if (l[i]) l[0] = true }
+      const locks2 = { ...s.locks, [code]: l }
+      if (!l.some(Boolean)) delete locks2[code]
+      return { ...s, locks: locks2 }
+    })
+  }
+
+  /** Pin every part of a course, or free it if anything is pinned. */
+  function toggleCourse(code: string) {
+    const pick = sel[code]
+    if (!pick) return
+    setState((s) => {
+      const locks2 = { ...s.locks }
+      if (s.locks[code]?.some(Boolean)) delete locks2[code]
+      else locks2[code] = [true, pick[1] >= 0, pick[2] >= 0]
+      return { ...s, locks: locks2 }
+    })
+  }
+
+  /** From a schedule option: pin that course's sections, so the list keeps them. */
+  function pinFrom(code: string, pick: Pick) {
+    setState((s) => ({ ...s, sel: { ...s.sel, [code]: pick }, locks: { ...s.locks, [code]: [true, pick[1] >= 0, pick[2] >= 0] } }))
+    say(`${code} pinned. The list now keeps these sections.`, true)
+  }
+
+  function hide(code: string) {
+    setState((s) => ({ ...s, hidden: [...s.hidden, code] }))
+    say(`${code} is hidden for now. Bring it back any time.`, true)
+  }
+
+  /** Bring a hidden course back. If its sections now clash, move it to the closest free option. */
+  function unhide(c: SchedCourse) {
+    const b = busy(c.code)
+    const p = sel[c.code]
+    const back = (s: Saved, sel2: Record<string, Pick>) => ({ ...s, sel: sel2, hidden: s.hidden.filter((x) => x !== c.code) })
+    if (!p || !overlaps(piecesOf(c, p).flatMap((x) => slotsOf(x.sec)), b)) {
+      setState((s) => back(s, s.sel))
+      return
+    }
+    const pin = pinOf(c.code)
+    const best = optionsOf(c)
+      .filter((o) => keepsPins(o.pick, pin) && !overlaps(o.slots, b))
+      .sort((x, y) => Number(x.pick[0] !== p[0]) - Number(y.pick[0] !== p[0]) || Number(x.closed) - Number(y.closed))[0]
+    if (!best) {
+      setState((s) => back(s, s.sel))
+      say(`${c.code} is back, but every section of it clashes with your other courses.`)
+      return
+    }
+    setState((s) => back(s, { ...s.sel, [c.code]: best.pick }))
+    say(`${c.code} is back. Its old section clashed, so it moved to ${piecesOf(c, best.pick).map((x) => x.sec.section).join(' / ')}.`, true)
+  }
+
   const all = busy()
   const m = metrics(all)
   const hasClash = all.some((x) => all.some((y) => y !== x && y.code !== x.code && y.d === x.d && x.s < y.e && y.s < x.e))
-  const hours = chosen.reduce((n, c) => n + c.hours, 0)
-  const missing = chosen.some((c) => !sel[c.code])
+  const hours = active.reduce((n, c) => n + c.hours, 0)
+  const missing = active.some((c) => !sel[c.code])
 
-  const list = useMemo(() => (step === 'choose' ? combos(chosen, f) : []), [codes.join(), f, step]) // eslint-disable-line react-hooks/exhaustive-deps
+  const pinKey = JSON.stringify(active.map((c) => pinOf(c.code) ?? 0))
+  const list = useMemo(() => (step === 'choose' ? combos(active, f, active.map((c) => pinOf(c.code))) : []), [codes.join(), hidden.join(), pinKey, f, step]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setShown(12) }, [list])
 
   function pickCombo(picks: Pick[]) {
-    setState((s) => ({ ...s, sel: { ...s.sel, ...Object.fromEntries(picks.map((p, j) => [codes[j], p])) } }))
+    setState((s) => ({ ...s, sel: { ...s.sel, ...Object.fromEntries(picks.map((p, j) => [active[j].code, p])) } }))
     setStep('edit')
   }
 
   function save() {
-    const picks = Object.fromEntries(codes.map((c) => [c, sel[c]]))
+    const keep = active.map((c) => c.code)
+    const picks = Object.fromEntries(keep.map((c) => [c, sel[c]]))
     setCourseData(SAVED_ID, { s: { term, savedAt: new Date().toISOString(), picks } } as unknown as CourseProgress)
+    setState((s) => ({ ...s, codes: keep, hidden: [] }))
     onDone()
   }
 
@@ -185,9 +278,25 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
       {step === 'choose' && (
         <>
           <div className="chips wrap">
-            {chosen.map((c) => <span key={c.code} className="chip-static"><span className="sw" style={{ background: colorOf(c.code) }} />{c.code} <span className="lvl">{shortLevel(c.level)}</span></span>)}
+            {chosen.map((c) => {
+              const off = hidden.includes(c.code)
+              const pin = !off && pinOf(c.code)
+              return (
+                <span key={c.code} className={`chip-static${off ? ' off' : ''}${pin ? ' pinned' : ''}`}>
+                  <span className="sw" style={{ background: colorOf(c.code) }} />{c.code} <span className="lvl">{shortLevel(c.level)}</span>
+                  {off && <button className="chip-x" onClick={() => unhide(c)} title="Bring it back">hidden · bring back</button>}
+                  {pin && <button className="chip-x" onClick={() => toggleCourse(c.code)} title="Unpin" aria-label={`Unpin ${c.code}`}><LockIcon on /></button>}
+                </span>
+              )
+            })}
             <button className="link-btn" onClick={() => setStep('pick')}>Change courses</button>
           </div>
+          {pinCount > 0 && (
+            <p className="pin-note small">
+              <LockIcon on /> <span>Showing only schedules that keep your <b>{pinCount}</b> pinned section{pinCount === 1 ? '' : 's'}.</span>
+              <button className="link-btn" onClick={() => setState((s) => ({ ...s, locks: {} }))}>Unpin all</button>
+            </p>
+          )}
           <div className="card sched-filters">
             <label><span className="label">Start from</span>
               <select className="input" value={f.start} onChange={(e) => setF({ start: +e.target.value })}>
@@ -224,14 +333,14 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
             </label>
           </div>
           {list.length === 0 ? (
-            <p className="note">No clash-free schedule for these courses with these settings. Loosen the filters, or change your courses.</p>
+            <p className="note">No clash-free schedule for these courses with these settings. Loosen the filters{pinCount ? ', unpin some sections' : ''}, or change your courses.</p>
           ) : (
             <p className="small"><b>{list.length >= MAX_COMBOS ? `${MAX_COMBOS}+` : list.length}</b> clash-free schedule{list.length === 1 ? '' : 's'}, best first. Pick one; you can change sections after.</p>
           )}
           <div className="combo-grid">
             {list.slice(0, shown).map((o, i) => {
-              const b: Busy[] = o.picks.flatMap((p, j) => piecesOf(chosen[j], p).flatMap((x) =>
-                slotsOf(x.sec).map((z) => ({ ...z, code: chosen[j].code, ci: j, kind: x.kind, sec: x.sec.section }))))
+              const b: Busy[] = o.picks.flatMap((p, j) => piecesOf(active[j], p).flatMap((x) =>
+                slotsOf(x.sec).map((z) => ({ ...z, code: active[j].code, ci: j, kind: x.kind, sec: x.sec.section }))))
               return (
                 <div key={i} className="card combo">
                   <div className="combo-meta">
@@ -242,6 +351,14 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
                     {o.tba && <span className="amber">some times not set</span>}
                   </div>
                   <MiniWeek busy={b} colorOf={colorOf} />
+                  <div className="pin-row">
+                    <span className="muted small">Pin:</span>
+                    {active.map((c, j) => pinOf(c.code) ? null : (
+                      <button key={c.code} className="pin-chip" onClick={() => pinFrom(c.code, o.picks[j])} title={`Keep ${c.code} ${piecesOf(c, o.picks[j]).map((x) => x.sec.section).join(' / ')} and show schedules around it`}>
+                        <span className="sw" style={{ background: colorOf(c.code) }} />{c.code}
+                      </button>
+                    ))}
+                  </div>
                   <button className="btn btn-primary" onClick={() => pickCombo(o.picks)}>Choose this one</button>
                 </div>
               )
@@ -256,7 +373,9 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
       {step === 'edit' && (
         <>
           <div className="row-btns">
-            <button className="btn-small" onClick={() => setStep('choose')}>See other schedules</button>
+            <button className={`btn-small${pinCount ? ' on' : ''}`} onClick={() => setStep('choose')}>
+              {pinCount ? <><LockIcon on /> Show schedules around my {pinCount} pinned</> : 'See other schedules'}
+            </button>
             <button className="btn-small" onClick={() => setStep('pick')}>Change courses</button>
           </div>
           <div className="sched-stats">
@@ -270,18 +389,37 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
 
           <div className="card sched-save">
             <span className="grow small">
-              {hasClash ? 'Fix the clash (red) before saving.' : 'Change any section below if you like, then save. You can edit it later.'}
+              {hasClash ? 'Fix the clash (red) before saving.' : <>Change any section below if you like, then save. You can edit it later.<span className="muted wide-only"> 🔒 pins a section, 👁 hides a course for now.</span></>}
             </span>
             {saved && <button className="btn btn-outline" onClick={onDone}>Cancel</button>}
-            <button className="btn btn-primary" disabled={chosen.length === 0 || hasClash || missing} onClick={save}>
-              {saved ? 'Save changes' : 'Save my schedule'}
-            </button>
+            {hidden.length > 0 ? (
+              <ConfirmButton className="btn btn-primary" disabled={active.length === 0 || hasClash || missing} onConfirm={save}
+                label={saved ? 'Save changes' : 'Save my schedule'}
+                question={`${hidden.join(', ')} ${hidden.length === 1 ? 'is' : 'are'} hidden. Save the schedule without ${hidden.length === 1 ? 'it' : 'them'}?`}
+                yes={`Save without ${hidden.length === 1 ? 'it' : 'them'}`} />
+            ) : (
+              <button className="btn btn-primary" disabled={active.length === 0 || hasClash || missing} onClick={save}>
+                {saved ? 'Save changes' : 'Save my schedule'}
+              </button>
+            )}
           </div>
 
           <div className="sched-main">
             <div className="sched-side">
               {chosen.map((c) => {
                 const p = sel[c.code]
+                if (hidden.includes(c.code)) {
+                  return (
+                    <div key={c.code} className="card sched-card is-hidden">
+                      <div className="sched-card-head">
+                        <span className="sw" style={{ background: colorOf(c.code) }} />
+                        <b>{c.code}</b>
+                        <span className="muted small grow">Hidden for now</span>
+                        <button className="btn-small" onClick={() => unhide(c)}><EyeIcon /> Bring back</button>
+                      </div>
+                    </div>
+                  )
+                }
                 if (!p) {
                   return (
                     <div key={c.code} className="card sched-card">
@@ -290,6 +428,14 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
                   )
                 }
                 const g = c.groups[p[0]] ?? c.groups[0]
+                const lk = lockOf(c.code)
+                const anyLock = lk.some(Boolean)
+                const lockBtn = (i: 0 | 1 | 2, what: string) => (
+                  <button type="button" className={`icon-tog${lk[i] ? ' on' : ''}`} onClick={() => togglePart(c.code, i)}
+                    aria-pressed={lk[i]} aria-label={`${lk[i] ? 'Unpin' : 'Pin'} ${c.code} ${what}`} title={lk[i] ? 'Pinned: click to free it' : 'Pin this section'}>
+                    <LockIcon on={lk[i]} />
+                  </button>
+                )
                 const opt = (s: Section, i: number) => {
                   const cl = clashWith(slotsOf(s), c.code)
                   return (
@@ -305,28 +451,38 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
                       <b>{c.code}</b>
                       <span className="lvl">{shortLevel(c.level)}</span>
                       <span className="grow ar-name" dir="rtl">{c.name}</span>
+                      <button type="button" className={`icon-tog${anyLock ? ' on' : ''}`} onClick={() => toggleCourse(c.code)}
+                        aria-pressed={anyLock} aria-label={`${anyLock ? 'Unpin' : 'Pin'} all of ${c.code}`} title={anyLock ? 'Unpin this course' : 'Pin the whole course'}>
+                        <LockIcon on={anyLock} />
+                      </button>
+                      <button type="button" className="icon-tog" onClick={() => hide(c.code)} aria-label={`Hide ${c.code} for now`} title="Hide for now">
+                        <EyeIcon off />
+                      </button>
                     </div>
-                    <label className="sched-row">
+                    <div className="sched-row lockable">
                       <span>Lecture</span>
-                      <select className="input" value={p[0]} onChange={(e) => change(c, 0, +e.target.value)}>
+                      <select className="input" value={p[0]} disabled={lk[0]} aria-label={`${c.code} lecture`} onChange={(e) => change(c, 0, +e.target.value)}>
                         {c.groups.map((gg, i) => opt(gg.lecture, i))}
                       </select>
-                    </label>
+                      {lockBtn(0, 'lecture')}
+                    </div>
                     {g.tutorials.length > 0 && (
-                      <label className="sched-row">
+                      <div className="sched-row lockable">
                         <span>Tutorial</span>
-                        <select className="input" value={p[1]} onChange={(e) => change(c, 1, +e.target.value)}>
+                        <select className="input" value={p[1]} disabled={lk[1]} aria-label={`${c.code} tutorial`} onChange={(e) => change(c, 1, +e.target.value)}>
                           {g.tutorials.map(opt)}
                         </select>
-                      </label>
+                        {lockBtn(1, 'tutorial')}
+                      </div>
                     )}
                     {g.labs.length > 0 && (
-                      <label className="sched-row">
+                      <div className="sched-row lockable">
                         <span>Lab</span>
-                        <select className="input" value={p[2]} onChange={(e) => change(c, 2, +e.target.value)}>
+                        <select className="input" value={p[2]} disabled={lk[2]} aria-label={`${c.code} lab`} onChange={(e) => change(c, 2, +e.target.value)}>
                           {g.labs.map(opt)}
                         </select>
-                      </label>
+                        {lockBtn(2, 'lab')}
+                      </div>
                     )}
                     <Instructors secs={[g.lecture, g.tutorials[p[1]], g.labs[p[2]]]} />
                   </div>
@@ -336,11 +492,11 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
             <Week busy={all} colorOf={colorOf} />
           </div>
 
-          <Exams chosen={chosen} countdown={false} />
+          <Exams chosen={active} countdown={false} />
         </>
       )}
 
-      {toast && <div className="sched-toast" role="status">{toast}</div>}
+      {toast && <div className={`sched-toast${toast.ok ? ' ok' : ''}`} role="status">{toast.text}</div>}
     </main>
   )
 }
@@ -374,6 +530,32 @@ const PH = 46
 
 function Week({ busy, colorOf }: { busy: Busy[]; colorOf: (c: string) => string }) {
   const H = ((END - START) / 60) * PH
+  const [tip, setTip] = useState<{ b: Busy; r: DOMRect; sticky: boolean } | null>(null)
+  const hideT = useRef<number>(undefined)
+  const show = (b: Busy, el: HTMLElement, sticky = false) => {
+    window.clearTimeout(hideT.current)
+    setTip({ b, r: el.getBoundingClientRect(), sticky })
+  }
+  const later = () => {
+    window.clearTimeout(hideT.current)
+    hideT.current = window.setTimeout(() => setTip((t) => (t?.sticky ? t : null)), 160)
+  }
+  useEffect(() => {
+    if (!tip) return
+    const close = () => setTip(null)
+    const out = (e: PointerEvent) => {
+      const t = e.target as HTMLElement
+      if (!t.closest('.blk-tip') && !t.closest('.blk')) close()
+    }
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
+    document.addEventListener('pointerdown', out)
+    return () => {
+      window.removeEventListener('scroll', close, true)
+      window.removeEventListener('resize', close)
+      document.removeEventListener('pointerdown', out)
+    }
+  }, [tip])
   const hours = Array.from({ length: (END - START) / 60 + 1 }, (_, i) => START + i * 60)
   return (
     <div className="card week-box">
@@ -393,8 +575,12 @@ function Week({ busy, colorOf }: { busy: Busy[]; colorOf: (c: string) => string 
               const top = ((Math.max(x.s, START) - START) / 60) * PH
               const h = Math.max(((Math.min(x.e, END) - Math.max(x.s, START)) / 60) * PH - 2, 18)
               return (
-                <div key={i} className={`blk ${x.kind}${clash ? ' clash' : ''}`} style={{ top, height: h, background: colorOf(x.code) }}
-                  title={`${x.code} ${KIND[x.kind]} ${x.sec} · ${fmt(x.s)}–${fmt(x.e)}`}>
+                <div key={i} className={`blk ${x.kind}${clash ? ' clash' : ''}${tip?.b === x ? ' tipped' : ''}`} style={{ top, height: h, background: colorOf(x.code) }}
+                  role="button" tabIndex={0} aria-label={`${x.code} ${KIND[x.kind]} ${x.sec}: details`}
+                  onMouseEnter={(e) => { if (!tip?.sticky) show(x, e.currentTarget) }} onMouseLeave={later}
+                  onFocus={(e) => show(x, e.currentTarget)} onBlur={later}
+                  onClick={(e) => (tip?.b === x && tip.sticky ? setTip(null) : show(x, e.currentTarget, true))}
+                  onKeyDown={(e) => { if (e.key === 'Escape') setTip(null) }}>
                   <b>{x.code}</b>
                   <span>{x.kind !== 'lec' ? KIND[x.kind] + ' ' : ''}{x.sec}</span>
                 </div>
@@ -403,8 +589,67 @@ function Week({ busy, colorOf }: { busy: Busy[]; colorOf: (c: string) => string 
           </div>
         ))}
       </div>
-      <p className="week-legend">Lectures are solid; tutorials and labs are striped. A red outline means a clash.</p>
+      <p className="week-legend">Lectures are solid; tutorials and labs are striped. A red outline means a clash. Point at a block (or tap it) for the instructor, rating and more.</p>
+      {tip && <BlockTip b={tip.b} r={tip.r} color={colorOf(tip.b.code)} onEnter={() => window.clearTimeout(hideT.current)} onLeave={later} onClose={() => setTip(null)} />}
     </div>
+  )
+}
+
+/** Details of one class block: section, time, instructor with rating and email, final exam. */
+function BlockTip({ b, r, color, onEnter, onLeave, onClose }: { b: Busy; r: DOMRect; color: string; onEnter: () => void; onLeave: () => void; onClose: () => void }) {
+  const ratings = useRatingSummary()
+  const ref = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const w = el.offsetWidth, h = el.offsetHeight, W = window.innerWidth, Hh = window.innerHeight, gap = 8
+    let left = r.right + gap
+    if (left + w > W - gap) left = r.left - w - gap
+    if (left < gap) left = Math.min(Math.max(gap, r.left + r.width / 2 - w / 2), W - w - gap)
+    let top = left === r.right + gap || left === r.left - w - gap ? r.top : r.bottom + gap
+    if (top + h > Hh - gap) top = left === r.right + gap || left === r.left - w - gap ? Hh - h - gap : r.top - h - gap
+    setPos({ left, top: Math.max(gap, top) })
+  }, [r, ratings])
+  const c = byCode.get(b.code)
+  const sec = b.x
+  const name = sec?.instructor ?? null
+  const email = emailOf(name)
+  const ir = name ? ratings?.get(`instructor|${name}`) : undefined
+  const cr = ratings?.get(`course|${b.code}`)
+  const ie = /^IE\s/.test(b.code)
+  const Sc = ({ v }: { v: number }) => (
+    <span className={`score100 ${v >= 80 ? 'hi' : v >= 60 ? 'mid' : 'lo'}`} aria-label={`${v} out of 100`}><b>{v}</b><span>/100</span></span>
+  )
+  const exam = c?.exam
+  // In a portal: the page wrapper is animated, which would move a fixed box away from the block.
+  return createPortal(
+    <div ref={ref} className="blk-tip" role="dialog" aria-label={`${b.code} details`} onMouseEnter={onEnter} onMouseLeave={onLeave}
+      style={pos ? { left: pos.left, top: pos.top } : { left: -9999, top: 0 }}>
+      <div className="blk-tip-head" style={{ borderColor: color }}>
+        <span className="sw" style={{ background: color }} />
+        <b>{b.code}</b>
+        <span className="muted small">{KIND[b.kind]} {b.sec}</span>
+        <span className="grow" />
+        <button className="blk-tip-x" onClick={onClose} aria-label="Close">×</button>
+      </div>
+      {c && <div className="ar-name" dir="rtl">{c.name}</div>}
+      {sec && <div className="small">{describe(sec)} · <span className={sec.open ? 'teal' : 'bad-text'}>{sec.open ? 'open' : 'closed'}</span></div>}
+      <div className="blk-tip-inst">
+        <span className="label">Instructor</span>
+        {name ? <span className="ar-inline" dir="rtl">{name}</span> : <span className="muted">Not set on Edugate</span>}
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        {name && (
+          ratings === null ? <span className="muted small">Loading rating…</span>
+            : ir ? <span className="small blk-tip-score"><Sc v={ir.score} /> {ir.n} rating{ir.n === 1 ? '' : 's'}</span>
+              : <span className="muted small">No ratings yet</span>
+        )}
+      </div>
+      {cr && <div className="small blk-tip-score">Course rating: <Sc v={cr.score} /> {cr.n} rating{cr.n === 1 ? '' : 's'}</div>}
+      {exam && <div className="small">Final exam: {exam.date.split('-').reverse().map(Number).join('/')} · {EXAM_DAYS[exam.day] ?? ''} · {examTime(exam.time)}</div>}
+      {ie && name && <Link className="small" to={`/ratings?kind=instructor&q=${encodeURIComponent(name)}`}>See ratings and comments →</Link>}
+    </div>,
+    document.body,
   )
 }
 
@@ -476,7 +721,7 @@ function MySchedule({ picks, savedAt, onEdit }: { picks: Record<string, Pick>; s
   const chosen = codes.map((c) => byCode.get(c)!)
   const colorOf = (code: string) => COLORS[codes.indexOf(code) % COLORS.length]
   const busy: Busy[] = chosen.flatMap((c, ci) =>
-    piecesOf(c, picks[c.code]).flatMap((p) => slotsOf(p.sec).map((z) => ({ ...z, code: c.code, ci, kind: p.kind, sec: p.sec.section }))),
+    piecesOf(c, picks[c.code]).flatMap((p) => slotsOf(p.sec).map((z) => ({ ...z, code: c.code, ci, kind: p.kind, sec: p.sec.section, x: p.sec }))),
   )
   const m = metrics(busy)
   const hours = chosen.reduce((n, c) => n + c.hours, 0)
