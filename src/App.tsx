@@ -27,6 +27,9 @@ import Challenges, { NewChallenge } from './pages/Challenges'
 import ChallengePlay from './pages/ChallengePlay'
 import AdminStats from './pages/AdminStats'
 import Drive from './pages/Drive'
+import AdminSections from './pages/AdminSections'
+import { loadLiveSections } from './sections'
+import { useAuth } from './auth'
 import { usePageTracking } from './analytics'
 
 function ScrollToTop() {
@@ -35,6 +38,11 @@ function ScrollToTop() {
     window.scrollTo(0, 0)
   }, [pathname])
   usePageTracking()
+  // newest sections from Supabase (refreshed by admins from Edugate); cached copy applies at once
+  const status = useAuth().profile?.status
+  useEffect(() => {
+    if (status === 'approved') void loadLiveSections()
+  }, [status, pathname])
   return null
 }
 
@@ -72,6 +80,9 @@ export default function App() {
           <Route path="/c/:courseId/:lectureId" element={<LecturePage />} />
           <Route element={<RequireRole roles={['rep']} />}>
             <Route path="/rep" element={<Rep />} />
+          </Route>
+          <Route element={<RequireRole roles={['admin', 'rep']} />}>
+            <Route path="/admin/sections" element={<AdminSections />} />
           </Route>
           <Route element={<RequireRole roles={['admin']} />}>
             <Route path="/admin" element={<Admin />} />

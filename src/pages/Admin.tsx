@@ -83,7 +83,10 @@ export default function Admin() {
       <header className="admin-head">
         <Link to="/" className="back-link"><BackIcon size={18} />Back to site</Link>
         <h1 className="admin-title">Admin</h1>
-        <Link to="/admin/stats" className="btn btn-primary admin-dash-link">Open dashboard: visits, time, quizzes</Link>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Link to="/admin/stats" className="btn btn-primary admin-dash-link">Open dashboard: visits, time, quizzes</Link>
+          <Link to="/admin/sections" className="btn btn-primary admin-dash-link">Update sections from Edugate</Link>
+        </div>
         <div className="admin-stats">
           <div><b>{count('approved')}</b><span>approved</span></div>
           <div><b className="warn">{count('pending')}</b><span>waiting</span></div>

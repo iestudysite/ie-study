@@ -22,6 +22,13 @@ Read `docs/DECISIONS.md` before changing architecture. Follow `docs/PLAN.md` for
   "offered courses" page (IEDN, Riyadh male). Refresh each term. `src/data/instructor-emails.json`
   maps Edugate instructor names to emails from the IE department staff page.
   A student's saved schedule is stored as the `progress` row with `course_id = 'schedule'`.
+  Live sections: Edugate refuses servers outside Saudi (GitHub Actions times out), so admins/reps refresh
+  from their own browser: `/admin/sections` (`src/pages/AdminSections.tsx`) gives a bookmark that loads
+  `public/edugate-sync.js` on Edugate, reads the IEDN list + section details lightly, and posts them back;
+  `src/sections.ts` merges (existing sections keep their place, gone ones stay as `gone`), shows the diff,
+  saves via `save_sections()` into table `schedule_data` and logs `section_changes`. The app applies the
+  newest copy onto the bundled JSON. Updates stop at week 2 (`SECTIONS_UNTIL` in `src/term.ts` + the SQL).
+  SQL: `supabase/upgrade-live-sections.sql`.
 - `src/term.ts`: KSU term dates (start, Eid breaks, finals) for the study-week badge on home; refresh
   with the schedule data each term (source dar.ksu.edu.sa/en/current).
 - `/calendar` (`src/calendar.ts`) shows final exams of the saved schedule plus the student's own

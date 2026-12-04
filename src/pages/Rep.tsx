@@ -71,6 +71,7 @@ export default function Rep() {
       <header className="admin-head">
         <Link to="/" className="back-link"><BackIcon size={18} />Back to site</Link>
         <h1 className="admin-title">{levelName} · Requests</h1>
+        <Link to="/admin/sections" className="btn btn-primary admin-dash-link">Update sections from Edugate</Link>
         <div className="admin-stats">
           <div><b>{approved.length}</b><span>approved</span></div>
           <div><b className="warn">{pending.length}</b><span>waiting</span></div>

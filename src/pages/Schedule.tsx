@@ -3,13 +3,16 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { BackIcon } from '../components/Icons'
 import {
-  byCode, COLORS, combos, DAYS, describe, extracted, fmt, MAX_COMBOS, metrics, overlaps, optionsOf, keepsPins,
+  byCode, COLORS, combos, DAYS, describe, fmt, MAX_COMBOS, metrics, overlaps, optionsOf, keepsPins,
   piecesOf, LEVELS, levelLabel, shortLevel, slotsOf, term, readSaved, SAVED_ID, emailOf, examStart, examTime, countdown,
   type Filters, type Lock, type Pick, type Pinned, type SchedCourse, type Section, type Slot,
 } from '../schedule'
 import { useRatingSummary } from '../ratings'
 import ConfirmButton from '../components/Confirm'
 import { setCourseData, useProgress, type CourseProgress } from '../progress'
+import { supabase } from '../supabase'
+import { fmtWhen, useSections } from '../sections'
+import { SECTIONS_UNTIL } from '../term'
 
 const LS = 'ie-schedule-v1'
 const KIND = { lec: 'Lecture', tut: 'Tutorial', lab: 'Lab' } as const
@@ -54,6 +57,7 @@ const EyeIcon = ({ off }: { off?: boolean }) => (
 )
 
 export default function Schedule() {
+  useSections() // re-render when admins publish new sections
   const saved = readSaved(useProgress(SAVED_ID) as Record<string, unknown>)
   const [editing, setEditing] = useState(false)
   if (saved && !editing) {
@@ -240,8 +244,9 @@ function Builder({ saved, onDone }: { saved: Record<string, Pick> | null; onDone
         : <Link to="/" className="back-link dark"><BackIcon size={18} />Home</Link>}
       <div>
         <h1 className="h1">{saved ? 'Edit my schedule' : 'Build my schedule'}</h1>
-        <p className="muted small sched-sub">{term} · Riyadh (male) · sections from Edugate, {extracted}</p>
+        <p className="muted small sched-sub">{term} · Riyadh (male)</p>
       </div>
+      <SectionsNote />
       {steps}
 
       {step === 'pick' && (
@@ -741,6 +746,8 @@ function MySchedule({ picks, savedAt, onEdit }: { picks: Record<string, Pick>; s
         </div>
         <button className="btn btn-outline" onClick={onEdit}>Edit schedule</button>
       </div>
+      <SectionsNote />
+      <PickAlerts chosen={chosen} picks={picks} savedAt={savedAt} />
 
       {next && (
         <div className="continue">
@@ -784,6 +791,63 @@ function MySchedule({ picks, savedAt, onEdit }: { picks: Record<string, Pick>; s
 
       <Exams chosen={chosen} countdown />
     </main>
+  )
+}
+
+/** Where the sections come from and when they were last refreshed. */
+function SectionsNote() {
+  const { updatedAt } = useSections()
+  return (
+    <p className="sched-note small">
+      Sections are updated from Edugate by the admins (open/closed, times, instructors).{' '}
+      <b>Last update: {updatedAt ? fmtWhen(updatedAt) : '2 Dec'}</b>
+      {Date.now() >= SECTIONS_UNTIL ? ' · updates stopped for this term' : ''}
+    </p>
+  )
+}
+
+/** Warn when a section in the saved schedule closed, left Edugate, or changed time/instructor since saving. */
+function PickAlerts({ chosen, picks, savedAt }: { chosen: SchedCourse[]; picks: Record<string, Pick>; savedAt: string }) {
+  const mine = chosen.flatMap((c) => piecesOf(c, picks[c.code]).map((p) => ({ c, ...p })))
+  const ids = mine.map((p) => p.sec.section)
+  const key = ids.join(',')
+  const [changed, setChanged] = useState<{ section: string; kind: string; old: string | null; new: string | null }[]>([])
+  useEffect(() => {
+    if (!supabase || !ids.length) return
+    let live = true
+    void supabase
+      .from('section_changes')
+      .select('section, kind, old, new, at')
+      .in('section', ids)
+      .in('kind', ['time', 'instructor'])
+      .gt('at', savedAt)
+      .order('at')
+      .then(({ data }) => {
+        if (live && data) setChanged(data as typeof changed)
+      })
+    return () => {
+      live = false
+    }
+  }, [key, savedAt]) // eslint-disable-line react-hooks/exhaustive-deps
+  const lines: string[] = []
+  for (const p of mine) {
+    const name = `${p.c.code} ${KIND[p.kind].toLowerCase()} ${p.sec.section}`
+    if (p.sec.gone) lines.push(`${name} is no longer listed on Edugate.`)
+    else if (!p.sec.open) lines.push(`${name} is now closed (full) on Edugate.`)
+  }
+  const last = new Map(changed.map((x) => [x.section + x.kind, x]))
+  for (const x of last.values()) {
+    const p = mine.find((q) => q.sec.section === x.section)
+    if (!p) continue
+    const name = `${p.c.code} ${KIND[p.kind].toLowerCase()} ${p.sec.section}`
+    lines.push(x.kind === 'time' ? `${name} changed time: now ${x.new}.` : `${name} has a new instructor: ${x.new ?? 'not set'}.`)
+  }
+  if (!lines.length) return null
+  return (
+    <div className="sched-alert" role="status">
+      <b>Changes in your sections since you saved</b>
+      <ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+    </div>
   )
 }
 

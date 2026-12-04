@@ -1322,3 +1322,16 @@ body.bot-lock { overflow: hidden; }
 .blk-tip-score { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .blk-tip-score .score100 b { font-size: 17px; }
 @media (max-width: 699px) { .wide-only { display: none; } }
+
+/* live sections (admin refresh from Edugate) */
+.sched-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--ink-2); }
+.sched-note b { color: var(--ink); font-weight: 600; }
+.sched-alert { padding: 10px 14px; border-radius: 12px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 14px; }
+.sched-alert ul { margin: 6px 0 0; padding-inline-start: 18px; }
+:root[data-theme=dark] .sched-alert { background: rgba(180, 83, 9, .16); color: #fdba74; border-color: rgba(253, 186, 116, .4); }
+.sec-run { margin: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.sec-diff { padding: 10px 14px; }
+.sec-diff summary { cursor: pointer; }
+.sec-diff ul { margin: 8px 0 0; padding-inline-start: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.sec-how { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.sec-how ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
